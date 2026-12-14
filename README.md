@@ -8,6 +8,22 @@
 
 Robotics simulation and manipulation; ROS 2 navigation and mapping; feedback control and trajectory tracking; computer vision and tracking; supervised learning and reinforcement learning; transformer and LLM fine-tuning; retrieval and tool-using agents; imitation and diffusion policies; and inference benchmarking/deployment. The linked source, experiment configuration, metrics, technical notes and media provide evidence for each claim.
 
+## Category reports
+
+Each technical area has its own standalone report with project names, implementation mode, measured outcomes, limitations, and direct evidence links.
+
+- [MuJoCo](./01-mujoco/REPORT.md)
+- [ROS 2 & Gazebo](./02-ros2-gazebo/REPORT.md)
+- [Isaac Sim & Isaac Lab](./03-isaac-sim-lab/REPORT.md)
+- [CARLA Autonomous Driving](./04-carla/REPORT.md)
+- [MATLAB & Control Systems](./05-matlab-control/REPORT.md)
+- [Computer Vision](./06-computer-vision/REPORT.md)
+- [Deep Learning & Reinforcement Learning](./07-deep-learning-rl/REPORT.md)
+- [LLM Lab](./08-llm-lab/REPORT.md)
+- [AI Agents & RAG](./09-ai-agents-rag/REPORT.md)
+- [Robot Learning & VLA](./10-robot-learning-vla/REPORT.md)
+- [AI Infrastructure](./11-ai-infrastructure/REPORT.md)
+
 ## Projects by technical area
 
 ### MuJoCo

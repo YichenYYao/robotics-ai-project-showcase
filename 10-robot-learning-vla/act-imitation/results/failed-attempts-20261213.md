@@ -1,0 +1,5 @@
+# Fixed-state evaluation attempt notes
+
+- An initial five-state launch used nonzero block angles. `PushTEnv.reset` adjusts the block center for rotated collision geometry, so the requested position assertion failed before evaluation. The log and empty run directory are preserved. The successful rerun sets all block angles to zero and asserts the actual coordinates at every reset.
+- The 20-episode `n_action_steps=25` run completed metrics and all reset assertions. LeRobot 0.4.4 saved only its default maximum of 10 rollout videos; the other ten outcomes remain in `eval_info.json` and per-episode CSV. A follow-up attempt to pass `--env.video` and `--env.video_interval` failed before creating a run because those fields are not supported by `PushtEnvConfig`. The failed script and log are preserved and clearly marked; they are not used for reproduction.
+- Partial chart/aggregation folders from Matplotlib API and indexing errors are labeled `STATUS.md`; the final validated aggregate is `act-action-horizon-validation-report-20261213-03/`.

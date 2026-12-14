@@ -1,0 +1,155 @@
+{
+  "id": "engineering-document-rag",
+  "title": "Engineering Document RAG",
+  "status": "Completed",
+  "summary": "Source-grounded mode returned supporting excerpts for 13/13 answerable questions and abstained on 2/2 out-of-scope questions. Separate free-form Qwen matched 6/13 answers and emitted zero verified citations.",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0",
+      "scikit-learn==1.9.1",
+      "numpy==2.4.6"
+    ]
+  },
+  "metrics": {
+    "queries": 15,
+    "chunks": 31,
+    "development": {
+      "queries": 5,
+      "retrieval_hit": 5,
+      "answer_match": 3,
+      "supported_citation": 0,
+      "cited_evidence_match": 4,
+      "excerpt_support": 5,
+      "correct_abstention": 0
+    },
+    "holdout": {
+      "queries": 5,
+      "retrieval_hit": 4,
+      "answer_match": 2,
+      "supported_citation": 0,
+      "cited_evidence_match": 4,
+      "excerpt_support": 4,
+      "correct_abstention": 1
+    },
+    "fresh": {
+      "queries": 5,
+      "retrieval_hit": 4,
+      "answer_match": 1,
+      "supported_citation": 0,
+      "cited_evidence_match": 4,
+      "excerpt_support": 4,
+      "correct_abstention": 1
+    }
+  },
+  "raw_result": "results/trace.json",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "technical_notes": "technical-notes.md",
+  "reproduction": "reproduction.md",
+  "sources": "sources.md",
+  "requirements": "requirements.txt",
+  "config": "configs/environment.json",
+  "category": "09-ai-agents-rag",
+  "subtitle": "Source-grounded extractive RAG",
+  "shortDescription": "Source-grounded mode returned supporting excerpts for 13/13 answerable questions and abstained on 2/2 out-of-scope questions. Separate free-form Qwen matched 6/13 answers and emitted zero verified citations.",
+  "description": "Hybrid sparse and latent retrieval followed by MiniLM cross-encoder reranking and an exact quoted response with source ID.",
+  "technicalObjectives": [
+    "The saved run shows 5/5 Top-3 retrieval hits, 3/5 generated-answer matches, 0/5 supported generated inline citations and 4/5 matching independently displayed first results. Baseline and refined traces are preserved."
+  ],
+  "techStack": [
+    "scikit-learn 1.9.1",
+    "Transformers 4.57.6",
+    "PyTorch 2.10.0",
+    "MiniLM-L6 cross-encoder",
+    "Qwen2.5-0.5B-Instruct"
+  ],
+  "implementation": "TF-IDF, SVD, MiniLM reranking and source-indexed extractive answers. Qwen free-form generation is separately evaluated.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "device": "NVIDIA RTX 3090",
+    "driver": "580.178.04",
+    "runtime": "Python 3.12.3 and CUDA 12.8"
+  },
+  "results": "Source-grounded mode returned supporting excerpts for 13/13 answerable questions and abstained on 2/2 out-of-scope questions. Separate free-form Qwen matched 6/13 answers and emitted zero verified citations.",
+  "metricsPath": "runs/gmu-reranker-v6/metrics.json",
+  "coverImage": "runs/gmu-reranker-v6/media/screenshots/01-ingestion.webp",
+  "demoVideo": "runs/gmu-reranker-v6/media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "runs/gmu-reranker-v6/media/screenshots/01-ingestion.png",
+      "webp": "runs/gmu-reranker-v6/media/screenshots/01-ingestion.webp",
+      "thumbnail": "runs/gmu-reranker-v6/media/thumbnails/01-ingestion.webp",
+      "caption": "The corpus and the source-bound answer architecture."
+    },
+    {
+      "png": "runs/gmu-reranker-v6/media/screenshots/02-query-01.png",
+      "webp": "runs/gmu-reranker-v6/media/screenshots/02-query-01.webp",
+      "thumbnail": "runs/gmu-reranker-v6/media/thumbnails/02-query-01.webp",
+      "caption": "The minimum supported MuJoCo version with an indexed citation."
+    },
+    {
+      "png": "runs/gmu-reranker-v6/media/screenshots/03-query-03.png",
+      "webp": "runs/gmu-reranker-v6/media/screenshots/03-query-03.webp",
+      "thumbnail": "runs/gmu-reranker-v6/media/thumbnails/03-query-03.webp",
+      "caption": "A tool question resolved to the exact supporting process description."
+    },
+    {
+      "png": "runs/gmu-reranker-v6/media/screenshots/04-query-07.png",
+      "webp": "runs/gmu-reranker-v6/media/screenshots/04-query-07.webp",
+      "thumbnail": "runs/gmu-reranker-v6/media/thumbnails/04-query-07.webp",
+      "caption": "A held-out question resolved to the exclusion clause."
+    },
+    {
+      "png": "runs/gmu-reranker-v6/media/screenshots/05-query-12.png",
+      "webp": "runs/gmu-reranker-v6/media/screenshots/05-query-12.webp",
+      "thumbnail": "runs/gmu-reranker-v6/media/thumbnails/05-query-12.webp",
+      "caption": "A fresh query cites the positioning sentence from the original document."
+    },
+    {
+      "png": "runs/gmu-reranker-v6/media/screenshots/06-query-15.png",
+      "webp": "runs/gmu-reranker-v6/media/screenshots/06-query-15.webp",
+      "thumbnail": "runs/gmu-reranker-v6/media/thumbnails/06-query-15.webp",
+      "caption": "An out-of-domain query abstains without issuing a citation."
+    },
+    {
+      "png": "runs/gmu-reranker-v6/media/screenshots/07-evaluation.png",
+      "webp": "runs/gmu-reranker-v6/media/screenshots/07-evaluation.webp",
+      "thumbnail": "runs/gmu-reranker-v6/media/thumbnails/07-evaluation.webp",
+      "caption": "Evaluation separates source-supported excerpts, abstentions and free-form generation."
+    }
+  ],
+  "screenshotCaptions": [
+    "The corpus and the source-bound answer architecture.",
+    "The minimum supported MuJoCo version with an indexed citation.",
+    "A tool question resolved to the exact supporting process description.",
+    "A held-out question resolved to the exclusion clause.",
+    "A fresh query cites the positioning sentence from the original document.",
+    "An out-of-domain query abstains without issuing a citation.",
+    "Evaluation separates source-supported excerpts, abstentions and free-form generation."
+  ],
+  "charts": [],
+  "sourceCodePath": "src/query.py",
+  "documentationPath": "README.md",
+  "executionMode": "Custom Implementation / Pretrained Model Inference",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Qwen checkpoint and Menagerie corpus Apache-2.0",
+  "environment": {
+    "execution": "GMU workstation",
+    "device": "NVIDIA RTX 3090",
+    "driver": "580.178.04",
+    "runtime": "Python 3.12.3 and CUDA 12.8"
+  },
+  "limitations": "Single corpus and small curated evaluation. The source-extractive mode is verified; free-form model citations remain unresolved.",
+  "rawResult": "runs/gmu-reranker-v6/results/trace.json",
+  "additionalMeasurements": {
+    "retainedLocalBaselinePath": "metrics.json",
+    "interactiveRunPath": "runs/gmu-reranker-v6/live/answer.json"
+  },
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

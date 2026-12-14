@@ -1,0 +1,21 @@
+episode_index,fixed_state_set,action_horizon,device,sum_reward,max_normalized_coverage_reward,success
+0,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,156.4827443441332,0.8675843664283904,False
+1,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,0.0,0.0,False
+2,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,47.72909738941959,0.6019329995677639,False
+3,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,142.09890749470205,0.9586035636268311,False
+4,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,207.12497313657076,0.9587212422720168,False
+5,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,0.0,0.0,False
+6,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,62.02192471083928,0.6631084862281443,False
+7,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,118.49368802222966,0.9500463543487411,False
+8,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,57.72888800208457,0.9264054547435326,False
+9,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,107.35257973057143,0.9606302147282038,False
+10,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,120.59476069140233,0.9207426105072016,False
+11,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,148.84179053403847,0.896224063795272,False
+12,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,85.4835434044621,1.0,True
+13,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,104.87591169513496,0.9886739576273141,False
+14,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,127.3639215040117,1.0,True
+15,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,113.25565223262325,0.7739564879403725,False
+16,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,73.73182321825354,0.9389684065598439,False
+17,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,133.43435746426846,0.9820214571643872,False
+18,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,110.57233090106504,0.9900541102710528,False
+19,seed49/51 same 20 states; runtime reset assertion,25,NVIDIA GeForce RTX 4060 Laptop GPU,120.82477500527665,0.8062754505764809,False

@@ -1,0 +1,23 @@
+{
+  "status": 4,
+  "goal_xy_m": [
+    -0.65,
+    -0.65
+  ],
+  "final_xy_m": [
+    -0.8716427596313574,
+    -0.6065613270477354
+  ],
+  "goal_error_m": 0.22585931728591024,
+  "scan_messages": 60,
+  "recorded_samples": 36,
+  "streams": [
+    "camera",
+    "global_costmap",
+    "local_costmap",
+    "map",
+    "plan",
+    "scan"
+  ],
+  "passed": true
+}

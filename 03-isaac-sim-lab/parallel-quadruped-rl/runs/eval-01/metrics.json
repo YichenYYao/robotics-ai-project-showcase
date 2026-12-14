@@ -1,0 +1,32 @@
+{
+  "task": "Isaac-Velocity-Flat-UnitreeGo2",
+  "checkpoint": "model_499.pt",
+  "seed": 421,
+  "num_envs": 1,
+  "steps": 120,
+  "dt_s": 0.02,
+  "samples": 120,
+  "coordinate_frame": "environment-local world frame; +Z up; XY ground plane",
+  "position_unit": "m",
+  "angle_unit": "rad",
+  "quaternion_order": "WXYZ (Isaac Lab root_quat_w)",
+  "joint_names": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "joint_order": "Isaac Lab articulation order",
+  "mean_reward": 0.032880217673179384,
+  "reward_samples": 120,
+  "done_events": 0,
+  "command_name": "base_velocity"
+}

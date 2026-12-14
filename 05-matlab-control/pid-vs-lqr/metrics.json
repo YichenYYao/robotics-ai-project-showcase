@@ -1,0 +1,14 @@
+{
+  "PID": {
+    "overshoot_pct": 23.80811687973001,
+    "settling_time_s": 6.1000000000000005,
+    "peak_disturbance_error": 0.17986754835609087,
+    "rms_error": 0.150813701648925
+  },
+  "LQR": {
+    "overshoot_pct": 2.3672552643918987,
+    "settling_time_s": 1.92,
+    "peak_disturbance_error": 0.1745766603141249,
+    "rms_error": 0.15808647769989728
+  }
+}

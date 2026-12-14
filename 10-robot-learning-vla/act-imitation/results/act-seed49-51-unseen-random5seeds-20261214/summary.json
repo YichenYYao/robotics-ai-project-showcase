@@ -1,0 +1,68 @@
+{
+  "experiment": "ACT seed49 vs seed51, unseen random PushT simulator seeds",
+  "date": "2026-12-14",
+  "dataset": {
+    "repo": "lerobot/pusht",
+    "version": "v3.0",
+    "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9"
+  },
+  "evaluation": {
+    "device": "CPU",
+    "action_horizon": 25,
+    "episodes_per_model": 25,
+    "environment_seeds": [
+      20261214,
+      20261215,
+      20261216,
+      20261217,
+      20261218
+    ],
+    "total_episodes": 50,
+    "source": "LeRobot eval_info.json, per-episode data"
+  },
+  "models": {
+    "seed49": {
+      "episodes": 25,
+      "successes": 0,
+      "success_rate_percent": 0.0,
+      "mean_sum_reward": 100.43888647137908,
+      "mean_max_normalized_coverage_reward": 0.8131208975333851,
+      "successes_by_environment_seed": {
+        "20261214": 0,
+        "20261215": 0,
+        "20261216": 0,
+        "20261217": 0,
+        "20261218": 0
+      },
+      "eval_info_paths": [
+        "runs/eval-act-seed49-unseen-random-20261214-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed49-unseen-random-20261215-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed49-unseen-random-20261216-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed49-unseen-random-20261217-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed49-unseen-random-20261218-5ep-h25-cpu-20261214/eval_info.json"
+      ]
+    },
+    "seed51": {
+      "episodes": 25,
+      "successes": 4,
+      "success_rate_percent": 16.0,
+      "mean_sum_reward": 99.41787369493952,
+      "mean_max_normalized_coverage_reward": 0.8320185273311889,
+      "successes_by_environment_seed": {
+        "20261214": 0,
+        "20261215": 1,
+        "20261216": 1,
+        "20261217": 1,
+        "20261218": 1
+      },
+      "eval_info_paths": [
+        "runs/eval-act-seed51-unseen-random-20261214-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed51-unseen-random-20261215-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed51-unseen-random-20261216-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed51-unseen-random-20261217-5ep-h25-cpu-20261214/eval_info.json",
+        "runs/eval-act-seed51-unseen-random-20261218-5ep-h25-cpu-20261214/eval_info.json"
+      ]
+    }
+  },
+  "interpretation": "Success is the environment's terminal coverage event; partial reward/coverage is not counted as task success. These independently seeded rollouts are a small follow-up, not a reliability claim."
+}

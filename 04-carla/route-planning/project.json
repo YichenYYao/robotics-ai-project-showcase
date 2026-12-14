@@ -1,0 +1,160 @@
+{
+  "id": "carla-route-planning",
+  "category": "04-carla",
+  "title": "CARLA A* Route Planning and Navigation",
+  "subtitle": "Directed waypoint graph with closed-loop vehicle control",
+  "shortDescription": "A* planned a 67.18 m Town10HD_Opt route; the simulated vehicle reached within 3.80 m of the goal with zero collision events.",
+  "description": "A directed CARLA driving-waypoint graph is searched with A*. A lookahead controller follows the selected route. The project preserves a first long-route failure and a second successful run, plus synchronized RGB video, planned waypoints, vehicle states, and controls.",
+  "technicalObjectives": [
+    "Plan a directed road route with A*.",
+    "Track planned waypoints with a simulated vehicle.",
+    "Record synchronized RGB, pose, speed, controls, route progress, and collisions."
+  ],
+  "techStack": [
+    "CARLA 0.9.15",
+    "Python",
+    "A*",
+    "Synchronous simulation"
+  ],
+  "implementation": "A* searches 2 m CARLA driving-waypoint successors with Euclidean distance heuristic. A lookahead controller follows the route; CARLA sensor frames are synchronized with 20 Hz state samples.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "device": "NVIDIA GeForce RTX 3090 for CARLA rendering; CPU route search/control",
+    "simulator": "CARLA 0.9.15",
+    "worldMap": "Town10HD_Opt",
+    "sampleRateHz": 20,
+    "python": "3.10.22",
+    "ffmpeg": "6.1.1",
+    "fixedDeltaSeconds": 0.05,
+    "run": "runs/route-astar-02"
+  },
+  "results": "A* expanded 60 nodes and generated 34 waypoints over 67.18 m. The vehicle traveled 58.82 m in 12.3 s, ended 3.80 m from the goal (4 m tolerance), and recorded 0 collision events. The actual run has 246 synchronized frames at 20 Hz.",
+  "metrics": {
+    "routeReached": true,
+    "plannedRouteLengthM": 67.18473688624492,
+    "actualTravelDistanceM": 58.81975854109317,
+    "finalGoalDistanceM": 3.797570945306624,
+    "goalToleranceM": 4.0,
+    "collisionEvents": 0,
+    "meanSpeedMps": 4.79528203838679,
+    "frames": 246,
+    "sampleRateHz": 20,
+    "simulationSeconds": 12.3,
+    "expandedWaypointNodes": 60,
+    "plannedWaypoints": 34,
+    "meanDistanceToLaneCenterM": 0.6373951954037289,
+    "maximumDistanceToLaneCenterM": 2.570195978281573,
+    "coordinateConvention": {
+      "position": "CARLA map world coordinates, x/y/z metres",
+      "yaw": "degrees",
+      "time": "seconds",
+      "speed": "metres per second",
+      "controls": "normalized throttle/brake/steering commands"
+    },
+    "routeData": {
+      "plannedWaypoints": "runs/route-astar-02/planned-waypoints.csv",
+      "vehicleTrajectory": "runs/route-astar-02/trajectory.csv",
+      "cameraVideo": "media/demo.mp4"
+    }
+  },
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-carla-route-camera-01.png",
+      "webp": "media/screenshots/01-carla-route-camera-01.webp",
+      "thumbnail": "media/thumbnails/01-carla-route-camera-01.webp",
+      "caption": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording."
+    },
+    {
+      "png": "media/screenshots/02-carla-route-camera-02.png",
+      "webp": "media/screenshots/02-carla-route-camera-02.webp",
+      "thumbnail": "media/thumbnails/02-carla-route-camera-02.webp",
+      "caption": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording."
+    },
+    {
+      "png": "media/screenshots/03-carla-route-camera-03.png",
+      "webp": "media/screenshots/03-carla-route-camera-03.webp",
+      "thumbnail": "media/thumbnails/03-carla-route-camera-03.webp",
+      "caption": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording."
+    },
+    {
+      "png": "media/screenshots/04-carla-route-camera-04.png",
+      "webp": "media/screenshots/04-carla-route-camera-04.webp",
+      "thumbnail": "media/thumbnails/04-carla-route-camera-04.webp",
+      "caption": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording."
+    },
+    {
+      "png": "media/screenshots/05-carla-route-camera-05.png",
+      "webp": "media/screenshots/05-carla-route-camera-05.webp",
+      "thumbnail": "media/thumbnails/05-carla-route-camera-05.webp",
+      "caption": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording."
+    },
+    {
+      "png": "media/screenshots/08-route-planning-result-1920.png",
+      "webp": "media/screenshots/08-route-planning-result-1920.webp",
+      "thumbnail": "media/thumbnails/08-route-planning-result-1920.webp",
+      "caption": "Planned path compared with measured vehicle positions; completion, final goal distance, route length, collision count and recorded frame count are read from the real run data."
+    },
+    {
+      "png": "media/screenshots/09-goal-approach-1920.png",
+      "webp": "media/screenshots/09-goal-approach-1920.webp",
+      "thumbnail": "media/thumbnails/09-goal-approach-1920.webp",
+      "caption": "Goal-distance trace measured from the CARLA vehicle pose to the planned final waypoint."
+    }
+  ],
+  "screenshotCaptions": [
+    "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+    "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+    "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+    "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+    "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+    "Planned path compared with measured vehicle positions; completion, final goal distance, route length, collision count and recorded frame count are read from the real run data.",
+    "Goal-distance trace measured from the CARLA vehicle pose to the planned final waypoint."
+  ],
+  "charts": [
+    "media/charts/01-astar-route-vs-vehicle-trace.png",
+    "media/charts/02-state-and-control.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "CARLA 0.9.15 simulator and Town assets; original sources and license are documented in sources.md.",
+  "originalRepository": "https://github.com/carla-simulator/carla/releases/tag/0.9.15",
+  "license": "Portfolio code MIT; CARLA code MIT and CARLA assets CC-BY with upstream attribution. See sources.md.",
+  "environment": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "CARLA 0.9.15",
+      "Python 3.10.22",
+      "FFmpeg 6.1.1"
+    ]
+  },
+  "limitations": [
+    "Simulation only; no real-vehicle validation.",
+    "One successful route in Town10HD_Opt, with no dynamic traffic participants.",
+    "The route graph comes from CARLA map waypoints rather than sensor-built mapping.",
+    "An initial 1.08 km route attempt did not reach its goal within 45 s; it is preserved separately as runs/route-astar-01."
+  ],
+  "metricsPath": "metrics.json",
+  "additionalDemos": [
+    "runs/route-astar-01/camera.mp4"
+  ],
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json",
+  "environmentRecord": "environment.json",
+  "rawResult": "runs/route-astar-02/trajectory.csv",
+  "chartCaptions": [
+    "A* planned waypoint route and the actual vehicle trajectory, computed from saved coordinates.",
+    "Measured speed, steering, throttle and brake commands at the simulator sample times."
+  ],
+  "additionalDemoDescriptions": [
+    "Initial 45-second attempt did not reach goal; 1.08 km planned route."
+  ]
+}

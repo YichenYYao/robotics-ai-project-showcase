@@ -1,0 +1,162 @@
+{
+  "id": "mini-gpt",
+  "category": "08-llm-lab",
+  "title": "Mini GPT Character-Level Pretraining",
+  "subtitle": "Training from Scratch / Pretraining",
+  "shortDescription": "A 350k-parameter decoder-only Transformer trained from random initialization on 1.1M Shakespeare characters using CPU-only PyTorch.",
+  "description": "Custom character-level tokenizer and GPT-style decoder with causal multi-head attention, residual MLP blocks, AdamW optimization, held-out evaluation, and sampled text at multiple checkpoints.",
+  "technicalObjectives": [
+    "Implement an autoregressive decoder-only Transformer",
+    "Train and evaluate from random initialization on a small public text corpus",
+    "Export loss, attention, and actual generated text for inspection"
+  ],
+  "techStack": [
+    "Python 3.12.3",
+    "PyTorch 2.15.0+cpu",
+    "NumPy 2.5.5",
+    "Matplotlib 3.6.3",
+    "Pillow 10.2.0",
+    "GStreamer 1.24.2"
+  ],
+  "implementation": "Original implementation of a 3-layer, 4-head character-level decoder-only Transformer with 96-dimensional embeddings, a causal mask, weight-tied token/output weights, AdamW, gradient clipping, and autoregressive sampling. No pretrained model weights were used.",
+  "experimentalSetup": {
+    "execution": "Local workstation CPU",
+    "cpu": "13th Gen Intel Core i7-13650HX",
+    "logicalCores": 20,
+    "ram": "15 GiB system RAM",
+    "python": "3.12.3",
+    "pytorch": "2.15.0+cpu",
+    "cudaAvailable": false,
+    "dataset": "Tiny Shakespeare, 1,115,394 characters, 65-character vocabulary",
+    "split": "Ordered contiguous 80/10/10 train/validation/test",
+    "seed": 2026,
+    "trainingSteps": 800,
+    "batchSize": 32,
+    "contextLength": 96,
+    "threads": 6
+  },
+  "results": "Training loop took 63.66 seconds. Test-batch cross-entropy estimate fell from 4.1914 to 2.2010 nats per character. Full held-out test block mean was 2.2005 nats/character (3.1747 bits/character); validation loss fell from 4.1955 to 2.2054. Text remains noisy and the experiment is a small-scale language-modeling demonstration.",
+  "metrics": {
+    "training_steps": 800,
+    "seed": 2026,
+    "device": "CPU",
+    "parameter_count": 350304,
+    "vocabulary_size": 65,
+    "characters": 1115394,
+    "train_characters": 892315,
+    "validation_characters": 111539,
+    "test_characters": 111540,
+    "initial_train_loss": 4.193910010655721,
+    "initial_validation_loss": 4.19549085299174,
+    "initial_test_loss_estimate": 4.191397349039714,
+    "final_train_loss": 2.1626596689224242,
+    "final_validation_loss": 2.2054001092910767,
+    "final_test_loss_estimate": 2.2010411977767945,
+    "final_test_loss_chunk_mean": 2.2005017656996575,
+    "final_test_bits_per_character": 3.1746529848423037,
+    "training_elapsed_seconds": 63.659783758048434,
+    "torch_version": "2.15.0+cpu",
+    "split": "ordered contiguous 80/10/10",
+    "test_evaluation": "Non-overlapping full-block chunks of the held-out tail; reported alongside the randomized-batch estimate logged during training.",
+    "artifact_recovery_utc": "2026-12-06T06:41:26+00:00"
+  },
+  "metricsPath": "metrics.json",
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-model-architecture.png",
+      "webp": "media/screenshots/01-model-architecture.webp",
+      "thumbnail": "media/thumbnails/01-model-architecture.webp",
+      "caption": "Implemented decoder-only model: character and position embeddings, 3 causal attention blocks, and a weight-tied next-character head."
+    },
+    {
+      "png": "media/screenshots/02-training-loss.png",
+      "webp": "media/screenshots/02-training-loss.webp",
+      "thumbnail": "media/thumbnails/02-training-loss.webp",
+      "caption": "Measured train, validation, and held-out test batch cross-entropy at 0 and every 100 optimizer updates; no smoothing."
+    },
+    {
+      "png": "media/screenshots/03-generation-checkpoints.png",
+      "webp": "media/screenshots/03-generation-checkpoints.webp",
+      "thumbnail": "media/thumbnails/03-generation-checkpoints.webp",
+      "caption": "Unedited model samples saved at initialization and updates 100, 300, 500, 700, and 800; temperature 0.8, top-k 20."
+    },
+    {
+      "png": "media/screenshots/04-attention-heatmap.png",
+      "webp": "media/screenshots/04-attention-heatmap.webp",
+      "thumbnail": "media/thumbnails/04-attention-heatmap.webp",
+      "caption": "Attention probabilities from the trained checkpoint, final decoder layer, head 0, prompt “ROMEO:”; future positions are causally masked."
+    },
+    {
+      "png": "media/screenshots/05-tokenizer-vocabulary.png",
+      "webp": "media/screenshots/05-tokenizer-vocabulary.webp",
+      "thumbnail": "media/thumbnails/05-tokenizer-vocabulary.webp",
+      "caption": "Frequency counts computed from the downloaded Tiny Shakespeare text; the tokenizer maps each unique character to one integer ID."
+    },
+    {
+      "png": "media/screenshots/06-run-summary.png",
+      "webp": "media/screenshots/06-run-summary.webp",
+      "thumbnail": "media/thumbnails/06-run-summary.webp",
+      "caption": "Measured run settings and held-out metrics from results/run-02/metrics.json; limitations are stated in the figure."
+    },
+    {
+      "png": "media/screenshots/07-core-implementation.png",
+      "webp": "media/screenshots/07-core-implementation.webp",
+      "thumbnail": "media/thumbnails/07-core-implementation.webp",
+      "caption": "Readable excerpt from the project source showing causal masking, scaled dot-product attention, residual path, and feed-forward block."
+    }
+  ],
+  "screenshotCaptions": [
+    "Implemented decoder-only model: character and position embeddings, 3 causal attention blocks, and a weight-tied next-character head.",
+    "Measured train, validation, and held-out test batch cross-entropy at 0 and every 100 optimizer updates; no smoothing.",
+    "Unedited model samples saved at initialization and updates 100, 300, 500, 700, and 800; temperature 0.8, top-k 20.",
+    "Attention probabilities from the trained checkpoint, final decoder layer, head 0, prompt “ROMEO:”; future positions are causally masked.",
+    "Frequency counts computed from the downloaded Tiny Shakespeare text; the tokenizer maps each unique character to one integer ID.",
+    "Measured run settings and held-out metrics from results/run-02/metrics.json; limitations are stated in the figure.",
+    "Readable excerpt from the project source showing causal masking, scaled dot-product attention, residual path, and feed-forward block."
+  ],
+  "charts": [
+    "media/charts/01-model-architecture.png",
+    "media/charts/02-training-loss.png",
+    "media/charts/03-generation-checkpoints.png",
+    "media/charts/04-attention-heatmap.png",
+    "media/charts/05-tokenizer-vocabulary.png",
+    "media/charts/06-run-summary.png"
+  ],
+  "sourceCodePath": "src/train_gpt.py",
+  "documentationPath": "README.md",
+  "technicalNotesPath": "technical-notes.md",
+  "reproductionPath": "reproduction.md",
+  "status": "Completed",
+  "executionMode": "Training from Scratch",
+  "attribution": "Tiny Shakespeare text sourced from karpathy/char-rnn; the model and training code are original. See sources.md for source and license notes.",
+  "originalRepository": "https://github.com/karpathy/char-rnn",
+  "license": "Original project code; public-domain Shakespeare text via karpathy/char-rnn (no separate dataset license file); PyTorch BSD-3-Clause; NumPy BSD-3-Clause.",
+  "environment": {
+    "execution": "Local workstation CPU",
+    "os": "Linux x86_64 (Ubuntu 24.04 compatible)",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "logicalCores": 20,
+    "ram": "15 GiB",
+    "python": "3.12.3",
+    "pytorch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "cudaAvailable": false,
+    "projectVenvMatplotlib": "3.11.2",
+    "projectVenvPillow": "11.3.0",
+    "mediaPython": "3.12.3 system Python",
+    "mediaMatplotlib": "3.6.3",
+    "mediaPillow": "10.2.0",
+    "gstreamer": "1.24.2"
+  },
+  "limitations": "Small single-seed character-level run; contiguous split can shift play/style distributions; only 800 updates and 350,304 parameters; outputs do not establish general language understanding. Demo is a time-compressed slide reel of actual saved results, not a live training screen recording.",
+  "qualityChecks": {
+    "trainingReachedConfiguredSteps": true,
+    "metricsRecomputedFromArtifacts": true,
+    "screenshotsAndWebpDecoded": true,
+    "videoH264DecodeTested": true,
+    "allMediaPathsRelative": true,
+    "sourceAndLimitationsDocumented": true
+  }
+}

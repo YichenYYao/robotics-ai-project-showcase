@@ -1,0 +1,850 @@
+{
+  "experiment": "ACT inference action-horizon independent validation",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "trainingSteps": 5000,
+  "trainingLearningRate": 2e-06,
+  "task": "PushT-v0",
+  "device": "CPU; local computer; GPU not used",
+  "episodesPerSeedHorizon": 5,
+  "seeds": [
+    1023,
+    1024,
+    1025,
+    1026
+  ],
+  "horizons": [
+    100,
+    25
+  ],
+  "conditions": {
+    "100": {
+      "nEpisodes": 20,
+      "successes": 0,
+      "successRate": 0.0,
+      "meanCumulativeReward": 36.85359859891489,
+      "stdCumulativeReward": 31.052126154643062,
+      "meanMaximumCoverage": 0.4073768634126343,
+      "stdMaximumCoverage": 0.23826773642074817,
+      "perSeed": [
+        {
+          "seed": 1023,
+          "horizon": 100,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 30.054337762657287,
+          "meanMaximumCoverage": 0.3242708799937525,
+          "evalSeconds": 7.320111513137817,
+          "episodeCumulativeRewards": [
+            38.904706624256434,
+            0.0,
+            60.67266291092338,
+            45.554930355052925,
+            5.139388923053691
+          ],
+          "episodeMaximumCoverage": [
+            0.4508366276499476,
+            0.0,
+            0.3884851294813177,
+            0.42759373993476546,
+            0.3544389029027316
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 1024,
+          "horizon": 100,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 36.84949192530422,
+          "meanMaximumCoverage": 0.4060265035808941,
+          "evalSeconds": 7.0368828773498535,
+          "episodeCumulativeRewards": [
+            0.0,
+            60.67266291092338,
+            45.55493035505293,
+            5.139388923053691,
+            72.8804774374911
+          ],
+          "episodeMaximumCoverage": [
+            0.0,
+            0.3884851294813177,
+            0.4275937399347655,
+            0.3544389029027316,
+            0.8596147455856556
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 1025,
+          "horizon": 100,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 37.05777804040747,
+          "meanMaximumCoverage": 0.4402219241869302,
+          "evalSeconds": 7.044666290283203,
+          "episodeCumulativeRewards": [
+            60.67266291092338,
+            45.55493035505293,
+            5.139388923053691,
+            72.8804774374911,
+            1.041430575516254
+          ],
+          "episodeMaximumCoverage": [
+            0.3884851294813177,
+            0.4275937399347655,
+            0.3544389029027316,
+            0.8596147455856556,
+            0.17097710303018038
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 1026,
+          "horizon": 100,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 43.452786667290596,
+          "meanMaximumCoverage": 0.4589881458889603,
+          "evalSeconds": 7.505676984786987,
+          "episodeCumulativeRewards": [
+            45.554930355052925,
+            5.139388923053691,
+            72.8804774374911,
+            1.041430575516254,
+            92.64770604533899
+          ],
+          "episodeMaximumCoverage": [
+            0.42759373993476546,
+            0.3544389029027316,
+            0.8596147455856556,
+            0.17097710303018038,
+            0.48231623799146833
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "seed": 1023,
+          "episode": 0,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 1,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 2,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 3,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 4,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 0,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 1,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 2,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 3,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 4,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 0,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 1,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 2,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 3,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 4,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 0,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 1,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 2,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 3,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 4,
+          "horizon": 100,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        }
+      ]
+    },
+    "25": {
+      "nEpisodes": 20,
+      "successes": 0,
+      "successRate": 0.0,
+      "meanCumulativeReward": 90.1718202058156,
+      "stdCumulativeReward": 37.44976044747825,
+      "meanMaximumCoverage": 0.7096271513720522,
+      "stdMaximumCoverage": 0.21377209255315593,
+      "perSeed": [
+        {
+          "seed": 1023,
+          "horizon": 25,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 107.37017705596861,
+          "meanMaximumCoverage": 0.7140735911580218,
+          "evalSeconds": 8.127942562103271,
+          "episodeCumulativeRewards": [
+            103.28252394051995,
+            128.56071699537125,
+            111.42840008720391,
+            122.63914362915409,
+            70.94010062759388
+          ],
+          "episodeMaximumCoverage": [
+            0.44606279126802795,
+            0.9958944588255711,
+            0.5261861997366853,
+            0.6766968852213627,
+            0.9255276207384622
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 1024,
+          "horizon": 25,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 94.23657947157486,
+          "meanMaximumCoverage": 0.7711509747275285,
+          "evalSeconds": 8.156238794326782,
+          "episodeCumulativeRewards": [
+            128.56071699537125,
+            111.42840008720391,
+            122.63914362915409,
+            70.94010062759388,
+            37.6145360185512
+          ],
+          "episodeMaximumCoverage": [
+            0.9958944588255711,
+            0.5261861997366853,
+            0.6766968852213627,
+            0.9255276207384622,
+            0.7314497091155608
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 1025,
+          "horizon": 25,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 76.27709064556738,
+          "meanMaximumCoverage": 0.636940132725887,
+          "evalSeconds": 8.38267183303833,
+          "episodeCumulativeRewards": [
+            111.42840008720391,
+            122.63914362915409,
+            70.94010062759388,
+            37.6145360185512,
+            38.7632728653339
+          ],
+          "episodeMaximumCoverage": [
+            0.5261861997366853,
+            0.6766968852213627,
+            0.9255276207384622,
+            0.7314497091155607,
+            0.3248402488173639
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "seed": 1026,
+          "horizon": 25,
+          "nEpisodes": 5,
+          "successes": 0,
+          "successRate": 0.0,
+          "meanCumulativeReward": 82.80343365015156,
+          "meanMaximumCoverage": 0.7163439068767716,
+          "evalSeconds": 8.561625719070435,
+          "episodeCumulativeRewards": [
+            122.63914362915409,
+            70.94010062759388,
+            37.6145360185512,
+            38.7632728653339,
+            144.06011511012474
+          ],
+          "episodeMaximumCoverage": [
+            0.6766968852213627,
+            0.9255276207384622,
+            0.7314497091155607,
+            0.32484024881736384,
+            0.9232050704911088
+          ],
+          "episodeSuccess": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "videos": [
+        {
+          "seed": 1023,
+          "episode": 0,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 1,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 2,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 3,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1023,
+          "episode": 4,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 0,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 1,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 2,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 3,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1024,
+          "episode": 4,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 0,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 1,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 2,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 3,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1025,
+          "episode": 4,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 0,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_0.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 1,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_1.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 2,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_2.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 3,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_3.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        },
+        {
+          "seed": 1026,
+          "episode": 4,
+          "horizon": 25,
+          "source": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_4.mp4",
+          "framesDecoded": 300,
+          "fps": 10.0,
+          "resolution": "384x384",
+          "codecTag": "h264"
+        }
+      ]
+    }
+  },
+  "pairingAudit": {
+    "pairsChecked": 20,
+    "nearMatchedUnderMAE0_05": 4,
+    "pixelExact": 1,
+    "perEpisode": [
+      {
+        "seed": 1023,
+        "episode": 0,
+        "initialFrameMAE": 0.013592755353009259,
+        "visuallyNearMatched": true,
+        "pixelExact": false
+      },
+      {
+        "seed": 1023,
+        "episode": 1,
+        "initialFrameMAE": 0.8176427770543981,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1023,
+        "episode": 2,
+        "initialFrameMAE": 0.8447785554108797,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1023,
+        "episode": 3,
+        "initialFrameMAE": 0.7705439814814815,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1023,
+        "episode": 4,
+        "initialFrameMAE": 0.833740234375,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1024,
+        "episode": 0,
+        "initialFrameMAE": 0.0,
+        "visuallyNearMatched": true,
+        "pixelExact": true
+      },
+      {
+        "seed": 1024,
+        "episode": 1,
+        "initialFrameMAE": 0.8447785554108797,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1024,
+        "episode": 2,
+        "initialFrameMAE": 0.7705439814814815,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1024,
+        "episode": 3,
+        "initialFrameMAE": 0.833740234375,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1024,
+        "episode": 4,
+        "initialFrameMAE": 0.8346783673321759,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1025,
+        "episode": 0,
+        "initialFrameMAE": 0.04408546730324074,
+        "visuallyNearMatched": true,
+        "pixelExact": false
+      },
+      {
+        "seed": 1025,
+        "episode": 1,
+        "initialFrameMAE": 0.7705439814814815,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1025,
+        "episode": 2,
+        "initialFrameMAE": 0.833740234375,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1025,
+        "episode": 3,
+        "initialFrameMAE": 0.8346783673321759,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1025,
+        "episode": 4,
+        "initialFrameMAE": 0.7947478117766203,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1026,
+        "episode": 0,
+        "initialFrameMAE": 0.003551341869212963,
+        "visuallyNearMatched": true,
+        "pixelExact": false
+      },
+      {
+        "seed": 1026,
+        "episode": 1,
+        "initialFrameMAE": 0.833740234375,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1026,
+        "episode": 2,
+        "initialFrameMAE": 0.8346783673321759,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1026,
+        "episode": 3,
+        "initialFrameMAE": 0.7947478117766203,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      },
+      {
+        "seed": 1026,
+        "episode": 4,
+        "initialFrameMAE": 0.8623001663773148,
+        "visuallyNearMatched": false,
+        "pixelExact": false
+      }
+    ],
+    "conclusion": "Same seed arguments were used. Interpret as paired only for the episode pairs whose decoded first-frame MAE is below 0.05; the aggregate comparison is descriptive regardless."
+  },
+  "videoValidation": {
+    "expectedFrames": 300,
+    "expectedFPS": 10,
+    "expectedResolution": "384x384",
+    "codec": "H.264"
+  },
+  "notes": "Inference-only controlled horizon comparison on a previously trained ACT checkpoint; no weights changed. Same seed arguments were used for both horizons and paired initial frames are audited below."
+}

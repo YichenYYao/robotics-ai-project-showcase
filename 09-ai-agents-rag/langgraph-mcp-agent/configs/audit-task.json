@@ -1,0 +1,10 @@
+{
+  "task": "Audit the CARLA lane-following run. Verify distance, collisions, RMS and maximum absolute lane-center error against thresholds: distance >= 47 m, collision count == 0, RMS <= 0.03 m, max absolute error <= 0.05 m. Identify evidence files and give a short, evidence-grounded verdict.",
+  "run_id": "carla-gmu-lane-run",
+  "thresholds": {
+    "minimum_distance_m": 47.0,
+    "maximum_collision_events": 0,
+    "maximum_rms_lane_center_error_m": 0.03,
+    "maximum_abs_lane_center_error_m": 0.05
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "execution": "GMU workstation",
+  "operatingSystem": "Ubuntu 24.04.5 LTS",
+  "device": "NVIDIA GeForce RTX 3090",
+  "driver": "580.178.04",
+  "versions": [
+    "LeRobot 0.4.4",
+    "gym-pusht 0.1.8",
+    "PyTorch 2.10.0 (CUDA 12.8)",
+    "Transformers 4.57.6"
+  ]
+}

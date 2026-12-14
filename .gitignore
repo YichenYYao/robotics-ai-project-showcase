@@ -1,0 +1,18 @@
+# Keep runtime environments, caches and generated checkpoints out of source control
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+cache/
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+.env
+.env.*
+!.env.example
+.DS_Store

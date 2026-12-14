@@ -1,0 +1,11 @@
+{
+  "execution": "GMU workstation",
+  "operatingSystem": "Ubuntu 24.04.5 LTS",
+  "device": "NVIDIA GeForce RTX 3090",
+  "driver": "580.178.04",
+  "versions": [
+    "CARLA 0.9.15",
+    "Python 3.10",
+    "FFmpeg 6.1.1"
+  ]
+}

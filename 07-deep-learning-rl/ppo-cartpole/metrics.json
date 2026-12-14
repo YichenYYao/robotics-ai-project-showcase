@@ -1,0 +1,12 @@
+{
+  "Random": {
+    "mean_return": 21.1,
+    "std_return": 8.566796367370944,
+    "episodes_at_500": 0
+  },
+  "PPO": {
+    "mean_return": 446.95,
+    "std_return": 49.49492398216205,
+    "episodes_at_500": 8
+  }
+}

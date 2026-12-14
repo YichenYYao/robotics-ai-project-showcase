@@ -1,0 +1,13 @@
+{
+  "model": "Unitree Go2 (MuJoCo Menagerie)",
+  "model_xml": "assets/mujoco_menagerie/unitree_go2/scene.xml",
+  "controller": "joint-space PD + MuJoCo bias-force compensation",
+  "gait": "diagonal trot with stand, forward, turn-left, forward phases",
+  "duration_s": 12.0,
+  "sample_hz": 50,
+  "physics_dt_s": 0.002,
+  "seed": 7,
+  "device": "CPU",
+  "coordinates": "+X forward, +Y left, +Z up; meters, radians, seconds",
+  "quaternion_order": "WXYZ"
+}

@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_source": "local workstation Hugging Face cache",
+  "task": "verifiable integer arithmetic with XML-style answer tag",
+  "seed": 42,
+  "train_examples": 16,
+  "heldout_examples": 8,
+  "num_generations": 2,
+  "per_device_train_batch_size": 4,
+  "epochs": 3,
+  "max_completion_length": 64,
+  "learning_rate": 0.00001,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "device": "RTX 3090",
+  "cuda_visible_devices": "1",
+  "vllm": false,
+  "aggregate_gpu_memory_watchdog_mib": 30000
+}

@@ -1,0 +1,169 @@
+{
+  "id": "driving-perception",
+  "category": "04-carla",
+  "title": "CARLA Driving Perception with YOLO11n and ByteTrack",
+  "subtitle": "Simulation camera · pretrained detection · multi-object tracking",
+  "shortDescription": "CARLA recorded a 12-second Town10HD_Opt RGB sensor run (240 frames at 20 Hz) with ten Traffic Manager vehicles. Pretrained YOLO11n + ByteTrack processed every frame on an RTX 3090 at 47.12 pipeline frames/s, producing 225 prediction rows and 19 clip-local tracker IDs. No ground-truth accuracy is claimed.",
+  "description": "CARLA recorded a 12-second Town10HD_Opt RGB sensor run (240 frames at 20 Hz) with ten Traffic Manager vehicles. Pretrained YOLO11n + ByteTrack processed every frame on an RTX 3090 at 47.12 pipeline frames/s, producing 225 prediction rows and 19 clip-local tracker IDs. No ground-truth accuracy is claimed. The source CARLA RGB video, per-frame predictions, ego/traffic telemetry, logs, and H.264 output are preserved. The capture process hit a native actor-cleanup error only after writing all artifacts; the log and exact executed script remain available.",
+  "technicalObjectives": [
+    "Capture camera images and traffic actor states from CARLA.",
+    "Run a pretrained detector and ByteTrack on every saved simulator frame.",
+    "Export per-frame boxes, classes, confidence, track IDs, annotated H.264, and measured processing throughput.",
+    "Record limitations and avoid ground-truth claims without labels."
+  ],
+  "techStack": [
+    "CARLA 0.9.15",
+    "Python 3.10.22 (CARLA API)",
+    "Python 3.12.3 (inference)",
+    "PyTorch 2.11.0+cu130",
+    "CUDA 13.0",
+    "Ultralytics 8.4.227",
+    "YOLO11n COCO pretrained checkpoint",
+    "ByteTrack",
+    "OpenCV 5.1.0",
+    "FFmpeg 6.1.1",
+    "NVIDIA GeForce RTX 3090"
+  ],
+  "implementation": "Synchronous 20 Hz CARLA RGB sensor capture at 1280×720. Ten Traffic Manager vehicles were spawned. A separate project-scoped Python inference environment replayed the H.264 sensor video through pretrained YOLO11n at image size 640 and confidence 0.18, then tracked frame detections with ByteTrack.",
+  "experimentalSetup": {
+    "execution_host": "GMU workstation",
+    "operating_system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "carla_capture": {
+      "carla": "0.9.15",
+      "python": "3.10.22",
+      "numpy": "2.2.6",
+      "device": "NVIDIA GeForce RTX 3090",
+      "rpc_port": 2288,
+      "traffic_manager_port": 8088,
+      "execution": "headless rendered CARLA simulation"
+    },
+    "perception": {
+      "python": "3.12.3",
+      "pytorch": "2.11.0+cu130",
+      "cuda_runtime": "13.0",
+      "ultralytics": "8.4.227",
+      "opencv": "5.1.0",
+      "ffmpeg": "6.1.1",
+      "device": "NVIDIA GeForce RTX 3090",
+      "cuda_visible_devices": "1 on host; mapped to logical CUDA device 0",
+      "reproduction_environment": "project-scoped .venv cloned from pinned YOLO dependency environment after the recorded run; imported device mapping verified"
+    },
+    "nvidia_driver": "580.178.04",
+    "checkpoint": {
+      "filename": "yolo11n.pt",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "source": "Ultralytics pretrained YOLO11n COCO checkpoint; not included in web export"
+    }
+  },
+  "results": "CARLA recorded a 12-second Town10HD_Opt RGB sensor run (240 frames at 20 Hz) with ten Traffic Manager vehicles. Pretrained YOLO11n + ByteTrack processed every frame on an RTX 3090 at 47.12 pipeline frames/s, producing 225 prediction rows and 19 clip-local tracker IDs. No ground-truth accuracy is claimed. Processing plus annotation/encoding took 5.093 s (47.12 frames/s). Class rows: 81 person, 71 traffic light, 48 motorcycle, and 25 car. These are detector predictions, not verified object counts. No precision, recall, mAP, or peak VRAM is reported.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-carla-camera.png",
+      "webp": "media/screenshots/01-carla-camera.webp",
+      "thumbnail": "media/thumbnails/01-carla-camera-thumb.webp",
+      "caption": "Original CARLA RGB camera view captured in Town10HD_Opt during the 12-second simulation. Ten traffic vehicles were spawned."
+    },
+    {
+      "png": "media/screenshots/02-yolo-bytetrack.png",
+      "webp": "media/screenshots/02-yolo-bytetrack.webp",
+      "thumbnail": "media/thumbnails/02-yolo-bytetrack-thumb.webp",
+      "caption": "YOLO11n boxes and ByteTrack IDs overlaid on a saved CARLA camera frame with detections."
+    },
+    {
+      "png": "media/screenshots/03-tracked-road-users.png",
+      "webp": "media/screenshots/03-tracked-road-users.webp",
+      "thumbnail": "media/thumbnails/03-tracked-road-users-thumb.webp",
+      "caption": "Tracked CARLA road participants with class, confidence, bounding box and persistent ID."
+    },
+    {
+      "png": "media/screenshots/04-multi-object-frame.png",
+      "webp": "media/screenshots/04-multi-object-frame.webp",
+      "thumbnail": "media/thumbnails/04-multi-object-frame-thumb.webp",
+      "caption": "A high-detection frame showing the model predictions and tracker IDs; predictions are not ground truth."
+    },
+    {
+      "png": "media/screenshots/05-detections-by-class.png",
+      "webp": "media/screenshots/05-detections-by-class.webp",
+      "thumbnail": "media/thumbnails/05-detections-by-class-thumb.webp",
+      "caption": "Measured per-class detection rows across the 240-frame run, generated from detections.csv."
+    },
+    {
+      "png": "media/screenshots/06-detection-timeline.png",
+      "webp": "media/screenshots/06-detection-timeline.webp",
+      "thumbnail": "media/thumbnails/06-detection-timeline-thumb.webp",
+      "caption": "Measured number of detector rows per frame over simulation time, generated from per-frame.json."
+    },
+    {
+      "png": "media/screenshots/07-performance-summary.png",
+      "webp": "media/screenshots/07-performance-summary.webp",
+      "thumbnail": "media/thumbnails/07-performance-summary-thumb.webp",
+      "caption": "Run summary: 240 frames, ten traffic actors, 19 track IDs, and 47.12 frames/s measured processing rate."
+    }
+  ],
+  "screenshotCaptions": [
+    "Original CARLA RGB camera view captured in Town10HD_Opt during the 12-second simulation. Ten traffic vehicles were spawned.",
+    "YOLO11n boxes and ByteTrack IDs overlaid on a saved CARLA camera frame with detections.",
+    "Tracked CARLA road participants with class, confidence, bounding box and persistent ID.",
+    "A high-detection frame showing the model predictions and tracker IDs; predictions are not ground truth.",
+    "Measured per-class detection rows across the 240-frame run, generated from detections.csv.",
+    "Measured number of detector rows per frame over simulation time, generated from per-frame.json.",
+    "Run summary: 240 frames, ten traffic actors, 19 track IDs, and 47.12 frames/s measured processing rate."
+  ],
+  "charts": [
+    "media/charts/detections-by-class.png",
+    "media/charts/detections-over-time.png"
+  ],
+  "sourceCodePath": "src/capture_carla.py",
+  "documentationPath": "README.md",
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md",
+  "executionMode": "Open-source Simulation / Pretrained Model Inference / Multi-object Tracking",
+  "attribution": "CARLA 0.9.15 simulator; CARLA assets CC-BY. Ultralytics YOLO11n pretrained COCO checkpoint and ByteTrack integration; YOLO11 model licensing is AGPL-3.0 or Enterprise. See sources.md.",
+  "originalRepository": "https://github.com/carla-simulator/carla",
+  "license": "CARLA code MIT and CARLA assets CC-BY; YOLO11 models AGPL-3.0 or Enterprise; custom project code has no separate license supplied. See sources.md.",
+  "environment": {
+    "execution_host": "GMU workstation",
+    "operating_system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "carla_capture": {
+      "carla": "0.9.15",
+      "python": "3.10.22",
+      "numpy": "2.2.6",
+      "device": "NVIDIA GeForce RTX 3090",
+      "rpc_port": 2288,
+      "traffic_manager_port": 8088,
+      "execution": "headless rendered CARLA simulation"
+    },
+    "perception": {
+      "python": "3.12.3",
+      "pytorch": "2.11.0+cu130",
+      "cuda_runtime": "13.0",
+      "ultralytics": "8.4.227",
+      "opencv": "5.1.0",
+      "ffmpeg": "6.1.1",
+      "device": "NVIDIA GeForce RTX 3090",
+      "cuda_visible_devices": "1 on host; mapped to logical CUDA device 0",
+      "reproduction_environment": "project-scoped .venv cloned from pinned YOLO dependency environment after the recorded run; imported device mapping verified"
+    },
+    "nvidia_driver": "580.178.04",
+    "checkpoint": {
+      "filename": "yolo11n.pt",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "source": "Ultralytics pretrained YOLO11n COCO checkpoint; not included in web export"
+    }
+  },
+  "limitations": "No ground-truth labels; detector output may contain false positives and overlapping classifications. One short 12-second Town10HD_Opt run; 19 ByteTrack IDs are clip-local, not CARLA actor IDs. Pretrained model, no custom training. Native CARLA Python cleanup aborted after writing all results; source includes a later unverified cleanup change. No peak VRAM metric. Demo appends a 5-second results card to the 12-second annotated recording; simulator capture is not live hardware footage.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json",
+  "sourceData": {
+    "cameraVideo": "runs/carla-perception-01/camera.mp4",
+    "annotatedVideo": "runs/carla-perception-01/yolo/detection-tracking.mp4",
+    "egoTrajectory": "runs/carla-perception-01/ego-trajectory.csv",
+    "trafficActors": "runs/carla-perception-01/traffic-actors.csv",
+    "detections": "runs/carla-perception-01/yolo/detections.jsonl",
+    "perFrame": "runs/carla-perception-01/yolo/per-frame.json"
+  },
+  "status": "Completed"
+}

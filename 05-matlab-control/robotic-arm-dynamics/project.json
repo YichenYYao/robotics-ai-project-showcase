@@ -1,0 +1,158 @@
+{
+  "id": "robotic-arm-dynamics",
+  "category": "05-matlab-control",
+  "title": "Planar 2R Robotic Arm Dynamics",
+  "subtitle": "SciPy nonlinear dynamics with computed-torque tracking",
+  "shortDescription": "A 15-second SciPy simulation integrated a nonlinear 2R arm model at 100 Hz, tracked joint references through a 0.2-second disturbance, and recorded torques and end-effector error.",
+  "description": "Custom Python/SciPy implementation of planar rigid-link manipulator dynamics with inertia coupling, Coriolis terms, gravity, viscous friction, torque saturation and a measured disturbance. The run exports joint states, torque and browser-ready link geometry.",
+  "technicalObjectives": [
+    "Implement forward kinematics and nonlinear forward dynamics for a two-link planar arm.",
+    "Track joint references with computed-torque control and bounded actuator effort.",
+    "Record torque, velocity, acceleration, end-effector error and linearized state-space data."
+  ],
+  "techStack": [
+    "Python 3.12.16",
+    "NumPy 2.5.5",
+    "SciPy 1.18.1",
+    "Matplotlib 3.11.2",
+    "Pillow 13.0.0",
+    "FFmpeg 6.1.1"
+  ],
+  "implementation": "Custom planar 2R model and computed-torque controller, integrated with SciPy solve_ivp DOP853. MATLAB and Simulink were not used.",
+  "experimentalSetup": {
+    "execution": "GMU workstation CPU",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU; workstation GPUs unused",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "ffmpeg": "6.1.1",
+    "duration_s": 15.0,
+    "sample_rate_hz": 100.0,
+    "samples": 1501,
+    "initial_q_rad": [
+      -0.35,
+      0.25
+    ],
+    "disturbance_window_s": [
+      4.5,
+      4.7
+    ],
+    "disturbance_torque_Nm": [
+      0.8,
+      -0.5
+    ]
+  },
+  "results": "Joint RMS error after 1 s: 0.0801 rad; end-effector RMS path error: 0.02455 m; final end-effector error: 1.24e-16 m; max absolute commanded torque: 8.0 N·m and saturation on 0.63% of samples.",
+  "metrics": {
+    "runId": "run-03",
+    "model": "custom planar 2R rigid-link arm; no external robot asset",
+    "duration_s": 15.0,
+    "sample_rate_hz": 100.0,
+    "samples": 1501,
+    "solver": "SciPy solve_ivp DOP853",
+    "solver_rtol": 1e-09,
+    "solver_atol": 1e-11,
+    "joint_rms_tracking_error_rad_after_1s": 0.08012386158750166,
+    "end_effector_rms_tracking_error_m_after_1s": 0.024547076401001185,
+    "end_effector_final_error_m": 1.2412670766236366e-16,
+    "max_abs_torque_Nm": 8.0,
+    "torque_saturation_fraction": 0.006329113924050633,
+    "disturbance_window_s": [
+      4.5,
+      4.7
+    ],
+    "disturbance_torque_Nm": [
+      0.8,
+      -0.5
+    ],
+    "coordinate_frame": "vertical X-Z plane; +X right, +Z up; joint angles CCW from +X",
+    "rotation_representation": "planar scalar joint angles in rad",
+    "raw_metrics": "results/run-03/metrics.json",
+    "trajectory": "results/run-03/trajectory.csv",
+    "web_trajectory": "results/run-03/web-trajectory.json",
+    "linearized_model": "results/run-03/state-space-linearization.json"
+  },
+  "metricsPath": "metrics.json",
+  "coverImage": "media/run-03/cover.webp",
+  "demoVideo": "media/run-03/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/run-03/screenshots/01-arm-configuration.png",
+      "webp": "media/run-03/screenshots/01-arm-configuration.webp",
+      "thumbnail": "media/run-03/screenshots/thumbnails/01-arm-configuration.webp",
+      "caption": "Five selected poses from the simulated two-link arm at 0, 2, 4.5, 7 and 10 seconds."
+    },
+    {
+      "png": "media/run-03/screenshots/02-joint-angle-tracking.png",
+      "webp": "media/run-03/screenshots/02-joint-angle-tracking.webp",
+      "thumbnail": "media/run-03/screenshots/thumbnails/02-joint-angle-tracking.webp",
+      "caption": "Actual and reference joint angles from the 15-second SciPy dynamics run."
+    },
+    {
+      "png": "media/run-03/screenshots/03-joint-velocity-response.png",
+      "webp": "media/run-03/screenshots/03-joint-velocity-response.webp",
+      "thumbnail": "media/run-03/screenshots/thumbnails/03-joint-velocity-response.webp",
+      "caption": "Actual and reference joint velocities during the simulated trajectory."
+    },
+    {
+      "png": "media/run-03/screenshots/04-joint-torque-disturbance.png",
+      "webp": "media/run-03/screenshots/04-joint-torque-disturbance.webp",
+      "thumbnail": "media/run-03/screenshots/thumbnails/04-joint-torque-disturbance.webp",
+      "caption": "Joint torque response, including the external torque pulse from 4.5 to 4.7 seconds."
+    },
+    {
+      "png": "media/run-03/screenshots/05-end-effector-path.png",
+      "webp": "media/run-03/screenshots/05-end-effector-path.webp",
+      "thumbnail": "media/run-03/screenshots/thumbnails/05-end-effector-path.webp",
+      "caption": "Actual and reference end-effector paths in the vertical X-Z plane."
+    },
+    {
+      "png": "media/run-03/screenshots/06-dynamics-model-and-metrics.png",
+      "webp": "media/run-03/screenshots/06-dynamics-model-and-metrics.webp",
+      "thumbnail": "media/run-03/screenshots/thumbnails/06-dynamics-model-and-metrics.webp",
+      "caption": "Dynamics equation, physical parameters and measured tracking errors for the model."
+    }
+  ],
+  "screenshotCaptions": [
+    "Five selected poses from the simulated two-link arm at 0, 2, 4.5, 7 and 10 seconds.",
+    "Actual and reference joint angles from the 15-second SciPy dynamics run.",
+    "Actual and reference joint velocities during the simulated trajectory.",
+    "Joint torque response, including the external torque pulse from 4.5 to 4.7 seconds.",
+    "Actual and reference end-effector paths in the vertical X-Z plane.",
+    "Dynamics equation, physical parameters and measured tracking errors for the model."
+  ],
+  "charts": [
+    "media/run-03/charts/02-joint-angle-tracking.png",
+    "media/run-03/charts/03-joint-velocity-response.png",
+    "media/run-03/charts/04-joint-torque-disturbance.png",
+    "media/run-03/charts/05-end-effector-path.png",
+    "media/run-03/charts/06-dynamics-model-and-metrics.png"
+  ],
+  "sourceCodePath": "src/simulate_2r.py",
+  "documentationPath": "README.md",
+  "technicalNotesPath": "technical-notes.md",
+  "reproductionPath": "reproduction.md",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "Custom dynamics, controller and simulation. General manipulator equations referenced in sources.md. SciPy solve_ivp is BSD-licensed; no external robot mesh or dataset used.",
+  "originalRepository": null,
+  "license": "Custom project code has no public license assigned; SciPy dependency BSD-style license.",
+  "environment": {
+    "execution": "GMU workstation CPU",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "versions": [
+      "Python 3.12.16",
+      "NumPy 2.5.5",
+      "SciPy 1.18.1",
+      "Matplotlib 3.11.2",
+      "Pillow 13.0.0",
+      "FFmpeg 6.1.1"
+    ],
+    "device": "CPU only; GPUs unused"
+  },
+  "limitations": "Ideal planar two-link rigid model with no payload, contacts, link collision, joint limits, actuator bandwidth, backlash or sensor noise. Computed-torque controller uses the same exact dynamics as the plant. This is a custom simulation, not a physical robot result.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

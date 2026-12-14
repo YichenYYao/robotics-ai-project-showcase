@@ -1,0 +1,162 @@
+{
+  "projectId": "act-imitation",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU, CUDA physical index 0",
+  "python": "3.12.3",
+  "pytorch": "2.10.0+cu128",
+  "lerobot": "0.4.4",
+  "trainingRun": "runs/act-105k-fresh-coloraug-chunk25-seed50-4060-run08",
+  "trainingSteps": 5000,
+  "trainingSeed": 50,
+  "trainingChunkSize": 25,
+  "trainingActionSteps": 25,
+  "trainingBatchSize": 2,
+  "learningRate": 5e-06,
+  "imageAugmentation": "ColorJitter up to three transforms",
+  "startingCheckpoint": "runs/act-100k-base-adapted-chunk25-20261213",
+  "checkpointAdaptation": "Linear interpolation of decoder positional embeddings 100->25 and VAE encoder positional embeddings 102->27; original checkpoint preserved.",
+  "lastLoggedTrainingLoss": 0.116,
+  "trainingDurationSeconds": 184,
+  "evaluationRun": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213",
+  "evaluationSeed": 2043,
+  "same20RuntimeAssertedStates": true,
+  "episodes": 20,
+  "successes": 3,
+  "successRatePercent": 15.0,
+  "meanReward": 96.3983651190158,
+  "meanMaxCoverage": 0.7609900311334009,
+  "evaluationDurationSeconds": 24.7658429145813,
+  "episodeSuccess": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "episodeRewards": [
+    90.85875766633727,
+    0.0,
+    57.98471345547109,
+    166.8451767133722,
+    1.0149120388420438,
+    0.0,
+    113.12759943528849,
+    78.23650788348573,
+    135.8266545270547,
+    88.92020071723374,
+    171.12105774197656,
+    95.39918831606556,
+    45.67434199763106,
+    88.47524946477392,
+    146.06393799299178,
+    173.29988000473546,
+    108.93321772763248,
+    201.01356902580113,
+    64.61035891429627,
+    100.56197875732663
+  ],
+  "episodeMaxCoverage": [
+    1.0,
+    0.0,
+    0.6619009263140795,
+    0.980434398237328,
+    0.10362134161944635,
+    0.0,
+    0.9890150769861499,
+    0.8011631944293529,
+    0.5606227208603419,
+    0.9158213763633631,
+    0.9901327283509382,
+    1.0,
+    1.0,
+    0.9848287092034974,
+    0.9970650785823333,
+    0.8865751606728106,
+    0.41639765758961556,
+    0.9660358599317663,
+    0.9812949360268551,
+    0.9848914575001398
+  ],
+  "videos": [
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_0.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_1.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_2.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_3.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_4.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_5.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_6.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_7.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_8.mp4",
+    "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_9.mp4"
+  ],
+  "limitations": "Only 3/20 success; single seed and small held-out set. The seed49 chunk100 checkpoint on same states with n_action_steps=25 achieved 7/20; chunk-size adaptation did not improve success rate.",
+  "videoValidation": {
+    "clips": [
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_0.mp4",
+        "frames": 192,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_1.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_2.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_3.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_4.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_5.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_6.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_7.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_8.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_9.mp4",
+        "frames": 300,
+        "decoded": true
+      }
+    ],
+    "allDecoded": true
+  }
+}

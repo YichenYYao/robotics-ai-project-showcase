@@ -1,0 +1,123 @@
+{
+  "id": "moveit2-manipulation",
+  "category": "02-ros2-gazebo",
+  "title": "Panda Cartesian Motion Planning with MoveIt 2",
+  "subtitle": "Custom Implementation / Open-source Reproduction / Simulation",
+  "shortDescription": "A ROS 2 MoveGroup action planned and executed a Panda end-effector goal through OMPL RRTConnect and the demo mock controller. The 53-point trajectory finished 13.46 mm from the target, inside its 15 mm tolerance.",
+  "description": "The MoveIt 2 Panda demo loaded its official URDF/SRDF and mock ros2_control components. A custom action client sent the Cartesian goal, recorded the returned joint trajectory, and reconstructed the end-effector path from the installed Panda URDF. The controller logs confirmed successful simulated execution.",
+  "technicalObjectives": [
+    "Send a Cartesian pose constraint to MoveIt2 in panda_link0.",
+    "Plan collision-aware motion for the seven-joint Panda arm.",
+    "Execute through the stock mock controller and export joint and Cartesian trajectory data."
+  ],
+  "techStack": [
+    "ROS 2 Jazzy",
+    "MoveIt2 Panda resources 3.1.0",
+    "OMPL geometric::RRTConnect",
+    "mock_components / ros2_control",
+    "Python rclpy",
+    "SciPy",
+    "Matplotlib",
+    "imageio-ffmpeg"
+  ],
+  "implementation": "A custom Python rclpy client sends moveit_msgs/action/MoveGroup for group panda_arm and end-effector panda_link8. The pose uses a 15 mm spherical position constraint and 0.08 rad orientation tolerance. FK uses the installed Panda URDF and saved joint states.",
+  "experimentalSetup": "Ubuntu 24.04.5, ROS 2 Jazzy, MoveIt Panda demo launch, CPU mock_components controller. Target xyz=[0.42,0.18,0.42] m; orientation XYZW=[0,0,0,1]; 5 attempts, 8 s planning budget, 0.2 velocity and acceleration scales.",
+  "results": {
+    "moveit_success": true,
+    "moveit_error_code": 1,
+    "trajectory_points": 53,
+    "trajectory_duration_s": 5.135602825,
+    "action_wall_time_s": 5.284017785976175,
+    "end_effector_target_error_mm": 13.463786406969954,
+    "target_tolerance_mm": 15.0,
+    "controller_log": "Goal reached, success; SUCCEEDED"
+  },
+  "metrics": [
+    {
+      "name": "action_success",
+      "value": true
+    },
+    {
+      "name": "trajectory_points",
+      "value": 53,
+      "unit": "points"
+    },
+    {
+      "name": "trajectory_duration",
+      "value": 5.135602825,
+      "unit": "s"
+    },
+    {
+      "name": "action_wall_time",
+      "value": 5.284017785976175,
+      "unit": "s"
+    },
+    {
+      "name": "FK goal error",
+      "value": 13.463786406969954,
+      "unit": "mm"
+    }
+  ],
+  "metricsPath": "runs/mock-panda-01/results/result.json",
+  "coverImage": "media/gmu-mock-05/cover.webp",
+  "demoVideo": "media/gmu-mock-05/demo.mp4",
+  "screenshots": [
+    "media/gmu-mock-05/screenshots/01-start-state.png",
+    "media/gmu-mock-05/screenshots/02-arm-motion-early.png",
+    "media/gmu-mock-05/screenshots/03-arm-motion-midpoint.png",
+    "media/gmu-mock-05/screenshots/04-arm-motion-late.png",
+    "media/gmu-mock-05/screenshots/05-target-pose.png"
+  ],
+  "screenshotCaptions": [
+    {
+      "file": "01-start-state.png",
+      "caption": "Kinematic Panda arm and synchronized joint trajectory at 0.00 s, reconstructed from the actual MoveIt2 returned joint trajectory and the installed Panda URDF."
+    },
+    {
+      "file": "02-arm-motion-early.png",
+      "caption": "Kinematic Panda arm and synchronized joint trajectory at 1.20 s, reconstructed from the actual MoveIt2 returned joint trajectory and the installed Panda URDF."
+    },
+    {
+      "file": "03-arm-motion-midpoint.png",
+      "caption": "Kinematic Panda arm and synchronized joint trajectory at 2.60 s, reconstructed from the actual MoveIt2 returned joint trajectory and the installed Panda URDF."
+    },
+    {
+      "file": "04-arm-motion-late.png",
+      "caption": "Kinematic Panda arm and synchronized joint trajectory at 4.00 s, reconstructed from the actual MoveIt2 returned joint trajectory and the installed Panda URDF."
+    },
+    {
+      "file": "05-target-pose.png",
+      "caption": "Kinematic Panda arm and synchronized joint trajectory at 5.14 s, reconstructed from the actual MoveIt2 returned joint trajectory and the installed Panda URDF."
+    }
+  ],
+  "charts": [
+    "media/gmu-mock-05/charts/06-joint-position.png",
+    "media/gmu-mock-05/charts/07-joint-velocity.png",
+    "media/gmu-mock-05/charts/08-end-effector-path.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Open-source Reproduction / Simulation",
+  "attribution": "Panda description, mesh geometry, MoveIt configuration, planning pipeline and mock controller use official moveit_resources/MoveIt2 packages; custom action client and trajectory visualizer are portfolio code.",
+  "originalRepository": "https://github.com/moveit/moveit_resources",
+  "license": "BSD, as declared by installed Panda description package metadata; see web-assets/models/copyright.",
+  "environment": {
+    "execution_location": "Local workstation",
+    "os": "Ubuntu 24.04.5",
+    "ros": "ROS 2 Jazzy",
+    "moveit_resources_panda_moveit_config": "3.1.0",
+    "execution_device": "CPU; mock_components simulated controller",
+    "gpu_required": false
+  },
+  "limitations": [
+    "Mock controller is not physical robot hardware.",
+    "Position goal allows 15 mm tolerance; observed FK error is 13.46 mm.",
+    "One stock demo-scene pose goal; no task-level grasp or dynamic obstacle test.",
+    "MP4 is an FK-based replay of returned joint trajectory, not a screen recording."
+  ],
+  "webAssetsPath": "web-assets/",
+  "webAssetManifest": "web-assets/asset-manifest.json",
+  "projectPath": "02-ros2-gazebo/moveit2-manipulation/",
+  "projectMetadata": "project.json"
+}

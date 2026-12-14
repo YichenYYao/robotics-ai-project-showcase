@@ -1,0 +1,137 @@
+{
+  "final_train_loss": 2.564122033119202,
+  "final_validation_loss": 2.557663583755493,
+  "steps": 800,
+  "wall_seconds": 57.82461573800538,
+  "parameters": 242400,
+  "vocabulary_size": 65,
+  "training_curve": [
+    {
+      "step": 1,
+      "train_loss": 63.9540828704834,
+      "validation_loss": 63.81187019348145,
+      "elapsed_s": 0.2692436670185998
+    },
+    {
+      "step": 40,
+      "train_loss": 16.791798400878907,
+      "validation_loss": 17.050769805908203,
+      "elapsed_s": 3.06644177401904
+    },
+    {
+      "step": 80,
+      "train_loss": 4.497184705734253,
+      "validation_loss": 4.585298728942871,
+      "elapsed_s": 5.917570709018037
+    },
+    {
+      "step": 120,
+      "train_loss": 3.2698060512542724,
+      "validation_loss": 3.3129837989807127,
+      "elapsed_s": 8.769549358985387
+    },
+    {
+      "step": 160,
+      "train_loss": 3.011350727081299,
+      "validation_loss": 3.0297029495239256,
+      "elapsed_s": 11.642455413006246
+    },
+    {
+      "step": 200,
+      "train_loss": 2.887599158287048,
+      "validation_loss": 2.9226745843887327,
+      "elapsed_s": 14.51464190799743
+    },
+    {
+      "step": 240,
+      "train_loss": 2.8224713802337646,
+      "validation_loss": 2.8634083747863768,
+      "elapsed_s": 17.389758724952117
+    },
+    {
+      "step": 280,
+      "train_loss": 2.7672693729400635,
+      "validation_loss": 2.8140753746032714,
+      "elapsed_s": 20.249456182005815
+    },
+    {
+      "step": 320,
+      "train_loss": 2.7328972816467285,
+      "validation_loss": 2.7484323024749755,
+      "elapsed_s": 23.15649222198408
+    },
+    {
+      "step": 360,
+      "train_loss": 2.695370388031006,
+      "validation_loss": 2.7237350940704346,
+      "elapsed_s": 26.015552207943983
+    },
+    {
+      "step": 400,
+      "train_loss": 2.6856130838394163,
+      "validation_loss": 2.6799049854278563,
+      "elapsed_s": 28.82534726697486
+    },
+    {
+      "step": 440,
+      "train_loss": 2.6567317962646486,
+      "validation_loss": 2.6765432834625242,
+      "elapsed_s": 31.66850292100571
+    },
+    {
+      "step": 480,
+      "train_loss": 2.6471710443496703,
+      "validation_loss": 2.642683911323547,
+      "elapsed_s": 34.585001854924485
+    },
+    {
+      "step": 520,
+      "train_loss": 2.6146658420562745,
+      "validation_loss": 2.6487967729568482,
+      "elapsed_s": 37.43046196992509
+    },
+    {
+      "step": 560,
+      "train_loss": 2.6062055826187134,
+      "validation_loss": 2.625547242164612,
+      "elapsed_s": 40.28718989097979
+    },
+    {
+      "step": 600,
+      "train_loss": 2.600835943222046,
+      "validation_loss": 2.5990224838256837,
+      "elapsed_s": 43.11495897790883
+    },
+    {
+      "step": 640,
+      "train_loss": 2.5848618745803833,
+      "validation_loss": 2.5999156713485716,
+      "elapsed_s": 45.90040033997502
+    },
+    {
+      "step": 680,
+      "train_loss": 2.590536046028137,
+      "validation_loss": 2.5762200593948363,
+      "elapsed_s": 48.74292020499706
+    },
+    {
+      "step": 720,
+      "train_loss": 2.5826157331466675,
+      "validation_loss": 2.594771409034729,
+      "elapsed_s": 51.59109196695499
+    },
+    {
+      "step": 760,
+      "train_loss": 2.5596711158752443,
+      "validation_loss": 2.5613152027130126,
+      "elapsed_s": 54.43279002897907
+    },
+    {
+      "step": 800,
+      "train_loss": 2.564122033119202,
+      "validation_loss": 2.557663583755493,
+      "elapsed_s": 57.26430257293396
+    }
+  ],
+  "interpretation": "Character-level next-token cross-entropy on a small corpus; not a measure of general language ability."
+}

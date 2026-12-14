@@ -1,0 +1,567 @@
+{
+  "projectName": "CARLA Driving Perception with YOLO11n and ByteTrack",
+  "projectId": "driving-perception",
+  "category": "04-carla",
+  "status": "Completed",
+  "executionMode": "Open-source Simulation / Pretrained Model Inference / Multi-object Tracking",
+  "execution": {
+    "execution_host": "GMU workstation",
+    "operating_system": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "carla_capture": {
+      "carla": "0.9.15",
+      "python": "3.10.22",
+      "numpy": "2.2.6",
+      "device": "NVIDIA GeForce RTX 3090",
+      "rpc_port": 2288,
+      "traffic_manager_port": 8088,
+      "execution": "headless rendered CARLA simulation"
+    },
+    "perception": {
+      "python": "3.12.3",
+      "pytorch": "2.11.0+cu130",
+      "cuda_runtime": "13.0",
+      "ultralytics": "8.4.227",
+      "opencv": "5.1.0",
+      "ffmpeg": "6.1.1",
+      "device": "NVIDIA GeForce RTX 3090",
+      "cuda_visible_devices": "1 on host; mapped to logical CUDA device 0",
+      "reproduction_environment": "project-scoped .venv cloned from pinned YOLO dependency environment after the recorded run; imported device mapping verified"
+    },
+    "nvidia_driver": "580.178.04",
+    "checkpoint": {
+      "filename": "yolo11n.pt",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "source": "Ultralytics pretrained YOLO11n COCO checkpoint; not included in web export"
+    }
+  },
+  "source": "https://github.com/carla-simulator/carla/releases/tag/0.9.15; https://github.com/ultralytics/ultralytics",
+  "license": "CARLA code MIT and CARLA assets CC-BY; YOLO11 models AGPL-3.0 or Enterprise; custom project code has no separate license supplied. See sources.md.",
+  "verified": true,
+  "coordinateFrame": "CARLA world frame for CSV trajectories; image pixel coordinates (origin top-left) for boxes",
+  "units": {
+    "position": "m",
+    "speed": "m/s",
+    "time": "s",
+    "yaw": "degrees",
+    "box": "pixels",
+    "confidence": "unitless"
+  },
+  "samplingRateHz": 20,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": "CARLA yaw in degrees; no quaternion exported.",
+  "model": "YOLO11n pretrained COCO checkpoint; SHA-256 in environment.json",
+  "knownLimitations": [
+    "No ground-truth labels; detector output may contain false positives and overlapping classifications. One short 12-second Town10HD_Opt run; 19 ByteTrack IDs are clip-local, not CARLA actor IDs. Pretrained model, no custom training. Native CARLA Python cleanup aborted after writing all results; source includes a later unverified cleanup change. No peak VRAM metric. Demo appends a 5-second results card to the 12-second annotated recording; simulator capture is not live hardware footage."
+  ],
+  "files": [
+    {
+      "path": "screenshots/01-carla-camera.png",
+      "type": "png",
+      "purpose": "Original CARLA RGB camera view captured in Town10HD_Opt during the 12-second simulation. Ten traffic vehicles were spawned.",
+      "size_bytes": 2475670,
+      "sha256": "18c2835dc5e36adc2e41b6367d9ca7fc2eb5a8500a877e3a6b6e359e5c80d590",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/01-carla-camera.webp",
+      "type": "webp",
+      "purpose": "Original CARLA RGB camera view captured in Town10HD_Opt during the 12-second simulation. Ten traffic vehicles were spawned.",
+      "size_bytes": 295028,
+      "sha256": "a041cf6890eefc719349be576ac8799e32aee499f572f7b6600559e70e60ae28",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "thumbnails/01-carla-camera-thumb.webp",
+      "type": "webp",
+      "purpose": "480\u00d7270 web thumbnail",
+      "size_bytes": 28088,
+      "sha256": "3297ef1071baaf5c1be93abab5c740c12d5498e946b9e0beb8d10159821d62df",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/02-yolo-bytetrack.png",
+      "type": "png",
+      "purpose": "YOLO11n boxes and ByteTrack IDs overlaid on a saved CARLA camera frame with detections.",
+      "size_bytes": 2391160,
+      "sha256": "b54f7f9fdb9ce6f0b0f2c13a433f38105633226f436afdc939edd3e39f5af021",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/02-yolo-bytetrack.webp",
+      "type": "webp",
+      "purpose": "YOLO11n boxes and ByteTrack IDs overlaid on a saved CARLA camera frame with detections.",
+      "size_bytes": 326734,
+      "sha256": "d96d758bd2322cf4bd91ff9d355963991519c1517ee2d1b5266525c378207383",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "thumbnails/02-yolo-bytetrack-thumb.webp",
+      "type": "webp",
+      "purpose": "480\u00d7270 web thumbnail",
+      "size_bytes": 30030,
+      "sha256": "71afdd73238a2f299a2d055ce0056f87316865125033513800b7b878c477e053",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/03-tracked-road-users.png",
+      "type": "png",
+      "purpose": "Tracked CARLA road participants with class, confidence, bounding box and persistent ID.",
+      "size_bytes": 1990422,
+      "sha256": "677d02a8dccab2a6e0a84fdbea34b8ec344f738c0689d41993f7196d1f5c69a6",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/03-tracked-road-users.webp",
+      "type": "webp",
+      "purpose": "Tracked CARLA road participants with class, confidence, bounding box and persistent ID.",
+      "size_bytes": 233236,
+      "sha256": "a1e42c0a42dc904187eae255bea937543c02f7dc8ccc9ec273f4637570669ca5",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "thumbnails/03-tracked-road-users-thumb.webp",
+      "type": "webp",
+      "purpose": "480\u00d7270 web thumbnail",
+      "size_bytes": 25430,
+      "sha256": "77c2e4ba88d7aafcc182605a56711e119fc44b0c9951f6fa2efe09a43286da46",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/04-multi-object-frame.png",
+      "type": "png",
+      "purpose": "A high-detection frame showing the model predictions and tracker IDs; predictions are not ground truth.",
+      "size_bytes": 1912595,
+      "sha256": "9fc509ff6104286c1ee98cb26b7f9fb401d9dafcfc6429ace022b899db580fa6",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/04-multi-object-frame.webp",
+      "type": "webp",
+      "purpose": "A high-detection frame showing the model predictions and tracker IDs; predictions are not ground truth.",
+      "size_bytes": 233044,
+      "sha256": "10ebc36f93d282fce9d4671bcb05d850b9ea9b2a0520783458aa6977520964f4",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "thumbnails/04-multi-object-frame-thumb.webp",
+      "type": "webp",
+      "purpose": "480\u00d7270 web thumbnail",
+      "size_bytes": 26182,
+      "sha256": "d465f6837e870a0a6f39bb600dbd5313eeb15ce8d3fcd8c6b8c9f3d775c191a9",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/05-detections-by-class.png",
+      "type": "png",
+      "purpose": "Measured per-class detection rows across the 240-frame run, generated from detections.csv.",
+      "size_bytes": 51545,
+      "sha256": "0d809381505c524116e3c654315073fcfdade67505d05c3598fa0390ad682324",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/05-detections-by-class.webp",
+      "type": "webp",
+      "purpose": "Measured per-class detection rows across the 240-frame run, generated from detections.csv.",
+      "size_bytes": 22760,
+      "sha256": "7f11144ba715d5196e4966dd2e60fc1839c76ddbc5e1122617e70028afd2eba0",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "thumbnails/05-detections-by-class-thumb.webp",
+      "type": "webp",
+      "purpose": "480\u00d7270 web thumbnail",
+      "size_bytes": 3098,
+      "sha256": "6996a7fb17ba31be87ad49d7aba7ec42661189271c0a83e8f01a1dec4c1c46bc",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/06-detection-timeline.png",
+      "type": "png",
+      "purpose": "Measured number of detector rows per frame over simulation time, generated from per-frame.json.",
+      "size_bytes": 160467,
+      "sha256": "83149f7c0a3e0d4481b014b152af214a7f5e95f77488bcec1c136aef0bad7c42",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/06-detection-timeline.webp",
+      "type": "webp",
+      "purpose": "Measured number of detector rows per frame over simulation time, generated from per-frame.json.",
+      "size_bytes": 35746,
+      "sha256": "24236695eb855c729fc7759c00f6e042bde0323ab3f756f9e2cc95ef10d41d94",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "thumbnails/06-detection-timeline-thumb.webp",
+      "type": "webp",
+      "purpose": "480\u00d7270 web thumbnail",
+      "size_bytes": 4856,
+      "sha256": "5ba10c2ee5838ed694e84ebc53187392c241bb4df7aa094d803efdfa0e31eda1",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/07-performance-summary.png",
+      "type": "png",
+      "purpose": "Run summary: 240 frames, ten traffic actors, 19 track IDs, and 47.12 frames/s measured processing rate.",
+      "size_bytes": 70992,
+      "sha256": "acf97962b3bfe282e7e94df1600bf337462dbaa11048c7f89228a95e4d7b8479",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "screenshots/07-performance-summary.webp",
+      "type": "webp",
+      "purpose": "Run summary: 240 frames, ten traffic actors, 19 track IDs, and 47.12 frames/s measured processing rate.",
+      "size_bytes": 50652,
+      "sha256": "52a3cc4fc9c5ee448533ec638a5996882032a05656f13293ac69f04655f38e8a",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "thumbnails/07-performance-summary-thumb.webp",
+      "type": "webp",
+      "purpose": "480\u00d7270 web thumbnail",
+      "size_bytes": 7560,
+      "sha256": "50b50627e9e24c2b82163fc88779d17ed26a04c58a5bef29010fdbc57de7be15",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "charts/detections-by-class.png",
+      "type": "png",
+      "purpose": "Chart generated from saved detector output",
+      "size_bytes": 33297,
+      "sha256": "1ff9ce8f92490e0d45dfe9930dccd48b8f73a89521f8ab83a8cd4d29a0220875",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "charts/detections-over-time.png",
+      "type": "png",
+      "purpose": "Chart generated from saved detector output",
+      "size_bytes": 124375,
+      "sha256": "0e02a25df50f6799a20b9738017539752cfa69595cdd4082b66579e1bf234905",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "17-second H.264: 12-second annotated simulation replay plus 5-second measured result card",
+      "size_bytes": 25134039,
+      "sha256": "ec58a2e7556b1f28fa00bd771ff0f24a041f873688409ee8bb77b9fd90424df5",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "videos/detection-tracking.mp4",
+      "type": "mp4",
+      "purpose": "Native detector output replay with YOLO boxes and ByteTrack IDs, 1280\u00d7720 at 20 Hz",
+      "size_bytes": 16548825,
+      "sha256": "9adc2bdd86717507de60bc8708a4f34a9e8b8242ade2b339f8b18fcfe6bb03dc",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Combined capture/perception metrics",
+      "size_bytes": 2040,
+      "sha256": "d5d8b250e0407951ab278f9855b8b4894b3c7c237d156e2c617af67fdf73d93d",
+      "coordinateFrame": null,
+      "units": {
+        "time": "s",
+        "rate": "frames/s"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metrics/capture-metrics.json",
+      "type": "json",
+      "purpose": "CARLA camera and actor capture metrics",
+      "size_bytes": 533,
+      "sha256": "d1eb054e0c0272218230a3ad54bef1919e53b41e712d5c4ee7142c18aa0efebb",
+      "coordinateFrame": null,
+      "units": {
+        "time": "s",
+        "distance": "m"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metrics/perception-metrics.json",
+      "type": "json",
+      "purpose": "YOLO/ByteTrack result summary",
+      "size_bytes": 882,
+      "sha256": "5dfd0e6a1b8f93fe7fd0dc51a5396ff1c8dedf88ce08fc4761403d2a61af70a3",
+      "coordinateFrame": null,
+      "units": {
+        "time": "s",
+        "rate": "frames/s"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metrics/detections.csv",
+      "type": "csv",
+      "purpose": "Per-frame class, score, pixel boxes and clip-local IDs",
+      "size_bytes": 25922,
+      "sha256": "9f145b15edd2f9fe78239f449aa512b7645f72a01bc47ca82f2f174f76f29468",
+      "coordinateFrame": null,
+      "units": {
+        "box": "pixels",
+        "time": "s"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metrics/detections.jsonl",
+      "type": "jsonl",
+      "purpose": "Per-frame detector and tracker records",
+      "size_bytes": 48344,
+      "sha256": "4a0bfe3df27b9be1c125ced9a3a3493bfa18b24723e1309a639e96fd6d9509b1",
+      "coordinateFrame": null,
+      "units": {
+        "box": "pixels",
+        "time": "s"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metrics/per-frame.json",
+      "type": "json",
+      "purpose": "Per-frame detection count and timestamp",
+      "size_bytes": 17093,
+      "sha256": "c7397a725918d09ce913674fab1c54e81d714cace42ba0bff00cd8fcde0864e3",
+      "coordinateFrame": null,
+      "units": {
+        "time": "s",
+        "count": "rows/frame"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "trajectories/ego-trajectory.csv",
+      "type": "csv",
+      "purpose": "CARLA actor state trajectory; world x/y/z in meters and yaw degrees",
+      "size_bytes": 37015,
+      "sha256": "e1dbb4d748056a7ead1abbe143b79cf4ca1aebd7ab7e610612d4c55a45319e3a",
+      "coordinateFrame": null,
+      "units": {
+        "position": "m",
+        "yaw": "degrees",
+        "speed": "m/s",
+        "time": "s"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "trajectories/traffic-actors.csv",
+      "type": "csv",
+      "purpose": "CARLA actor state trajectory; world x/y/z in meters and yaw degrees",
+      "size_bytes": 316985,
+      "sha256": "8cc3288a0731dd4e5cc2ce61785be449d18bc58d73f11316a8e66ea54912fdfa",
+      "coordinateFrame": null,
+      "units": {
+        "position": "m",
+        "yaw": "degrees",
+        "speed": "m/s",
+        "time": "s"
+      },
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metadata/environment.json",
+      "type": "json",
+      "purpose": "Exact execution software/GPU and model hash",
+      "size_bytes": 1074,
+      "sha256": "48311296b4f82dd752f9b6c07dcb503e81e84bd584d0d578e278af40decf0167",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Website project metadata",
+      "size_bytes": 10009,
+      "sha256": "0260d65cacb9fb09aef29a6b28ec902894936506b307ef8c216abea6dd0340bf",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "markdown",
+      "purpose": "English project documentation",
+      "size_bytes": 6250,
+      "sha256": "aa39fa6bac08a66c753c41ca7f529d2840183c90af61f6a1ac298249b7d3bd41",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metadata/technical-notes.md",
+      "type": "markdown",
+      "purpose": "Chinese learning notes",
+      "size_bytes": 3734,
+      "sha256": "c8eed69a44721919dc60faf636693d6c84b385404377992b15b80c63606480cb",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "markdown",
+      "purpose": "Attribution and source licenses",
+      "size_bytes": 1206,
+      "sha256": "24f9b0c7d3c4ac3d4c2553987dc7e06fbf3adbb339c8a94ef66179abe4746bde",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metadata/reproduction.md",
+      "type": "markdown",
+      "purpose": "Reproduction steps",
+      "size_bytes": 2047,
+      "sha256": "cf123dcc175a10cefa1b2cdf8770ffd337eef6680207a0e39ca09c8f9dc953d0",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    },
+    {
+      "path": "metadata/configs/run.json",
+      "type": "json",
+      "purpose": "Exact CARLA and inference settings",
+      "size_bytes": 374,
+      "sha256": "caa124d5d6312723ed14e1666b41eca9add29d5a6cf843651e05ecf449b1f19a",
+      "coordinateFrame": null,
+      "units": null,
+      "source": "GMU workstation CARLA run carla-perception-01",
+      "license": "Portfolio-generated result; source attribution and restrictions in project sources.md",
+      "verified": true
+    }
+  ]
+}

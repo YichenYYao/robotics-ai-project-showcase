@@ -1,0 +1,8 @@
+elapsed_s,stage,rtx3090_free_mib,torch_peak_allocated_mib,torch_peak_reserved_mib
+0,startup,19479,0,0
+2,startup,15983,0,0
+4,startup,15603,0,0
+6,startup,16750,950,992
+6,benchmark,16708,950,992
+8,benchmark,14430,962,1016
+10,benchmark,18292,962,1016

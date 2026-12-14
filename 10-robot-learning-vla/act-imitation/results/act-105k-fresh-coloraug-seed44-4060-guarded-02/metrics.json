@@ -1,0 +1,101 @@
+{
+  "projectId": "act-imitation",
+  "experiment": "ACT 5k fresh-optimizer color-only augmentation, independent training seed 44",
+  "run": "act-105k-fresh-coloraug-seed44-4060-guarded-02",
+  "checkpoint": "runs/act-105k-fresh-coloraug-seed44-4060-guarded-02/checkpoints/005000/pretrained_model",
+  "execution": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU (8 GiB)",
+    "trainingSeed": 44,
+    "steps": 5000,
+    "batchSize": 2,
+    "optimizer": "fresh AdamW",
+    "learningRate": 5e-06,
+    "augmentation": "brightness/contrast/saturation/hue color jitter only",
+    "videoBackend": "PyAV",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128"
+  },
+  "training": {
+    "durationSeconds": 200,
+    "finalLoggedLoss": 0.072,
+    "watchdogLimitMiB": 7000,
+    "watchdogTriggered": false
+  },
+  "evaluation": {
+    "device": "CPU",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "episodesPerSeed": 8,
+    "episodes": 40,
+    "successes": 0,
+    "successRatePercent": 0.0,
+    "meanCumulativeReward": 54.163934588682835,
+    "meanMaximumCoverageReward": 0.5803321989807337,
+    "perSeed": [
+      {
+        "seed": 1000,
+        "episodes": 8,
+        "successes": 0,
+        "meanCumulativeReward": 58.37581120729713,
+        "meanMaximumCoverageReward": 0.6572360784315031,
+        "evaluationSeconds": 11.544074773788452
+      },
+      {
+        "seed": 1001,
+        "episodes": 8,
+        "successes": 0,
+        "meanCumulativeReward": 52.29089884911787,
+        "meanMaximumCoverageReward": 0.6192698363384652,
+        "evaluationSeconds": 11.105017900466919
+      },
+      {
+        "seed": 1002,
+        "episodes": 8,
+        "successes": 0,
+        "meanCumulativeReward": 53.82954530994616,
+        "meanMaximumCoverageReward": 0.6103336295073719,
+        "evaluationSeconds": 11.144033908843994
+      },
+      {
+        "seed": 1003,
+        "episodes": 8,
+        "successes": 0,
+        "meanCumulativeReward": 55.5945713839907,
+        "meanMaximumCoverageReward": 0.5505859646191648,
+        "evaluationSeconds": 11.029310703277588
+      },
+      {
+        "seed": 1004,
+        "episodes": 8,
+        "successes": 0,
+        "meanCumulativeReward": 50.72884619306229,
+        "meanMaximumCoverageReward": 0.4642354860071637,
+        "evaluationSeconds": 11.026464939117432
+      }
+    ]
+  },
+  "comparison": {
+    "seed43": {
+      "trainingSeed": 43,
+      "episodes": 40,
+      "successes": 4,
+      "successRatePercent": 10.0,
+      "meanCumulativeReward": 35.19061081678308,
+      "meanMaximumCoverageReward": 0.4446483233968127
+    },
+    "seed44": {
+      "trainingSeed": 44,
+      "episodes": 40,
+      "successes": 0,
+      "successRatePercent": 0.0,
+      "meanCumulativeReward": 54.163934588682835,
+      "meanMaximumCoverageReward": 0.5803321989807337
+    }
+  },
+  "interpretation": "A second independent training seed is evaluated on the same five fixed simulator seeds. Compare aggregates and per-seed outcomes; these 40 episodes do not establish broad generalization. Task success is reported separately from partial coverage and cumulative reward."
+}

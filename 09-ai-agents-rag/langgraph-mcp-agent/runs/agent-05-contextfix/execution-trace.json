@@ -1,0 +1,205 @@
+{
+  "actual_langgraph_run": true,
+  "execution_device": "CPU only; CUDA_VISIBLE_DEVICES empty",
+  "gpu_used": false,
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "task": {
+    "task": "Audit the CARLA lane-following run. Verify distance, collisions, RMS and maximum absolute lane-center error against thresholds: distance >= 47 m, collision count == 0, RMS <= 0.03 m, max absolute error <= 0.05 m. Identify evidence files and give a short, evidence-grounded verdict.",
+    "run_id": "carla-gmu-lane-run",
+    "thresholds": {
+      "minimum_distance_m": 47.0,
+      "maximum_collision_events": 0,
+      "maximum_rms_lane_center_error_m": 0.03,
+      "maximum_abs_lane_center_error_m": 0.05
+    }
+  },
+  "tool_count": 3,
+  "tool_names": [
+    "read_run_metrics",
+    "list_run_artifacts",
+    "evaluate_run"
+  ],
+  "tool_calls": [
+    {
+      "name": "read_run_metrics",
+      "arguments": {
+        "run_id": "carla-gmu-lane-run"
+      }
+    },
+    {
+      "name": "evaluate_run",
+      "arguments": {
+        "run_id": "carla-gmu-lane-run",
+        "minimum_distance_m": 47.0,
+        "maximum_collision_events": 0,
+        "maximum_rms_lane_center_error_m": 0.03,
+        "maximum_abs_lane_center_error_m": 0.05
+      }
+    },
+    {
+      "name": "list_run_artifacts",
+      "arguments": {
+        "run_id": "carla-gmu-lane-run"
+      }
+    }
+  ],
+  "tool_results": [
+    {
+      "tool": "read_run_metrics",
+      "arguments": {
+        "run_id": "carla-gmu-lane-run"
+      },
+      "result": {
+        "run_id": "carla-gmu-lane-run",
+        "source_project": "04-carla/lane-tracking",
+        "metrics": {
+          "server_version": "0.9.15",
+          "map": "Town10HD_Opt",
+          "frames": 300,
+          "distance_m": 47.15974560783621,
+          "rms_lane_center_error_m": 0.014824746586448896,
+          "max_abs_lane_center_error_m": 0.03684498791142521,
+          "collision_events": 0
+        }
+      },
+      "is_error": false
+    },
+    {
+      "tool": "evaluate_run",
+      "arguments": {
+        "run_id": "carla-gmu-lane-run",
+        "minimum_distance_m": 47.0,
+        "maximum_collision_events": 0,
+        "maximum_rms_lane_center_error_m": 0.03,
+        "maximum_abs_lane_center_error_m": 0.05
+      },
+      "result": {
+        "run_id": "carla-gmu-lane-run",
+        "checks": {
+          "distance_m": {
+            "actual": 47.15974560783621,
+            "limit": 47.0,
+            "operator": ">=",
+            "passed": true
+          },
+          "collision_events": {
+            "actual": 0,
+            "limit": 0,
+            "operator": "==",
+            "passed": true
+          },
+          "rms_lane_center_error_m": {
+            "actual": 0.014824746586448896,
+            "limit": 0.03,
+            "operator": "<=",
+            "passed": true
+          },
+          "max_abs_lane_center_error_m": {
+            "actual": 0.03684498791142521,
+            "limit": 0.05,
+            "operator": "<=",
+            "passed": true
+          }
+        },
+        "passed": true,
+        "basis": "values read from copied actual metrics.json"
+      },
+      "is_error": false
+    },
+    {
+      "tool": "list_run_artifacts",
+      "arguments": {
+        "run_id": "carla-gmu-lane-run"
+      },
+      "result": {
+        "run_id": "carla-gmu-lane-run",
+        "evidence_files": [
+          "project.json",
+          "metrics.json",
+          "runs/gmu-06-first-person/drive.log",
+          "runs/gmu-06-first-person/demo.mp4",
+          "web-assets/screenshots/01-frame-0008.webp",
+          "web-assets/screenshots/thumbnails/01-frame-0008.webp",
+          "web-assets/screenshots/02-frame-0065.webp",
+          "web-assets/screenshots/thumbnails/02-frame-0065.webp",
+          "web-assets/screenshots/03-frame-0119.webp",
+          "web-assets/screenshots/thumbnails/03-frame-0119.webp",
+          "web-assets/screenshots/04-frame-0173.webp",
+          "web-assets/screenshots/thumbnails/04-frame-0173.webp",
+          "web-assets/screenshots/05-frame-0224.webp",
+          "web-assets/screenshots/thumbnails/05-frame-0224.webp",
+          "web-assets/screenshots/06-frame-0278.webp",
+          "web-assets/screenshots/thumbnails/06-frame-0278.webp",
+          "web-assets/screenshots/07-windshield-view.webp",
+          "web-assets/screenshots/thumbnails/07-windshield-view.webp",
+          "web-assets/metrics/lateral-error.png",
+          "web-assets/metrics/route.png",
+          "web-assets/videos/demo.mp4",
+          "web-assets/videos/demo-gmu-06-first-person.mp4",
+          "web-assets/metrics/metrics.json"
+        ],
+        "source": "curated portfolio manifest"
+      },
+      "is_error": false
+    }
+  ],
+  "fallback_used": false,
+  "final_answer": "Simulated CARLA run carla-gmu-lane-run: distance 47.160 m (PASS); collisions 0 (PASS); RMS lane-center error 0.01482 m (PASS); maximum absolute error 0.03684 m (PASS). Evidence: metrics.json; runs/gmu-06-first-person/drive.log.",
+  "trace": [
+    {
+      "node": "llm_tool_planner",
+      "raw_output": "<tool_call>\n{\"name\": \"read_run_metrics\", \"arguments\": {\"run_id\": \"carla-gmu-lane-run\"}}\n</tool_call>\n<tool_call>\n{\"name\": \"evaluate_run\", \"arguments\": {\"run_id\": \"carla-gmu-lane-run\", \"minimum_distance_m\": 47.0, \"maximum_collision_events\": 0, \"maximum_rms_lane_center_error_m\": 0.03, \"maximum_abs_lane_center_error_m\": 0.05}}\n</tool_call>\n<tool_call>\n{\"name\": \"list_run_artifacts\", \"arguments\": {\"run_id\": \"carla-gmu-lane-run\"}}\n</tool_call>",
+      "accepted_tool_calls": [
+        {
+          "name": "read_run_metrics",
+          "arguments": {
+            "run_id": "carla-gmu-lane-run"
+          }
+        },
+        {
+          "name": "evaluate_run",
+          "arguments": {
+            "run_id": "carla-gmu-lane-run",
+            "minimum_distance_m": 47.0,
+            "maximum_collision_events": 0,
+            "maximum_rms_lane_center_error_m": 0.03,
+            "maximum_abs_lane_center_error_m": 0.05
+          }
+        },
+        {
+          "name": "list_run_artifacts",
+          "arguments": {
+            "run_id": "carla-gmu-lane-run"
+          }
+        }
+      ],
+      "fallback_used": false,
+      "elapsed_s": 15.186
+    },
+    {
+      "node": "mcp_stdio_tool_calls",
+      "server": "local read-only MCP stdio",
+      "tools": [
+        "read_run_metrics",
+        "evaluate_run",
+        "list_run_artifacts"
+      ],
+      "elapsed_s": 0.412
+    },
+    {
+      "node": "evidence_grounded_summary",
+      "mode": "deterministic rendering from validated MCP results",
+      "elapsed_s": 0.0
+    }
+  ],
+  "elapsed_s": 15.60168719291687,
+  "langgraph_nodes": [
+    "plan_tools",
+    "mcp_tools",
+    "summarize"
+  ],
+  "mcp_transport": "stdio",
+  "source_case": "04-carla/lane-tracking/metrics.json",
+  "plannerInterface": "Qwen native chat-template function calling via Transformers tools schema"
+}

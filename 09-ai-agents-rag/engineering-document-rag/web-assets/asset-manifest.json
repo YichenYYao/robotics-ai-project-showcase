@@ -1,0 +1,273 @@
+{
+  "projectName": "Engineering Document RAG",
+  "projectId": "engineering-document-rag",
+  "category": "09-ai-agents-rag",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Pretrained Model Inference",
+  "execution": {
+    "execution": "GMU workstation",
+    "device": "NVIDIA RTX 3090",
+    "driver": "580.178.04",
+    "runtime": "Python 3.12.3 and CUDA 12.8"
+  },
+  "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Qwen checkpoint and Menagerie corpus Apache-2.0",
+  "verified": true,
+  "coordinateFrame": null,
+  "units": {
+    "duration": "seconds where present",
+    "rank": "1-based retrieval rank"
+  },
+  "samplingRateHz": null,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": null,
+  "knownLimitations": "Only the public-document evaluation trace and metrics are included; no credentials or private corpus files are exported.",
+  "files": [
+    {
+      "path": "screenshots/01-ingestion.webp",
+      "type": "webp",
+      "purpose": "The corpus and the source-bound answer architecture.",
+      "size_bytes": 60316,
+      "sha256": "d8ea43cf581ccc13e6caeb0aa381087b7226e2f0aea4d7bfb600adbbb83009bf"
+    },
+    {
+      "path": "screenshots/thumbnails/01-ingestion.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8200,
+      "sha256": "c7554e61dceb1b476271cee8faddcbd2325c91e4150e4e96ecf177fc3023960f"
+    },
+    {
+      "path": "screenshots/02-query-01.webp",
+      "type": "webp",
+      "purpose": "The minimum supported MuJoCo version with an indexed citation.",
+      "size_bytes": 55578,
+      "sha256": "c08a08ca5159a9bc35e48d53e88bc4ed3ad90640f4eac943313645bcaf0fcc1e"
+    },
+    {
+      "path": "screenshots/thumbnails/02-query-01.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8106,
+      "sha256": "8772b276f3b21eff5903a893376c6b838cf38c4cfd5ad9899677ac3e1a13f5fa"
+    },
+    {
+      "path": "screenshots/03-query-03.webp",
+      "type": "webp",
+      "purpose": "A tool question resolved to the exact supporting process description.",
+      "size_bytes": 56822,
+      "sha256": "0348a63c7ffa03df575d7c4a80a2ce34ecd49ad32fce24e0a7f855b16296daab"
+    },
+    {
+      "path": "screenshots/thumbnails/03-query-03.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8208,
+      "sha256": "3051bccca19555cf8dc5ccbc9265c2be50b6c192c652d11ea0b6822cbe89f2ca"
+    },
+    {
+      "path": "screenshots/04-query-07.webp",
+      "type": "webp",
+      "purpose": "A held-out question resolved to the exclusion clause.",
+      "size_bytes": 73912,
+      "sha256": "3498eb486fbfa5103094a7d4e9aa62bef18bb147a4c5076daf9e90d8c1b2cd13"
+    },
+    {
+      "path": "screenshots/thumbnails/04-query-07.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 10606,
+      "sha256": "2162346942b7fb7bda072b0807735e14c5d2ac76d014a72852c16b3051abb2ae"
+    },
+    {
+      "path": "screenshots/05-query-12.webp",
+      "type": "webp",
+      "purpose": "A fresh query cites the positioning sentence from the original document.",
+      "size_bytes": 53298,
+      "sha256": "a621c642707585925b73e05d312a3bdb1f7fd5054e4b07ed9c950e1fa85129b0"
+    },
+    {
+      "path": "screenshots/thumbnails/05-query-12.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 7596,
+      "sha256": "849c09c910e0950c2c170f53fa133253c6eb3509ce0eac5208efd68ff73c597b"
+    },
+    {
+      "path": "screenshots/06-query-15.webp",
+      "type": "webp",
+      "purpose": "An out-of-domain query abstains without issuing a citation.",
+      "size_bytes": 46396,
+      "sha256": "11b3422e2a8b6a1e7af5f6477da10af81c956a3632d15653c6a1c35502bce56e"
+    },
+    {
+      "path": "screenshots/thumbnails/06-query-15.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6706,
+      "sha256": "9841797279655ab247bda70a19e72ba15ee4093ee6f55ce734a8e88be77c2c55"
+    },
+    {
+      "path": "screenshots/07-evaluation.webp",
+      "type": "webp",
+      "purpose": "Evaluation separates source-supported excerpts, abstentions and free-form generation.",
+      "size_bytes": 58386,
+      "sha256": "8d0a8b8d1a66b4ca6eb62583853a5cf3b9874643a89f88478f811c04eea19275"
+    },
+    {
+      "path": "screenshots/thumbnails/07-evaluation.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8138,
+      "sha256": "414538d8fb468c2e2de5bab09d6c7fab676663fd944af84f651c46a3e4eeab54"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 1530465,
+      "sha256": "40d3de13a173c5d68900e844e2b21813f8f9396f144574ec759f43a63ca79aaa"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 133,
+      "sha256": "9677458adae3e743d87dec44bdde0a7a297bacfed7d0c1609dc07bb785f4515d"
+    },
+    {
+      "path": "metadata/data/results/baseline-metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 104,
+      "sha256": "d2228356176a6b18d2dbeb703a42bdfa620d27aba2b4d6d32c7ca87786750398"
+    },
+    {
+      "path": "trajectories/results/baseline-trace.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 9221,
+      "sha256": "7e762a0d6f4671a4fc8320d6d242308d876b15ab8c0239fcd1b6509bed872c7e"
+    },
+    {
+      "path": "trajectories/results/trace.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 5766,
+      "sha256": "81af9b82af544d2bf02d7773bda1147274bfe6a57623cd514b184d94deff203c"
+    },
+    {
+      "path": "metadata/data/runs/citation-choice-v3/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 157,
+      "sha256": "a6a70270cf3402879e4aa2d323f4c8c9ccbe1b4068d105db700e1654ce3c4245"
+    },
+    {
+      "path": "trajectories/runs/citation-choice-v3/results/trace.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 7030,
+      "sha256": "923f7e18e0fd12f4513369b875d7bd954c24d46d3fef61972c4cbee953e8751f"
+    },
+    {
+      "path": "metadata/data/runs/citation-grounded-v4/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 437,
+      "sha256": "9951afd4758fe7e4522d37e6b303b28a3ad52e6b4b12b89351f028a670a0fbd4"
+    },
+    {
+      "path": "trajectories/runs/citation-grounded-v4/results/trace.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 14840,
+      "sha256": "64c86178afee41500632e42f83928482794a46b31287e04b10648c167ea92543"
+    },
+    {
+      "path": "metadata/data/runs/citation-v2/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 133,
+      "sha256": "8920ac538d15e0bff69ebbb7ebd61d9286dd01f698ab91eccc64534f09144df1"
+    },
+    {
+      "path": "trajectories/runs/citation-v2/results/trace.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 5921,
+      "sha256": "521ac42f4725606327ca1f9e284d07c6db73e2d51849eab68158e485c82c8b89"
+    },
+    {
+      "path": "metadata/data/runs/gmu-reranker-v5/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 437,
+      "sha256": "02a615793715958b824dfd412b7f1ffa7e5b74a9b492c16b336852ad075927c8"
+    },
+    {
+      "path": "trajectories/runs/gmu-reranker-v5/results/trace.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 16060,
+      "sha256": "2261ec5ca074cbecf3ffd2f00bfac1977cf37560e461dd1833ae15979b52b873"
+    },
+    {
+      "path": "metadata/data/runs/gmu-reranker-v6/live/answer.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 836,
+      "sha256": "fb41a72f4e5d55992fd08e9b10f1572b7ca4e2f21ae067ca5e3b995656cf527d"
+    },
+    {
+      "path": "metadata/data/runs/gmu-reranker-v6/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 634,
+      "sha256": "4b8b2c2a4a6c0597aa917c862ed94753021db899ca519933531ed2692dc6b66f"
+    },
+    {
+      "path": "trajectories/runs/gmu-reranker-v6/results/trace.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 23944,
+      "sha256": "cbede992b6f0e6792a8102b7b080bf73281efdd13dcd4c023b514e40162c64b9"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 6966,
+      "sha256": "b56b3cd0d210c7684e43372f892ac4881d9ecd33e78a97f5d32598667a65c606"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 3097,
+      "sha256": "9280de20fd5478e2650175057015771b555e9bd79953226dba5896922a5b1a6d"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 452,
+      "sha256": "e1712ef95f964354b2f282513755ac6ebfb4e81fcbffaae86ad89cbfb8568ad3"
+    },
+    {
+      "path": "metadata/source_code/query.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 3534,
+      "sha256": "c50f3c56e8babb5b7adf054f2565c463673001bf58a49fb81b537e3f861ff0a4"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 333,
+      "sha256": "8b5ca2b34eb5e4cc5ac5ae025936b764ae0f3e00769b72719315d015e0af740b"
+    }
+  ]
+}

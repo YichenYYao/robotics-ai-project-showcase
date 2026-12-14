@@ -1,0 +1,6 @@
+{
+  "execution": "Local Ubuntu 24.04.5 LTS",
+  "renderDevice": "Intel Raptor Lake integrated graphics (Gazebo), software Xvfb OpenGL (RViz2)",
+  "runtime": ["ROS 2 Jazzy", "Gazebo Harmonic", "Nav2 1.3.14", "TurtleBot3 Burger"],
+  "independentReproduction": "GMU workstation, NVIDIA RTX 3090 Docker container"
+}

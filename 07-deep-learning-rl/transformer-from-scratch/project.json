@@ -1,0 +1,112 @@
+{
+  "id": "transformer-from-scratch",
+  "category": "07-deep-learning-rl",
+  "title": "Transformer from Scratch",
+  "subtitle": "CPU trained character-level decoder-only Transformer",
+  "shortDescription": "A compact custom PyTorch Transformer trained from random initialization on Tiny Shakespeare, with real loss curves, generated text, and attention exports.",
+  "description": "Built and trained a small decoder-only Transformer from scratch on a public character-level corpus. This CPU experiment demonstrates causal attention, next-token learning, validation, sampling, and attention export; it is an educational language model rather than a general assistant.",
+  "technicalObjectives": [
+    "Implement causal scaled dot-product multi-head attention",
+    "Train next-character prediction from random initialization",
+    "Measure held-out cross-entropy and export generated text and attention matrices"
+  ],
+  "techStack": [
+    "Python 3.12",
+    "PyTorch 2.10.0+cpu",
+    "NumPy 2.5.5",
+    "Matplotlib 3.11.2"
+  ],
+  "implementation": {
+    "architecture": "2-layer decoder-only Transformer; 96 embedding dimension; 4 causal attention heads; tied token and output embeddings",
+    "tokenization": "character-level vocabulary",
+    "training": "AdamW next-character cross-entropy; 800 optimizer steps; seed 1337",
+    "pretrainedWeights": false
+  },
+  "experimentalSetup": {
+    "dataset": "Tiny Shakespeare, 1,115,394 UTF-8 bytes; chronological 90/10 train/validation split",
+    "device": "GMU workstation CPU; PyTorch CPU build",
+    "modelParameters": 242400,
+    "contextLength": 128,
+    "batchSize": 32
+  },
+  "results": {
+    "finalTrainLoss": 2.564122033119202,
+    "finalValidationLoss": 2.557663583755493,
+    "trainingWallSeconds": 57.82461573800538,
+    "sample": null,
+    "interpretation": "Small-corpus character prediction only; no claim of general language competence."
+  },
+  "metrics": {
+    "path": "metrics.json",
+    "trainingCurve": "runs/transformer-cpu-02/metrics.jsonl"
+  },
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "path": "media/screenshots/01-training-loss.png",
+      "caption": "Training and held-out validation cross-entropy measured during the CPU run.",
+      "thumbnail": "media/thumbnails/01-training-loss-thumb.webp"
+    },
+    {
+      "path": "media/screenshots/02-attention-head.png",
+      "caption": "Actual final-block attention weights from one validation context; future positions are masked.",
+      "thumbnail": "media/thumbnails/02-attention-head-thumb.webp"
+    },
+    {
+      "path": "media/screenshots/03-generated-text.png",
+      "caption": "Text sampled from the trained custom model after 800 optimizer steps.",
+      "thumbnail": "media/thumbnails/03-generated-text-thumb.webp"
+    },
+    {
+      "path": "media/screenshots/04-model-architecture.png",
+      "caption": "Architecture and measured model size for the custom decoder-only Transformer.",
+      "thumbnail": "media/thumbnails/04-model-architecture-thumb.webp"
+    },
+    {
+      "path": "media/screenshots/05-run-summary.png",
+      "caption": "Dataset size, run configuration, final losses, and measured training wall time.",
+      "thumbnail": "media/thumbnails/05-run-summary-thumb.webp"
+    }
+  ],
+  "screenshotCaptions": {
+    "01-training-loss.png": "Training and held-out validation cross-entropy measured during the CPU run.",
+    "02-attention-head.png": "Actual final-block attention weights from one validation context; future positions are masked.",
+    "03-generated-text.png": "Text sampled from the trained custom model after 800 optimizer steps.",
+    "04-model-architecture.png": "Architecture and measured model size for the custom decoder-only Transformer.",
+    "05-run-summary.png": "Dataset size, run configuration, final losses, and measured training wall time."
+  },
+  "charts": [
+    "media/charts/training-loss.webp",
+    "media/charts/attention-heatmap.webp"
+  ],
+  "sourceCodePath": "src/train.py",
+  "documentationPath": "README.md",
+  "status": "Completed",
+  "executionMode": [
+    "Custom Implementation",
+    "Training from Scratch"
+  ],
+  "attribution": {
+    "dataset": "Tiny Shakespeare from karpathy/char-rnn",
+    "originalRepository": "https://github.com/karpathy/char-rnn",
+    "license": "MIT for the upstream repository; see sources.md"
+  },
+  "originalRepository": "https://github.com/karpathy/char-rnn",
+  "license": "Custom implementation; source dataset repository MIT; dependencies retain their upstream licenses",
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "cpu": "AMD Ryzen Threadripper PRO 5975WX 32-Cores",
+    "python": "3.12.3",
+    "torch": "2.10.0+cpu",
+    "device": "CPU only",
+    "executionLocation": "GMU workstation (public metadata omits address/account)"
+  },
+  "limitations": [
+    "Small educational model and corpus",
+    "Character-level outputs can be incoherent",
+    "Contiguous split can share style/content patterns",
+    "No instruction tuning or broad factual capability",
+    "Training loss does not establish general language competence"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "task": "Assess whether the 100,000-step ACT PushT policy demonstrates reliable task completion from the held-out evidence.",
+  "roles": ["Researcher", "Robotics Engineer", "Reviewer"],
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "CPU only",
+  "max_new_tokens_per_role": 96,
+  "temperature": 0.0,
+  "input_evidence": "data/evidence.json",
+  "policy": "The final numeric decision is made by deterministic Python validation against evidence; model text is advisory."
+}

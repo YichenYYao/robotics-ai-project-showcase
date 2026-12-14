@@ -1,0 +1,643 @@
+{
+  "run_group": "ACT five new unseen environment seeds; action horizon 25",
+  "environment_seeds": [
+    20261219,
+    20261220,
+    20261221,
+    20261222,
+    20261223
+  ],
+  "episodes_per_seed": 5,
+  "execution": "Local CPU evaluation",
+  "dataset_success_threshold": "Gymnasium PushT normalized max reward >= 1.0",
+  "models": {
+    "seed49": {
+      "episodes": 25,
+      "successes": 4,
+      "success_rate": 0.16,
+      "mean_max_normalized_coverage": 0.8185214143309127,
+      "mean_return": 78.89062030567764,
+      "episodes_detail": [
+        {
+          "environment_seed": 20261219,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.9329108171714603,
+          "sum_reward": 116.27762677044578,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.5538593154801986,
+          "sum_reward": 21.865115750365653,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.9974968398700509,
+          "sum_reward": 112.02334007392459,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.4056050255842807,
+          "sum_reward": 24.763034663667042,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.9631509281411971,
+          "sum_reward": 151.8283141500071,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.5538593154801986,
+          "sum_reward": 21.865115750365653,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.9974968398700508,
+          "sum_reward": 112.02334007392457,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.4056050255842807,
+          "sum_reward": 24.763034663667042,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.9631509281411971,
+          "sum_reward": 151.8283141500071,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 4,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 30.893542537264103,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.9974968398700509,
+          "sum_reward": 112.02334007392459,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.4056050255842807,
+          "sum_reward": 24.763034663667042,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.9631509281411971,
+          "sum_reward": 151.8283141500071,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 3,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 30.893542537264103,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.879781126503153,
+          "sum_reward": 97.70862351787984,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.4056050255842807,
+          "sum_reward": 24.763034663667042,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.9631509281411971,
+          "sum_reward": 151.8283141500071,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 2,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 30.893542537264103,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.879781126503153,
+          "sum_reward": 97.70862351787984,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.6772336333693668,
+          "sum_reward": 62.621048014630894,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.9631509281411971,
+          "sum_reward": 151.8283141500071,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 1,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 30.893542537264107,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.879781126503153,
+          "sum_reward": 97.70862351787984,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.6772336333693669,
+          "sum_reward": 62.621048014630894,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.9979300012395068,
+          "sum_reward": 76.05178301232901,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        }
+      ]
+    },
+    "seed51": {
+      "episodes": 25,
+      "successes": 5,
+      "success_rate": 0.2,
+      "mean_max_normalized_coverage": 0.8033840547294472,
+      "mean_return": 87.05688931270832,
+      "episodes_detail": [
+        {
+          "environment_seed": 20261219,
+          "episode": 0,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 124.24708296687982,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.9385986717371435,
+          "sum_reward": 116.32950394881435,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.9429488352783068,
+          "sum_reward": 83.8643902159773,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.9730651122783298,
+          "sum_reward": 107.71439706116938,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.6361485992161063,
+          "sum_reward": 68.12787022151569,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.9385986717371435,
+          "sum_reward": 116.32950394881435,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.9429488352783068,
+          "sum_reward": 83.8643902159773,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.9730651122783297,
+          "sum_reward": 107.71439706116938,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.6361485992161064,
+          "sum_reward": 68.12787022151569,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 4,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.96420582658371,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.9429488352783068,
+          "sum_reward": 83.8643902159773,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.9730651122783297,
+          "sum_reward": 107.71439706116938,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.6361485992161063,
+          "sum_reward": 68.12787022151569,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 3,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.96420582658371,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.33375196265317564,
+          "sum_reward": 43.33730089909561,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.9730651122783298,
+          "sum_reward": 107.71439706116938,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.6361485992161064,
+          "sum_reward": 68.12787022151569,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 2,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.96420582658371,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.33375196265317564,
+          "sum_reward": 43.33730089909561,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.8249339803525204,
+          "sum_reward": 96.99240201656414,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.6361485992161064,
+          "sum_reward": 68.12787022151569,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 1,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.96420582658371,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.33375196265317564,
+          "sum_reward": 43.33730089909561,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.8249339803525204,
+          "sum_reward": 96.99240201656414,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.6544302250685529,
+          "sum_reward": 164.57250191626161,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        }
+      ]
+    },
+    "seed53": {
+      "episodes": 25,
+      "successes": 8,
+      "success_rate": 0.32,
+      "mean_max_normalized_coverage": 0.8304323954832526,
+      "mean_return": 63.546668706814856,
+      "episodes_detail": [
+        {
+          "environment_seed": 20261219,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.7842451098455886,
+          "sum_reward": 88.4122249344297,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.9688462917898569,
+          "sum_reward": 90.61728044633642,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.972436207508116,
+          "sum_reward": 45.48178078989262,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 3,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.02321935178162,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261219,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.8481427825010585,
+          "sum_reward": 68.81781680759715,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.9688462917898569,
+          "sum_reward": 90.61728044633642,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.972436207508116,
+          "sum_reward": 45.48178078989262,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 2,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.02321935178162,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.8481427825010585,
+          "sum_reward": 68.81781680759715,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261220,
+          "episode": 4,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 46.97281128994821,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.972436207508116,
+          "sum_reward": 45.48178078989262,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 1,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.02321935178162,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.8481427825010585,
+          "sum_reward": 68.81781680759715,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 3,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 46.97281128994821,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261221,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.10861390746920385,
+          "sum_reward": 23.31383962160173,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 0,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 76.02321935178162,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 1,
+          "success": false,
+          "max_normalized_coverage": 0.8481427825010586,
+          "sum_reward": 68.81781680759717,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 2,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 46.97281128994821,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.10861390746920385,
+          "sum_reward": 23.31383962160173,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261222,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.8181410591640187,
+          "sum_reward": 78.51893532651347,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 0,
+          "success": false,
+          "max_normalized_coverage": 0.8481427825010585,
+          "sum_reward": 68.81781680759715,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 1,
+          "success": true,
+          "max_normalized_coverage": 1.0,
+          "sum_reward": 46.97281128994821,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 2,
+          "success": false,
+          "max_normalized_coverage": 0.10861390746920385,
+          "sum_reward": 23.31383962160173,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 3,
+          "success": false,
+          "max_normalized_coverage": 0.8181410591640187,
+          "sum_reward": 78.51893532651347,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "environment_seed": 20261223,
+          "episode": 4,
+          "success": false,
+          "max_normalized_coverage": 0.9187258178907234,
+          "sum_reward": 119.52199335085373,
+          "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+        }
+      ]
+    }
+  },
+  "notes": "All videos are Gymnasium state-trajectory rendering playback. Success counts use the environment-reported boolean, not manual visual selection."
+}

@@ -1,0 +1,54 @@
+{
+  "model": "SAM 2.1 Hiera Base+",
+  "model_type": "pretrained inference; no fine-tuning",
+  "device": "cuda:0",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "input": "carla-camera-frame.png",
+  "input_source": "CARLA 0.9.15 Town10HD_Opt camera frame from this portfolio run: 04-carla/route-planning/runs/route-astar-02/camera-samples/frame-03.png",
+  "image_width_px": 1920,
+  "image_height_px": 1080,
+  "coordinate_frame": "image pixel coordinates; origin top-left; x right, y down",
+  "prompt_points_xy_px": [
+    [
+      955.0,
+      745.0
+    ],
+    [
+      1050.0,
+      825.0
+    ],
+    [
+      620.0,
+      760.0
+    ],
+    [
+      1250.0,
+      900.0
+    ]
+  ],
+  "prompt_labels": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "selected_mask_index": 0,
+  "proposal_scores": [
+    0.8784798979759216,
+    0.2554214298725128,
+    0.50372713804245
+  ],
+  "selected_score": 0.8784798979759216,
+  "mask_pixels": 156841,
+  "mask_coverage_fraction": 0.07563705632716049,
+  "image_embedding_seconds": 0.20702765393070877,
+  "prompt_inference_seconds": 0.08389027998782694,
+  "positive_only_inference_seconds": 0.018886545905843377,
+  "peak_allocated_vram_mib": 806.59912109375,
+  "sampling_rate_hz": null,
+  "limitations": [
+    "Single frame and one foreground vehicle; no generalization study.",
+    "User-style points are fixed pixel coordinates in the script, not live GUI input.",
+    "Demo is a replay of saved inference panels, not a live screen recording."
+  ]
+}

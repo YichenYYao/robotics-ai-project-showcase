@@ -1,0 +1,185 @@
+{
+  "id": "ppo-cartpole",
+  "title": "PPO CartPole Policy Evaluation",
+  "status": "Completed",
+  "summary": "On 20 paired CartPole-v1 evaluation seeds, mean returns were 446.95 for deterministic PPO and 21.10 for random actions. PPO reached the 500-step limit in 8/20 runs; the random baseline reached it in 0/20.",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "gymnasium==1.4.0",
+      "stable-baselines3==2.9.2",
+      "torch==2.11.0",
+      "numpy==2.4.6",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "metrics": {
+    "Random": {
+      "mean_return": 21.1,
+      "std_return": 8.566796367370944,
+      "episodes_at_500": 0
+    },
+    "PPO": {
+      "mean_return": 446.95,
+      "std_return": 49.49492398216205,
+      "episodes_at_500": 8
+    }
+  },
+  "raw_result": "results/evaluation.json",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "technical_notes": "technical-notes.md",
+  "reproduction": "reproduction.md",
+  "sources": "sources.md",
+  "requirements": "requirements.txt",
+  "config": "configs/environment.json",
+  "media": {
+    "cover": "media/screenshots/01-initial-state.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-initial-state.png",
+        "webp": "media/screenshots/01-initial-state.webp",
+        "thumbnail": "media/thumbnails/01-initial-state.webp",
+        "caption": "Both policies start from the same simulated state."
+      },
+      {
+        "png": "media/screenshots/02-early-control.png",
+        "webp": "media/screenshots/02-early-control.webp",
+        "thumbnail": "media/thumbnails/02-early-control.webp",
+        "caption": "The paired rollout shows early control actions."
+      },
+      {
+        "png": "media/screenshots/03-baseline-terminated.png",
+        "webp": "media/screenshots/03-baseline-terminated.webp",
+        "thumbnail": "media/thumbnails/03-baseline-terminated.webp",
+        "caption": "The random policy terminates early in the recorded trial."
+      },
+      {
+        "png": "media/screenshots/04-trained-policy-midpoint.png",
+        "webp": "media/screenshots/04-trained-policy-midpoint.webp",
+        "thumbnail": "media/thumbnails/04-trained-policy-midpoint.webp",
+        "caption": "The trained policy continues balancing in the paired trial."
+      },
+      {
+        "png": "media/screenshots/05-final-evaluation.png",
+        "webp": "media/screenshots/05-final-evaluation.webp",
+        "thumbnail": "media/thumbnails/05-final-evaluation.webp",
+        "caption": "A summary compares outcomes across the 20 evaluation seeds."
+      },
+      {
+        "png": "media/screenshots/06-training-return.png",
+        "webp": "media/screenshots/06-training-return.webp",
+        "thumbnail": "media/thumbnails/06-training-return.webp",
+        "caption": "Training monitor returns show the recorded learning history."
+      }
+    ]
+  },
+  "category": "07-deep-learning-rl",
+  "subtitle": "Training from Scratch / Simulation",
+  "shortDescription": "On 20 paired CartPole-v1 evaluation seeds, mean returns were 446.95 for deterministic PPO and 21.10 for random actions. PPO reached the 500-step limit in 8/20 runs; the random baseline reached it in 0/20.",
+  "description": "Stable-Baselines3 PPO trained on CPU for 30,720 steps with seed 23. Each evaluation policy resets the same 20 seeds (700–719); random actions are seeded independently per episode. The MP4 is a drawn replay of saved Gymnasium rollout states with sampling and comparison cards.",
+  "technicalObjectives": [
+    "On 20 paired CartPole-v1 evaluation seeds, mean returns were 446.95 for deterministic PPO and 21.10 for random actions. PPO reached the 500-step limit in 8/20 runs; the random baseline reached it in 0/20."
+  ],
+  "techStack": [
+    "gymnasium==1.4.0",
+    "stable-baselines3==2.9.2",
+    "torch==2.11.0",
+    "numpy==2.4.6",
+    "Pillow==12.3.0",
+    "matplotlib==3.11.2"
+  ],
+  "implementation": "Stable-Baselines3 PPO trained on CPU for 30,720 steps with seed 23. Each evaluation policy resets the same 20 seeds (700–719); random actions are seeded independently per episode. The MP4 is a drawn replay of saved Gymnasium rollout states with sampling and comparison cards.",
+  "experimentalSetup": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "gymnasium==1.4.0",
+      "stable-baselines3==2.9.2",
+      "torch==2.11.0",
+      "numpy==2.4.6",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "results": "On 20 paired CartPole-v1 evaluation seeds, mean returns were 446.95 for deterministic PPO and 21.10 for random actions. PPO reached the 500-step limit in 8/20 runs; the random baseline reached it in 0/20.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/01-initial-state.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-initial-state.png",
+      "webp": "media/screenshots/01-initial-state.webp",
+      "thumbnail": "media/thumbnails/01-initial-state.webp",
+      "caption": "Both policies start from the same simulated state."
+    },
+    {
+      "png": "media/screenshots/02-early-control.png",
+      "webp": "media/screenshots/02-early-control.webp",
+      "thumbnail": "media/thumbnails/02-early-control.webp",
+      "caption": "The paired rollout shows early control actions."
+    },
+    {
+      "png": "media/screenshots/03-baseline-terminated.png",
+      "webp": "media/screenshots/03-baseline-terminated.webp",
+      "thumbnail": "media/thumbnails/03-baseline-terminated.webp",
+      "caption": "The random policy terminates early in the recorded trial."
+    },
+    {
+      "png": "media/screenshots/04-trained-policy-midpoint.png",
+      "webp": "media/screenshots/04-trained-policy-midpoint.webp",
+      "thumbnail": "media/thumbnails/04-trained-policy-midpoint.webp",
+      "caption": "The trained policy continues balancing in the paired trial."
+    },
+    {
+      "png": "media/screenshots/05-final-evaluation.png",
+      "webp": "media/screenshots/05-final-evaluation.webp",
+      "thumbnail": "media/thumbnails/05-final-evaluation.webp",
+      "caption": "A summary compares outcomes across the 20 evaluation seeds."
+    },
+    {
+      "png": "media/screenshots/06-training-return.png",
+      "webp": "media/screenshots/06-training-return.webp",
+      "thumbnail": "media/thumbnails/06-training-return.webp",
+      "caption": "Training monitor returns show the recorded learning history."
+    }
+  ],
+  "screenshotCaptions": [
+    "Both policies start from the same simulated state.",
+    "The paired rollout shows early control actions.",
+    "The random policy terminates early in the recorded trial.",
+    "The trained policy continues balancing in the paired trial.",
+    "A summary compares outcomes across the 20 evaluation seeds.",
+    "Training monitor returns show the recorded learning history."
+  ],
+  "charts": [
+    "media/charts/training-return.png"
+  ],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "executionMode": "Training from Scratch / Simulation",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://github.com/Farama-Foundation/Gymnasium",
+  "license": "Stable-Baselines3 and Gymnasium MIT",
+  "environment": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "gymnasium==1.4.0",
+      "stable-baselines3==2.9.2",
+      "torch==2.11.0",
+      "numpy==2.4.6",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "limitations": "Single training seed, short simulator task, finite evaluation seed set. The random policy is a baseline rather than an alternative trained controller.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

@@ -1,0 +1,9 @@
+{
+  "avg_sum_reward": 104.52189894462705,
+  "avg_max_reward": 0.9920215291648149,
+  "pc_success": 62.5,
+  "n_episodes": 8,
+  "eval_s": 82.58970856666565,
+  "eval_ep_s": 10.323713630437851,
+  "successes": 5
+}

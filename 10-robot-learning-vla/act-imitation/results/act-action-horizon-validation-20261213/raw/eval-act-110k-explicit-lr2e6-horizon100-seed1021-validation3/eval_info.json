@@ -1,0 +1,68 @@
+{
+  "per_task": [
+    {
+      "task_group": "pusht",
+      "task_id": 0,
+      "metrics": {
+        "sum_rewards": [
+          3.10329861548086,
+          62.02925183993741,
+          38.9046955488034,
+          0.0,
+          60.67270934595042
+        ],
+        "max_rewards": [
+          0.16932643687400425,
+          0.4912512565930267,
+          0.4508365025997456,
+          0.0,
+          0.3884854912837981
+        ],
+        "successes": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "video_paths": [
+          "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_0.mp4",
+          "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_1.mp4",
+          "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_2.mp4",
+          "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_3.mp4",
+          "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_4.mp4"
+        ]
+      }
+    }
+  ],
+  "per_group": {
+    "pusht": {
+      "avg_sum_reward": 32.94199107003442,
+      "avg_max_reward": 0.2999799374701149,
+      "pc_success": 0.0,
+      "n_episodes": 5,
+      "video_paths": [
+        "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_0.mp4",
+        "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_1.mp4",
+        "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_2.mp4",
+        "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_3.mp4",
+        "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_4.mp4"
+      ]
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 32.94199107003442,
+    "avg_max_reward": 0.2999799374701149,
+    "pc_success": 0.0,
+    "n_episodes": 5,
+    "eval_s": 8.989803314208984,
+    "eval_ep_s": 1.7979607582092285,
+    "video_paths": [
+      "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_0.mp4",
+      "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_1.mp4",
+      "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_2.mp4",
+      "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_3.mp4",
+      "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3/videos/pusht_0/eval_episode_4.mp4"
+    ]
+  }
+}

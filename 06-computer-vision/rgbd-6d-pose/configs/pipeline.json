@@ -1,0 +1,13 @@
+{
+  "sourceProject": "03-isaac-sim-lab/synthetic-data",
+  "sourceRun": "gmu-04-pathtrace",
+  "calibrationFrame": 0,
+  "evaluationFrames": "1-11",
+  "cameraPositionWorldMeters": [2.8, -3.9, 3.25],
+  "cameraLookAtWorldMeters": [0.0, 0.0, 0.15],
+  "worldFrame": "Isaac Sim Z-up world, meters",
+  "depthInput": "distance_to_camera radial range, float32 meters",
+  "intrinsicCalibration": "Known 0.55 m sphere diameter and frame-0 2D box; estimate focal length; principal point at image center; square pixels",
+  "poseScope": "Planar object pose; roll and pitch constrained to zero by the tabletop scene",
+  "executionDevice": "CPU"
+}

@@ -1,0 +1,203 @@
+{
+  "projectName": "LeRobot PushT Diffusion Policy",
+  "projectId": "pusht-diffusion",
+  "category": "10-robot-learning-vla",
+  "status": "Completed",
+  "executionMode": "Pretrained Model Inference / Simulation",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "LeRobot 0.4.4",
+      "gym-pusht 0.1.8",
+      "PyTorch 2.10.0 (CUDA 12.8)",
+      "Transformers 4.57.6"
+    ]
+  },
+  "source": "https://github.com/huggingface/lerobot",
+  "license": "Apache-2.0",
+  "verified": true,
+  "coordinateFrame": "PushT simulator pixel coordinates; source dataset convention",
+  "units": {
+    "time_s": "s",
+    "agent_x,agent_y": "pixels",
+    "action_x,action_y": "pixels"
+  },
+  "samplingRateHz": null,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": null,
+  "knownLimitations": "The exported trajectory is a public pretrained-policy simulation replay, not real robot data.",
+  "files": [
+    {
+      "path": "screenshots/episode-2-frame-006.webp",
+      "type": "webp",
+      "purpose": "Successful rollout 2 at its early stage.",
+      "size_bytes": 34366,
+      "sha256": "f5d2b466eb376cc1626a33d931f31f8988cb48dccfd3992d2756478fdc840bab"
+    },
+    {
+      "path": "screenshots/thumbnails/episode-2-frame-006.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5270,
+      "sha256": "1de78e9e41a4c7cbe8e5545922cbad693ccdd3d0fd03b3d74d48b5cef5745d75"
+    },
+    {
+      "path": "screenshots/episode-2-frame-052.webp",
+      "type": "webp",
+      "purpose": "Successful rollout 2 at its middle stage.",
+      "size_bytes": 34022,
+      "sha256": "1d788d6f43a6eac518bdf6a63e2e96c831b32a24b76b6832b746131c97fcda3f"
+    },
+    {
+      "path": "screenshots/thumbnails/episode-2-frame-052.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5016,
+      "sha256": "45193e7f7d655faa9cb6827fe43ce4da770e2f4d33d16e79ae35300b415623de"
+    },
+    {
+      "path": "screenshots/episode-2-frame-098.webp",
+      "type": "webp",
+      "purpose": "Successful rollout 2 at its late stage.",
+      "size_bytes": 34024,
+      "sha256": "f520c0b2bc6a39132c9010e8e7a2847651f030e06004e2d5e66f51e2bf5f6e19"
+    },
+    {
+      "path": "screenshots/thumbnails/episode-2-frame-098.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5064,
+      "sha256": "8f823587f69c0d85c3cf5520a8eac38a4729e5dcd0ef6086a3103d58228e84a8"
+    },
+    {
+      "path": "screenshots/episode-3-frame-008.webp",
+      "type": "webp",
+      "purpose": "Successful rollout 3 at its early stage.",
+      "size_bytes": 34314,
+      "sha256": "d90b64fc3f66becaa073805d70fe25ec8064b3049a2267cd2f83de393cd2eaff"
+    },
+    {
+      "path": "screenshots/thumbnails/episode-3-frame-008.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4964,
+      "sha256": "262435119df66c388403f1d1d45aded0c2f86df6b38cedda45f1f04a1b2be33a"
+    },
+    {
+      "path": "screenshots/episode-3-frame-064.webp",
+      "type": "webp",
+      "purpose": "Successful rollout 3 at its middle stage.",
+      "size_bytes": 34310,
+      "sha256": "a4fc88755892973af21957e7738cdc8e03710b243ae0f6f0fd56d07224d94297"
+    },
+    {
+      "path": "screenshots/thumbnails/episode-3-frame-064.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4938,
+      "sha256": "6833b4f367c8bb76135a73c1cb04531d1436787adc59c9d6dc15d25fe775ae0a"
+    },
+    {
+      "path": "screenshots/episode-3-frame-121.webp",
+      "type": "webp",
+      "purpose": "Successful rollout 3 at its late stage.",
+      "size_bytes": 33328,
+      "sha256": "ebfdfda0585eb72ae0591dd3f488501051777c0a1cb2b1ff2e28ac01025da172"
+    },
+    {
+      "path": "screenshots/thumbnails/episode-3-frame-121.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4866,
+      "sha256": "6a7c4e9b3d76e1949974c0eb0edbc20c6b4f6babf46b7c1b3be8865fc74fb879"
+    },
+    {
+      "path": "screenshots/public-demo-trajectory.webp",
+      "type": "webp",
+      "purpose": "Public dataset episode 0 shows the recorded agent state and action targets.",
+      "size_bytes": 61706,
+      "sha256": "55257ea61baf98d94c3afab0b89e9ca88be6329a03c73c2f5eb1015a64314813"
+    },
+    {
+      "path": "screenshots/thumbnails/public-demo-trajectory.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 7688,
+      "sha256": "dc5d5018c01fa6bb515250ce370c73a0be8d9e1644f00cf618da5f6ed14ae698"
+    },
+    {
+      "path": "metrics/public-demo-trajectory.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 147344,
+      "sha256": "516a5a3736a29ed30aaa8574e7bb43fba0832e6615dc835846b8af802f9e6aac"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 2565584,
+      "sha256": "fb836b1fb1f320419486fd2f90c3ab2e6d20750c3686c2a12e367abc47f035ac"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 208,
+      "sha256": "0c2cbe8ea644583887271be67198e11a3349c1de4fe362351c839067bdd14ba3"
+    },
+    {
+      "path": "trajectories/results/public-demo-episode-0.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 10498,
+      "sha256": "e68ef78cf8398d2c219ed1ca8391d6c2e48aac83dff165590451d48c2521465d"
+    },
+    {
+      "path": "metadata/data/runs/gmu-02/eval/eval_info.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 2722,
+      "sha256": "20be91dfb0aa9c292bea7198a52ff8cf4658ef97e5c2ed29eb4ef1018eb34e37"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 5375,
+      "sha256": "862654a9cc8b1876d8700726172c298f024dc7de65cbd95093b8d6bdbaa99aa9"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 2417,
+      "sha256": "62a42e3757a44b39f4adf8991bbdc9c73df63974b8186a3c47b3ef537e4048ba"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 386,
+      "sha256": "97d8b91c6d30019f38989b0d03965469a048e734074a547af937fd94c4f60b7a"
+    },
+    {
+      "path": "metadata/source_code/run.sh",
+      "type": "sh",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 423,
+      "sha256": "9366df0b6af83249638ead1aa50cb7230d8f819391d0a8b5c865687bfe38cc85"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 363,
+      "sha256": "b313af544c67f6286ba22fc062838b041d0433a09b25914a9341fc5d549cd2c2"
+    }
+  ]
+}

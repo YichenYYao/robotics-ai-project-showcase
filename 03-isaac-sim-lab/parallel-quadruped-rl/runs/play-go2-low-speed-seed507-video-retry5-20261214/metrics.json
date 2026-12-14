@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "seed": 507,
+  "checkpoint": "../guarded-go2-low-speed-20261214-seed44-2000it/output/model_final.pt",
+  "video": "output/videos/play/clip_0000.mp4",
+  "videoCodec": "h264",
+  "resolution": "1280x720",
+  "fps": 50.0,
+  "durationSeconds": 10.0,
+  "decodedFrames": 500,
+  "capturedBy": "Isaac Lab native Kit video recorder",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "isaacSim": "6.2.0.0",
+  "isaacLab": "28.0.0",
+  "evaluationMode": "held-out seed checkpoint playback; not an additional quantitative evaluation",
+  "returnCode": 0,
+  "limitations": [
+    "10-second rollout",
+    "policy success is not established by the video alone"
+  ]
+}

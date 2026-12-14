@@ -1,0 +1,12 @@
+{
+  "run_id": "gmu-04-pathtrace",
+  "seed": 117,
+  "frames": 12,
+  "resolution_px": [1280, 720],
+  "rgb_nonconstant_frames": 12,
+  "frames_with_finite_positive_depth": 12,
+  "semantic_classes": ["cube", "sphere", "cylinder"],
+  "annotated_instances": 36,
+  "frames_with_tight_2d_boxes": 12,
+  "trained_model": false
+}

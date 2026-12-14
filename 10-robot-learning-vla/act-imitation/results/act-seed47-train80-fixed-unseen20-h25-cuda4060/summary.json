@@ -1,0 +1,490 @@
+{
+  "experiment": "ACT fine-tuned on 80% of PushT demonstrations, seed47, 25-step evaluation on 20 fixed states",
+  "task": "PushT-v0",
+  "training": {
+    "checkpointBase": "runs/act-100k-cpu-resume-01/checkpoints/100000/pretrained_model",
+    "trainingSeed": 47,
+    "steps": 5000,
+    "datasetEpisodes": 164,
+    "heldOutDatasetEpisodes": 42,
+    "datasetSplit": "configs/pusht-train80-holdout20-split-seed47.json",
+    "freshOptimizer": true,
+    "batchSize": 2,
+    "learningRate": 5e-06,
+    "colorAugmentation": "ColorJitter brightness/contrast/saturation/hue; max 3 transforms",
+    "finalLoggedLoss": 0.062,
+    "durationSeconds": 228,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU, physical device 0",
+    "memoryGuardMiB": 7000,
+    "guardTriggered": false,
+    "log": "logs/train-act-train80pct-seed47-4060-attempt02.log",
+    "checkpoint": "runs/act-105k-train80pct-seed47-4060-guarded-05/checkpoints/005000/pretrained_model"
+  },
+  "evaluation": {
+    "executionMode": "Fine-tuning + Simulation",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU, physical device 0",
+    "actionHorizon": 25,
+    "episodes": 20,
+    "successes": 5,
+    "successRate": 0.25,
+    "meanCumulativeReward": 103.80031367470643,
+    "meanMaximumCoverage": 0.8598331165996931,
+    "evaluationSeconds": 26.23876667022705,
+    "fixedStateConfig": "configs/seed47-train80-fixed-unseen20-20261213.json",
+    "resetStateAssertions": 40,
+    "allFixedStatesAsserted": true,
+    "videosCaptured": 10,
+    "videosFullyDecoded": 10
+  },
+  "sameDeviceComparisons": {
+    "base100k": {
+      "successes": 5,
+      "episodes": 20,
+      "meanCumulativeReward": 113.83590684465139,
+      "meanMaximumCoverage": 0.846940700329135,
+      "summary": "results/act-base100k-fixed-unseen20-h25-cuda4060/summary.json"
+    },
+    "fullDataSeed46": {
+      "successes": 7,
+      "episodes": 20,
+      "meanCumulativeReward": 80.73901728304132,
+      "meanMaximumCoverage": 0.8328907969936699,
+      "summary": "results/act-seed46-fixed-unseen20-h25-cuda4060/summary.json"
+    }
+  },
+  "resultInterpretation": "Seed47 80%-data fine-tune matched the base policy at 5/20 successes. Its mean cumulative reward was lower than base and higher than seed46; maximum coverage was marginally higher than both. Evidence is mixed, from one training seed and twenty fixed states. It does not establish generalization or a benefit from the subset split.",
+  "videoDetails": [
+    {
+      "episode": 0,
+      "success": false,
+      "cumulativeReward": 121.94905067255479,
+      "maximumCoverageReward": 0.959408158055521,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_0.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 1,
+      "success": false,
+      "cumulativeReward": 0.0,
+      "maximumCoverageReward": 0.0,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_1.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 2,
+      "success": true,
+      "cumulativeReward": 90.02469170822337,
+      "maximumCoverageReward": 1.0,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_2.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 180,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 3,
+      "success": false,
+      "cumulativeReward": 131.03745701569244,
+      "maximumCoverageReward": 0.9730372352207667,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_3.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 4,
+      "success": false,
+      "cumulativeReward": 136.18981986433417,
+      "maximumCoverageReward": 0.9367966063833909,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_4.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 5,
+      "success": false,
+      "cumulativeReward": 0.0,
+      "maximumCoverageReward": 0.0,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_5.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 6,
+      "success": false,
+      "cumulativeReward": 82.81922725252913,
+      "maximumCoverageReward": 0.9996432856042149,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_6.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 7,
+      "success": true,
+      "cumulativeReward": 24.29329438997171,
+      "maximumCoverageReward": 1.0,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_7.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 132,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 8,
+      "success": false,
+      "cumulativeReward": 200.6827722470224,
+      "maximumCoverageReward": 0.9299252671967903,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_8.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    },
+    {
+      "episode": 9,
+      "success": false,
+      "cumulativeReward": 43.527118742117196,
+      "maximumCoverageReward": 0.8205408602864382,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_9.mp4",
+      "codec": "h264",
+      "resolution": [
+        384,
+        384
+      ],
+      "fps": 10.0,
+      "framesDecoded": 300,
+      "fullyDecoded": true
+    }
+  ],
+  "perEpisode": [
+    {
+      "episode": 0,
+      "state": [
+        319.0,
+        116.0,
+        159.14299036473304,
+        138.89319962318487,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 121.94905067255479,
+      "maximumCoverageReward": 0.959408158055521,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "episode": 1,
+      "state": [
+        156.0,
+        54.0,
+        329.99641960494023,
+        446.0900843735833,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 0.0,
+      "maximumCoverageReward": 0.0,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "episode": 2,
+      "state": [
+        334.0,
+        389.0,
+        214.17246004095713,
+        226.40966974266735,
+        0.0
+      ],
+      "success": true,
+      "cumulativeReward": 90.02469170822337,
+      "maximumCoverageReward": 1.0,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "episode": 3,
+      "state": [
+        57.0,
+        85.0,
+        281.2139949507003,
+        362.69943518793986,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 131.03745701569244,
+      "maximumCoverageReward": 0.9730372352207667,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "episode": 4,
+      "state": [
+        104.0,
+        271.0,
+        306.4601900452036,
+        250.5150418027266,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 136.18981986433417,
+      "maximumCoverageReward": 0.9367966063833909,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "episode": 5,
+      "state": [
+        339.0,
+        341.0,
+        394.16776150471867,
+        221.99527935288128,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 0.0,
+      "maximumCoverageReward": 0.0,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_5.mp4"
+    },
+    {
+      "episode": 6,
+      "state": [
+        426.0,
+        153.0,
+        386.31980715265445,
+        316.7945297453741,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 82.81922725252913,
+      "maximumCoverageReward": 0.9996432856042149,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_6.mp4"
+    },
+    {
+      "episode": 7,
+      "state": [
+        187.0,
+        249.0,
+        396.1212724951173,
+        278.98602836427875,
+        0.0
+      ],
+      "success": true,
+      "cumulativeReward": 24.29329438997171,
+      "maximumCoverageReward": 1.0,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_7.mp4"
+    },
+    {
+      "episode": 8,
+      "state": [
+        87.0,
+        358.0,
+        63.67479613433701,
+        219.2832299508339,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 200.6827722470224,
+      "maximumCoverageReward": 0.9299252671967903,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_8.mp4"
+    },
+    {
+      "episode": 9,
+      "state": [
+        307.0,
+        162.0,
+        155.4263218216087,
+        250.07148791055045,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 43.527118742117196,
+      "maximumCoverageReward": 0.8205408602864382,
+      "video": "10-robot-learning-vla/act-imitation/runs/eval-act-seed47-train80-fixed-unseen20-h25-cuda4060/videos/pusht_0/eval_episode_9.mp4"
+    },
+    {
+      "episode": 10,
+      "state": [
+        166.0,
+        388.0,
+        305.65098651993884,
+        257.27908052514556,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 192.06460983110952,
+      "maximumCoverageReward": 0.9814033305739223,
+      "video": null
+    },
+    {
+      "episode": 11,
+      "state": [
+        166.0,
+        60.0,
+        274.68509434577675,
+        341.3149714346437,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 99.69138467904483,
+      "maximumCoverageReward": 0.8357643590534477,
+      "video": null
+    },
+    {
+      "episode": 12,
+      "state": [
+        233.0,
+        369.0,
+        260.5057945391953,
+        133.03220288289924,
+        0.0
+      ],
+      "success": true,
+      "cumulativeReward": 104.61046967395774,
+      "maximumCoverageReward": 1.0,
+      "video": null
+    },
+    {
+      "episode": 13,
+      "state": [
+        318.0,
+        418.0,
+        135.9652878473105,
+        137.3739168878607,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 145.90935880248603,
+      "maximumCoverageReward": 0.8660905779224798,
+      "video": null
+    },
+    {
+      "episode": 14,
+      "state": [
+        387.0,
+        209.0,
+        151.1481958973361,
+        270.09943278848874,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 146.91796716057516,
+      "maximumCoverageReward": 0.9835027412326256,
+      "video": null
+    },
+    {
+      "episode": 15,
+      "state": [
+        446.0,
+        67.0,
+        215.9258123818086,
+        147.55952442263217,
+        0.0
+      ],
+      "success": true,
+      "cumulativeReward": 59.90050385152379,
+      "maximumCoverageReward": 1.0,
+      "video": null
+    },
+    {
+      "episode": 16,
+      "state": [
+        306.0,
+        230.0,
+        251.57926908580288,
+        200.9430070196715,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 126.89706474465632,
+      "maximumCoverageReward": 0.9550570580103571,
+      "video": null
+    },
+    {
+      "episode": 17,
+      "state": [
+        86.0,
+        443.0,
+        276.41327377359767,
+        211.10359402652273,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 147.50945557225202,
+      "maximumCoverageReward": 0.9671748705779062,
+      "video": null
+    },
+    {
+      "episode": 18,
+      "state": [
+        439.0,
+        296.0,
+        92.99490331139192,
+        295.7500317433033,
+        0.0
+      ],
+      "success": true,
+      "cumulativeReward": 57.20309220892893,
+      "maximumCoverageReward": 1.0,
+      "video": null
+    },
+    {
+      "episode": 19,
+      "state": [
+        390.0,
+        311.0,
+        347.81880840587365,
+        201.03415580730223,
+        0.0
+      ],
+      "success": false,
+      "cumulativeReward": 164.77893507714893,
+      "maximumCoverageReward": 0.9883179818760007,
+      "video": null
+    }
+  ]
+}

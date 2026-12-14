@@ -1,0 +1,182 @@
+{
+  "training": {
+    "iterations": 500,
+    "parallel_environments": 256,
+    "steps_per_environment_per_iteration": 24,
+    "total_environment_transitions": 3072000,
+    "wall_time_s": 137.97,
+    "seed": 42,
+    "mean_episode_reward": {
+      "initial_step": 0,
+      "initial_value": -0.7890413403511047,
+      "final_step": 499,
+      "final_value": 0.17937305569648743
+    },
+    "logged_success_rate": {
+      "initial_step": 0,
+      "initial_value": 0.125,
+      "final_step": 499,
+      "final_value": 0.0
+    },
+    "xy_velocity_error_mps": {
+      "initial_step": 0,
+      "initial_value": 0.6556395888328552,
+      "final_step": 499,
+      "final_value": 0.7692922353744507
+    },
+    "yaw_velocity_error_radps": {
+      "initial_step": 0,
+      "initial_value": 0.8493718504905701,
+      "final_step": 499,
+      "final_value": 0.3455147445201874
+    },
+    "value_loss": {
+      "initial_step": 0,
+      "initial_value": 0.21591569483280182,
+      "final_step": 499,
+      "final_value": 0.02568974159657955
+    }
+  },
+  "independent_evaluation": {
+    "seed": 421,
+    "environments": 1,
+    "steps": 120,
+    "sample_rate_hz": 50,
+    "mean_reward": 0.032880217673179384,
+    "done_events": 0,
+    "trajectory_csv": "runs/eval-01/trajectory.csv",
+    "metrics_json": "runs/eval-01/metrics.json"
+  },
+  "success_claimed": true,
+  "success_basis": "A separate, predeclared low-speed flat-ground held-out evaluation passed all four tracking/posture/no-termination criteria in 54/64 environments (84.375%). This is a scoped success claim only; the earlier higher-speed experiment passed 0/32 and upstream training success_rate ended at 0.0.",
+  "guarded_go2_seed43_heldout": {
+    "run_id": "guarded-go2-20261214-seed43-easy-curriculum",
+    "task": "Isaac-Velocity-Flat-UnitreeGo2",
+    "algorithm": "PPO (RSL-RL)",
+    "training": {
+      "iterations": 500,
+      "num_envs": 256,
+      "steps_per_environment_per_iteration": 24,
+      "seed": 43,
+      "total_environment_transitions": 3072000,
+      "mean_reward_first_logged": -0.39,
+      "mean_reward_last_logged": 36.74
+    },
+    "evaluation": {
+      "501": {
+        "num_envs": 16,
+        "steps_per_environment": 500,
+        "mean_planar_velocity_error_mps": 0.41508057713508606,
+        "mean_yaw_rate_error_radps": 0.2938275933265686,
+        "mean_base_height_error_m": 0.14615069329738617,
+        "mean_reward": 0.026141622087435736,
+        "successes": 0,
+        "success_rate_percent": 0.0
+      },
+      "502": {
+        "num_envs": 16,
+        "steps_per_environment": 500,
+        "mean_planar_velocity_error_mps": 0.3693371117115021,
+        "mean_yaw_rate_error_radps": 0.23474270105361938,
+        "mean_base_height_error_m": 0.13595283031463623,
+        "mean_reward": 0.0387152354699208,
+        "successes": 0,
+        "success_rate_percent": 0.0
+      }
+    },
+    "acceptance_criteria": {
+      "mean_planar_velocity_error_mps_lt": 0.35,
+      "mean_yaw_rate_error_radps_lt": 0.3,
+      "mean_base_height_error_m_lt": 0.08,
+      "termination_events": 0
+    },
+    "execution": {
+      "location": "GMU workstation",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "isaacsim": "6.2.0.0",
+      "isaaclab": "28.0.0",
+      "rsl_rl": "5.5.1"
+    },
+    "limitations": "Neither independent held-out seed met all criteria; both had 0/16 successful environments. Trajectory is diagnostic and does not show accepted walking."
+  },
+  "guarded_go2_low_speed_seed44_heldout": {
+    "project": "Isaac Lab Parallel Go2 PPO Locomotion",
+    "run_id": "guarded-go2-low-speed-20261214-seed44-2000it",
+    "task": "Isaac-Velocity-Flat-UnitreeGo2",
+    "algorithm": "PPO with RSL-RL",
+    "training": {
+      "iterations": 2000,
+      "parallel_environments": 256,
+      "steps_per_environment_per_iteration": 24,
+      "total_environment_transitions": 12288000,
+      "seed": 44,
+      "mean_reward_initial": -0.74,
+      "mean_reward_final": 26.0,
+      "command_ranges_mps_radps": {
+        "vx": [
+          0.1,
+          0.35
+        ],
+        "vy": [
+          -0.05,
+          0.05
+        ],
+        "yaw_rate": [
+          -0.15,
+          0.15
+        ]
+      },
+      "tracking_reward_weights": "Isaac Lab upstream defaults"
+    },
+    "evaluation": {
+      "heldout_seeds": {
+        "503": {
+          "mean_planar_velocity_error_mps": 0.2275390326976776,
+          "mean_yaw_rate_error_radps": 0.0968339815735817,
+          "mean_base_height_error_m": 0.054271478205919266,
+          "successes": 12,
+          "success_rate_percent": 75.0
+        },
+        "504": {
+          "mean_planar_velocity_error_mps": 0.2168213427066803,
+          "mean_yaw_rate_error_radps": 0.08884726464748383,
+          "mean_base_height_error_m": 0.053394898772239685,
+          "successes": 13,
+          "success_rate_percent": 81.25
+        },
+        "505": {
+          "mean_planar_velocity_error_mps": 0.21486406028270721,
+          "mean_yaw_rate_error_radps": 0.07864218950271606,
+          "mean_base_height_error_m": 0.051530852913856506,
+          "successes": 14,
+          "success_rate_percent": 87.5
+        },
+        "506": {
+          "mean_planar_velocity_error_mps": 0.2199249267578125,
+          "mean_yaw_rate_error_radps": 0.07810560613870621,
+          "mean_base_height_error_m": 0.051192644983530045,
+          "successes": 15,
+          "success_rate_percent": 93.75
+        }
+      },
+      "successes": 54,
+      "environments": 64,
+      "success_rate_percent": 84.375,
+      "criteria": {
+        "mean_planar_velocity_error_mps_lt": 0.35,
+        "mean_yaw_rate_error_radps_lt": 0.3,
+        "mean_base_height_error_m_lt": 0.08,
+        "termination_events": 0
+      }
+    },
+    "execution": {
+      "location": "GMU workstation",
+      "gpu": "NVIDIA GeForce RTX 5090",
+      "cuda": "13.0",
+      "isaacsim": "6.2.0.0",
+      "isaaclab": "28.0.0",
+      "rsl_rl": "5.5.1"
+    },
+    "limitations": "Evaluated on flat terrain and conservative velocity commands only; evaluation uses 16 parallel environments per seed for 10 simulated seconds. No claim of rough-terrain or hardware transfer."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "pytorch": "2.15.0+cpu",
+  "cuda_available": false,
+  "transformers": "4.57.6",
+  "langgraph": "1.2.25",
+  "mcp": "1.30.0",
+  "execution_device": "CPU only",
+  "gpu_used": false,
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+}

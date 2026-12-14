@@ -1,0 +1,162 @@
+{
+  "id": "qwen-lora",
+  "title": "Qwen LoRA for Robot Command Labels",
+  "status": "Completed",
+  "summary": "CPU PEFT fine-tuning used 36 examples, 24 optimizer updates and 540,672 trainable parameters. Exact matches on six independent held-out commands improved from 4/6 to 6/6. Both changed predictions were NAVIGATE examples.",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0",
+      "peft==0.22.0",
+      "accelerate==1.16.0",
+      "safetensors==0.8.0"
+    ]
+  },
+  "metrics": {
+    "train_examples": 36,
+    "test_examples": 6,
+    "optimizer_steps": 24,
+    "trainable_parameters": 540672,
+    "baseline_exact_match": 4,
+    "adapter_exact_match": 6
+  },
+  "raw_result": "results/experiment.json",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "technical_notes": "technical-notes.md",
+  "reproduction": "reproduction.md",
+  "sources": "sources.md",
+  "requirements": "requirements.txt",
+  "config": "configs/environment.json",
+  "media": {
+    "cover": "media/screenshots/01-exact-match.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-exact-match.png",
+        "webp": "media/screenshots/01-exact-match.webp",
+        "thumbnail": "media/thumbnails/01-exact-match.webp",
+        "caption": "Exact matches rise from four to six on the same held-out set."
+      },
+      {
+        "png": "media/screenshots/02-training-loss.png",
+        "webp": "media/screenshots/02-training-loss.webp",
+        "thumbnail": "media/thumbnails/02-training-loss.webp",
+        "caption": "The logarithmic plot shows all 24 training losses."
+      },
+      {
+        "png": "media/screenshots/03-navigate.png",
+        "webp": "media/screenshots/03-navigate.webp",
+        "thumbnail": "media/thumbnails/03-navigate.webp",
+        "caption": "Both navigation labels change to the expected label."
+      },
+      {
+        "png": "media/screenshots/04-inspect.png",
+        "webp": "media/screenshots/04-inspect.webp",
+        "thumbnail": "media/thumbnails/04-inspect.webp",
+        "caption": "The two inspection predictions match in both model configurations."
+      },
+      {
+        "png": "media/screenshots/05-stop.png",
+        "webp": "media/screenshots/05-stop.webp",
+        "thumbnail": "media/thumbnails/05-stop.webp",
+        "caption": "The two stop predictions match in both model configurations."
+      }
+    ]
+  },
+  "category": "08-llm-lab",
+  "subtitle": "Fine-tuning",
+  "shortDescription": "CPU PEFT fine-tuning used 36 examples, 24 optimizer updates and 540,672 trainable parameters. Exact matches on six independent held-out commands improved from 4/6 to 6/6. Both changed predictions were NAVIGATE examples.",
+  "description": "The same cached Qwen checkpoint and held-out commands are evaluated before and after training. The assistant target tokens contribute to the causal language-model loss. The video is an edited slideshow of saved predictions and training loss, with each card held for two seconds.",
+  "technicalObjectives": [
+    "CPU PEFT fine-tuning used 36 examples, 24 optimizer updates and 540,672 trainable parameters. Exact matches on six independent held-out commands improved from 4/6 to 6/6. Both changed predictions were NAVIGATE examples."
+  ],
+  "techStack": [
+    "torch==2.11.0",
+    "transformers==5.26.0",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
+    "safetensors==0.8.0"
+  ],
+  "implementation": "The same cached Qwen checkpoint and held-out commands are evaluated before and after training. The assistant target tokens contribute to the causal language-model loss. The video is an edited slideshow of saved predictions and training loss, with each card held for two seconds.",
+  "experimentalSetup": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0",
+      "peft==0.22.0",
+      "accelerate==1.16.0",
+      "safetensors==0.8.0"
+    ]
+  },
+  "results": "CPU PEFT fine-tuning used 36 examples, 24 optimizer updates and 540,672 trainable parameters. Exact matches on six independent held-out commands improved from 4/6 to 6/6. Both changed predictions were NAVIGATE examples.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/01-exact-match.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-exact-match.png",
+      "webp": "media/screenshots/01-exact-match.webp",
+      "thumbnail": "media/thumbnails/01-exact-match.webp",
+      "caption": "Exact matches rise from four to six on the same held-out set."
+    },
+    {
+      "png": "media/screenshots/02-training-loss.png",
+      "webp": "media/screenshots/02-training-loss.webp",
+      "thumbnail": "media/thumbnails/02-training-loss.webp",
+      "caption": "The logarithmic plot shows all 24 training losses."
+    },
+    {
+      "png": "media/screenshots/03-navigate.png",
+      "webp": "media/screenshots/03-navigate.webp",
+      "thumbnail": "media/thumbnails/03-navigate.webp",
+      "caption": "Both navigation labels change to the expected label."
+    },
+    {
+      "png": "media/screenshots/04-inspect.png",
+      "webp": "media/screenshots/04-inspect.webp",
+      "thumbnail": "media/thumbnails/04-inspect.webp",
+      "caption": "The two inspection predictions match in both model configurations."
+    },
+    {
+      "png": "media/screenshots/05-stop.png",
+      "webp": "media/screenshots/05-stop.webp",
+      "thumbnail": "media/thumbnails/05-stop.webp",
+      "caption": "The two stop predictions match in both model configurations."
+    }
+  ],
+  "screenshotCaptions": [
+    "Exact matches rise from four to six on the same held-out set.",
+    "The logarithmic plot shows all 24 training losses.",
+    "Both navigation labels change to the expected label.",
+    "The two inspection predictions match in both model configurations.",
+    "The two stop predictions match in both model configurations."
+  ],
+  "charts": [],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "executionMode": "Fine-tuning",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Qwen checkpoint and PEFT Apache-2.0",
+  "environment": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0",
+      "peft==0.22.0",
+      "accelerate==1.16.0",
+      "safetensors==0.8.0"
+    ]
+  },
+  "limitations": "Only six test examples over three labels. The demonstration measures a small controlled evaluation with no broad generalization claim.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

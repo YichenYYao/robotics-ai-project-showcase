@@ -1,0 +1,232 @@
+{
+  "validatedVideos": 50,
+  "decodedVideos": 50,
+  "totalDecodedFrames": 14664,
+  "videos": [
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261214-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261214,
+      "episode_index": 0,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 132875
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261214-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261214,
+      "episode_index": 1,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 124137
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261214-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261214,
+      "episode_index": 2,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 129650
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261214-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261214,
+      "episode_index": 3,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 109642
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261214-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261214,
+      "episode_index": 4,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 124225
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261215-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261215,
+      "episode_index": 0,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 124366
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261215-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261215,
+      "episode_index": 1,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 129650
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261215-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261215,
+      "episode_index": 2,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 109642
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261215-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261215,
+      "episode_index": 3,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 124225
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261215-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261215,
+      "episode_index": 4,
+      "decoded_frames": 216,
+      "success": true,
+      "bytes": 80146
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261216-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261216,
+      "episode_index": 0,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 128748
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261216-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261216,
+      "episode_index": 1,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 109642
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261216-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261216,
+      "episode_index": 2,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 124225
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261216-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261216,
+      "episode_index": 3,
+      "decoded_frames": 216,
+      "success": true,
+      "bytes": 80146
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261216-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261216,
+      "episode_index": 4,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 116560
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261217-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261217,
+      "episode_index": 0,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 109462
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261217-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261217,
+      "episode_index": 1,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 124225
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261217-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261217,
+      "episode_index": 2,
+      "decoded_frames": 216,
+      "success": true,
+      "bytes": 80146
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261217-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261217,
+      "episode_index": 3,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 116560
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261217-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261217,
+      "episode_index": 4,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 117381
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261218-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261218,
+      "episode_index": 0,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 124692
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261218-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261218,
+      "episode_index": 1,
+      "decoded_frames": 216,
+      "success": true,
+      "bytes": 80146
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261218-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261218,
+      "episode_index": 2,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 116560
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261218-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261218,
+      "episode_index": 3,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 117381
+    },
+    {
+      "path": "runs/eval-act-seed51-unseen-random-20261218-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4",
+      "action_horizon": 25,
+      "environment_seed": 20261218,
+      "episode_index": 4,
+      "decoded_frames": 300,
+      "success": false,
+      "bytes": 129055
+    }
+  ]
+}

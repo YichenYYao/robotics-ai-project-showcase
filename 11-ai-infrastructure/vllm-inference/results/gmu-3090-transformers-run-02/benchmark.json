@@ -1,0 +1,175 @@
+{
+  "model": "Qwen2.5-0.5B-Instruct",
+  "framework": "Transformers + FastAPI",
+  "api": "OpenAI-shaped /v1/chat/completions",
+  "device": "NVIDIA GeForce RTX 3090",
+  "warmup": {
+    "request_id": -1,
+    "ttft_seconds": 0.7155390750049264,
+    "wall_seconds": 0.9610050690025673,
+    "generated_tokens": 16,
+    "stream_chunks": 16,
+    "tokens_per_second": 16.649235801228908,
+    "text": "A robot can follow a planned path by using sensors and algorithms to detect obstacles and",
+    "warmup": true
+  },
+  "health": {
+    "status": "ok",
+    "device": "NVIDIA GeForce RTX 3090",
+    "load_seconds": 1.4366084459979902,
+    "parameter_bytes": 988065536,
+    "allocated_bytes": 996322304
+  },
+  "concurrency_groups": [
+    {
+      "concurrency": 1,
+      "requests": 4,
+      "wall_seconds": 1.053776619999553,
+      "requests_per_second": 3.795870893398353,
+      "aggregate_generated_tokens_per_second": 60.73393429437365,
+      "mean_request_latency_seconds": 0.26303986650054867,
+      "p95_request_latency_seconds": 0.2797434050007723,
+      "mean_time_to_first_byte_with_content_seconds": 0.044397069252227084
+    },
+    {
+      "concurrency": 2,
+      "requests": 4,
+      "wall_seconds": 1.261789152995334,
+      "requests_per_second": 3.170101748382039,
+      "aggregate_generated_tokens_per_second": 50.72162797411262,
+      "mean_request_latency_seconds": 0.5603638869997667,
+      "p95_request_latency_seconds": 0.6868412129988428,
+      "mean_time_to_first_byte_with_content_seconds": 0.29817495375209546
+    },
+    {
+      "concurrency": 4,
+      "requests": 4,
+      "wall_seconds": 1.311351439995633,
+      "requests_per_second": 3.0502883346155634,
+      "aggregate_generated_tokens_per_second": 48.804613353849014,
+      "mean_request_latency_seconds": 0.8479654267503065,
+      "p95_request_latency_seconds": 1.309966336004436,
+      "mean_time_to_first_byte_with_content_seconds": 0.5835513520014501
+    }
+  ],
+  "requests": [
+    {
+      "request_id": -1,
+      "ttft_seconds": 0.7155390750049264,
+      "wall_seconds": 0.9610050690025673,
+      "generated_tokens": 16,
+      "stream_chunks": 16,
+      "tokens_per_second": 16.649235801228908,
+      "text": "A robot can follow a planned path by using sensors and algorithms to detect obstacles and",
+      "warmup": true
+    },
+    {
+      "request_id": 0,
+      "ttft_seconds": 0.03881793500477215,
+      "wall_seconds": 0.2574740380005096,
+      "generated_tokens": 16,
+      "stream_chunks": 15,
+      "tokens_per_second": 62.142187710468626,
+      "text": "A robot requires a collision map to accurately navigate and avoid obstacles in its environment,"
+    },
+    {
+      "request_id": 1,
+      "ttft_seconds": 0.06683796799916308,
+      "wall_seconds": 0.2797434050007723,
+      "generated_tokens": 16,
+      "stream_chunks": 13,
+      "tokens_per_second": 57.195271502310575,
+      "text": "Proportional feedback control adjusts the output of a system based on its error,"
+    },
+    {
+      "request_id": 2,
+      "ttft_seconds": 0.03484632300387602,
+      "wall_seconds": 0.24993835799978115,
+      "generated_tokens": 16,
+      "stream_chunks": 16,
+      "tokens_per_second": 64.0157842439455,
+      "text": "A depth camera measures the distance between two points in space using light reflection and imaging"
+    },
+    {
+      "request_id": 3,
+      "ttft_seconds": 0.037086051001097076,
+      "wall_seconds": 0.2650036650011316,
+      "generated_tokens": 16,
+      "stream_chunks": 16,
+      "tokens_per_second": 60.37652347159681,
+      "text": "A robot can follow a planned path by using sensors and algorithms to detect obstacles and"
+    },
+    {
+      "request_id": 0,
+      "ttft_seconds": 0.3510817210044479,
+      "wall_seconds": 0.646441290002258,
+      "generated_tokens": 16,
+      "stream_chunks": 15,
+      "tokens_per_second": 24.750894238120388,
+      "text": "A robot requires a collision map to accurately navigate and avoid obstacles in its environment,"
+    },
+    {
+      "request_id": 1,
+      "ttft_seconds": 0.06918230600422248,
+      "wall_seconds": 0.293312057001458,
+      "generated_tokens": 16,
+      "stream_chunks": 13,
+      "tokens_per_second": 54.549411175144655,
+      "text": "Proportional feedback control adjusts the output of a system based on its error,"
+    },
+    {
+      "request_id": 2,
+      "ttft_seconds": 0.4044676269986667,
+      "wall_seconds": 0.6868412129988428,
+      "generated_tokens": 16,
+      "stream_chunks": 16,
+      "tokens_per_second": 23.295049419270878,
+      "text": "A depth camera measures the distance between two points in space using light reflection and imaging"
+    },
+    {
+      "request_id": 3,
+      "ttft_seconds": 0.3679681610010448,
+      "wall_seconds": 0.6148609879965079,
+      "generated_tokens": 16,
+      "stream_chunks": 16,
+      "tokens_per_second": 26.02214209773685,
+      "text": "A robot can follow a planned path by using sensors and algorithms to detect obstacles and"
+    },
+    {
+      "request_id": 0,
+      "ttft_seconds": 0.4196775200034608,
+      "wall_seconds": 0.714014805998886,
+      "generated_tokens": 16,
+      "stream_chunks": 15,
+      "tokens_per_second": 22.408498907269106,
+      "text": "A robot requires a collision map to accurately navigate and avoid obstacles in its environment,"
+    },
+    {
+      "request_id": 1,
+      "ttft_seconds": 0.10794834199623438,
+      "wall_seconds": 0.36532821099535795,
+      "generated_tokens": 16,
+      "stream_chunks": 13,
+      "tokens_per_second": 43.796234504877326,
+      "text": "Proportional feedback control adjusts the output of a system based on its error,"
+    },
+    {
+      "request_id": 2,
+      "ttft_seconds": 0.7690084510031738,
+      "wall_seconds": 1.002552354002546,
+      "generated_tokens": 16,
+      "stream_chunks": 16,
+      "tokens_per_second": 15.959266302774415,
+      "text": "A depth camera measures the distance between two points in space using light reflection and imaging"
+    },
+    {
+      "request_id": 3,
+      "ttft_seconds": 1.0375710950029315,
+      "wall_seconds": 1.309966336004436,
+      "generated_tokens": 16,
+      "stream_chunks": 16,
+      "tokens_per_second": 12.214054331199103,
+      "text": "A robot can follow a planned path by using sensors and algorithms to detect obstacles and"
+    }
+  ]
+}

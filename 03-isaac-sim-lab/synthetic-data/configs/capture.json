@@ -1,0 +1,9 @@
+{
+  "seed": 117,
+  "capture_count": 12,
+  "runtime_resolution": [1280, 720],
+  "objects": ["cube", "sphere", "cylinder"],
+  "annotators": ["rgb", "distance_to_camera", "semantic_segmentation", "bounding_box_2d_tight"],
+  "execution_device": "NVIDIA GeForce RTX 3090",
+  "execution_location": "GMU workstation"
+}

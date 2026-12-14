@@ -1,0 +1,38 @@
+{
+  "projectId": "multi-agent-collaboration",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "modelRevision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "modelSizeParameters": 500000000,
+  "device": "CPU",
+  "cudaVisible": false,
+  "workflowRoles": [
+    "Researcher",
+    "Robotics Engineer",
+    "Reviewer"
+  ],
+  "toolCallCount": 5,
+  "heldOutEpisodes": 40,
+  "successes": 1,
+  "successRatePercent": 2.5,
+  "meanSumReward": 41.44080087033458,
+  "meanMaximumReward": 0.4221970121303288,
+  "numericValidationPassed": true,
+  "roleTextGatePassed": false,
+  "safeFallbackApplied": true,
+  "workflowValidationPassed": true,
+  "policyDecision": "Keep In Progress; observed success is too sparse to claim reliable task completion.",
+  "wallSeconds": 21.020272731781006,
+  "execution": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "CPU",
+    "cuda_visible": false,
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "langgraph": "1.2.25",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu_threads": 4,
+    "wall_seconds": 21.020272731781006
+  }
+}

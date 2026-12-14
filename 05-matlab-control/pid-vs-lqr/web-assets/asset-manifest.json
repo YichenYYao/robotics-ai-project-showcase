@@ -1,0 +1,171 @@
+{
+  "projectName": "PID vs LQR on a Spring–Mass–Damper",
+  "projectId": "pid-vs-lqr",
+  "category": "05-matlab-control",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "matplotlib==3.11.2",
+      "Pillow==12.3.0"
+    ]
+  },
+  "source": "https://github.com/scipy/scipy",
+  "license": "SciPy BSD-3-Clause",
+  "verified": true,
+  "coordinateFrame": "One-dimensional simulated plant; scalar state",
+  "units": {
+    "time": "s",
+    "pid_position": "m",
+    "pid_force": "N",
+    "pid_velocity": "m/s",
+    "lqr_position": "m",
+    "lqr_force": "N",
+    "lqr_velocity": "m/s"
+  },
+  "samplingRateHz": 100,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": null,
+  "knownLimitations": "One plant and one tuning per controller. The chosen gains trade transient behavior against error integrated across the experiment. No physical hardware or MATLAB execution.",
+  "files": [
+    {
+      "path": "screenshots/01-system-overview.webp",
+      "type": "webp",
+      "purpose": "Position, force and tracking error over the simulated response.",
+      "size_bytes": 54652,
+      "sha256": "1a71d58ddb6eb2a917ef61acfbba36f4524f755ae080b11f33244eb688ab3a49"
+    },
+    {
+      "path": "screenshots/thumbnails/01-system-overview.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 7974,
+      "sha256": "119fbd00d1bb144a68ccbca68da4c0fbc62022bc145ffda6bea07c2683dc67f4"
+    },
+    {
+      "path": "screenshots/02-step-response.webp",
+      "type": "webp",
+      "purpose": "The cursor shows the initial reference-tracking transient.",
+      "size_bytes": 55482,
+      "sha256": "325c007132bbf851985cf5d8ed11d84a9b5553f17c25d087734fedd931067cd3"
+    },
+    {
+      "path": "screenshots/thumbnails/02-step-response.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8184,
+      "sha256": "9a47f4e8ea28f721f808e3d5dfa12ac90aa6a19ced4a10cabad54d4de8f36e90"
+    },
+    {
+      "path": "screenshots/03-settling.webp",
+      "type": "webp",
+      "purpose": "The cursor shows the pre-disturbance settling window.",
+      "size_bytes": 57786,
+      "sha256": "4f9d2b205df1737a9f0be954d5a453b11e10eefb2cb59f697f4e4db25eb45136"
+    },
+    {
+      "path": "screenshots/thumbnails/03-settling.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8508,
+      "sha256": "37d304a1407064edf9138dcbdd0f168d1cc5918c30cc71ab3520b13c2fd657e5"
+    },
+    {
+      "path": "screenshots/04-disturbance.webp",
+      "type": "webp",
+      "purpose": "The cursor shows the end of the applied force pulse.",
+      "size_bytes": 56054,
+      "sha256": "eb4415a05369a6bebff3da8998abb1ef8989a3a4ab1381428ba1b797f8308947"
+    },
+    {
+      "path": "screenshots/thumbnails/04-disturbance.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8332,
+      "sha256": "9acb97f05a9db1d679e4ba9e7a24700e42d990ac46cfac23f63d2f110f1e9def"
+    },
+    {
+      "path": "screenshots/05-recovery.webp",
+      "type": "webp",
+      "purpose": "The cursor shows position and force during recovery.",
+      "size_bytes": 56188,
+      "sha256": "7fee6f649c0685c4813e88b78d4c66ea57b492d01f405343470cec5b57b996a3"
+    },
+    {
+      "path": "screenshots/thumbnails/05-recovery.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8222,
+      "sha256": "5e4139a93437eb9817aa805742205a5e2ad4415f13cffe5274d6b1d15789625e"
+    },
+    {
+      "path": "metrics/controller-responses.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 123453,
+      "sha256": "5e00890342de517ee23ef41dfd424e52a3332296b3cd687a1e3f40e83f336d7f"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 1588169,
+      "sha256": "a5ee58e35dcac34311b706535413f27d0c6759d86fcc88ae1da96e934866abaf"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 360,
+      "sha256": "a66ef637fe540ba5019e55f85973b2cb1435daca3ca883b2108ebead98314858"
+    },
+    {
+      "path": "trajectories/results/response.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 282223,
+      "sha256": "25aca8ef8d0dfc698f9cd926650b0de343166b3fddf8ecf07ebe30a963d8d801"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 7706,
+      "sha256": "ac1976da0891dd24e0a7b608b1dd25ad0c85f995a599165683846ff3c625cfc6"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 1767,
+      "sha256": "93810cf5bd24857b2273e49e68e4bf551be39df96a997420f3bc6d6f6731b5ed"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 72,
+      "sha256": "e0cc1e931abe330fd20757c29a1ebbde7383c7cae350b8be8b5c600fe4dfa4b5"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 3717,
+      "sha256": "e7487fc95768a410dd8a940733e30205a805d093518ef00ba300a3b3b6bbc136"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 343,
+      "sha256": "9bddfa8cb813d8094fcaff414119e07f1aea2c38de228ecb32afca582526fca2"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "queries": 5,
+  "chunks": 31,
+  "retrieval_hit": 5,
+  "answer_match": 3,
+  "supported_citation": 0,
+  "cited_evidence_match": 4
+}

@@ -1,0 +1,193 @@
+{
+  "id": "quadruped-locomotion",
+  "category": "01-mujoco",
+  "title": "Unitree Go2 Diagonal-Trot Locomotion",
+  "subtitle": "Custom Implementation / Simulation",
+  "shortDescription": "A custom hand-authored gait and joint-space PD controller drives the MuJoCo Go2 forward. Six isolated yaw-polarity trials document that the requested turn direction and upright stability have not yet been achieved together.",
+  "description": "A real MuJoCo Menagerie Go2 simulation ran on the GMU workstation CPU. Saved 50 Hz telemetry was rendered into a time-compressed replay and analysis charts. Six isolated polarity trials are retained; no tested setting turns in the requested direction while passing the upright stability screen.",
+  "technicalObjectives": [
+    "Load and simulate the Menagerie Go2 model.",
+    "Drive diagonal trot targets with torque-limited PD feedback and bias-force compensation.",
+    "Export synchronized root, joint, contact and actuator trajectories."
+  ],
+  "techStack": [
+    "MuJoCo 3.17.0",
+    "Python 3.12",
+    "NumPy",
+    "Matplotlib",
+    "Pillow"
+  ],
+  "implementation": "For each joint, tau = kp*(q_des-q) - kd*qdot + qfrc_bias, clipped to actuator limits. FL/RR and FR/RL diagonal pairs receive a pi phase offset. Sinusoidal hip/thigh/calf targets create a simple trot.",
+  "experimentalSetup": "Primary run: 12 seconds simulated at 2 ms physics steps with 50 Hz telemetry (600 samples), seed 17 (the controller does not use the seed). Native MuJoCo physics ran on the local Ubuntu 24.04.5 CPU; saved-state frames were rendered with MuJoCo offscreen rendering. The primary run is a 20-second replay of 12 seconds simulated motion.",
+  "results": "A 12 s Go2 diagonal-trot simulation advanced 2.051 m and performed a stable +0.203 rad turn during a 0.4 s open-loop pulse (command sign +0.38 rad/s). Minimum base height was 0.2496 m and maximum absolute roll was 0.229 rad, passing the project’s explicit upright screen. A second pulse start phase also passed; a later phase produced a weaker turn, and the earlier 3.36 s pulse tipped the robot. The project demonstrates a basic stable short turn, with timing sensitivity documented.",
+  "metrics": {
+    "root_x_displacement_m": 2.0509469857924465,
+    "root_y_displacement_m": 0.15426932383117545,
+    "root_z_final_m": 0.265452035033201,
+    "root_z_range_m": [
+      0.2495633904038805,
+      0.28484509047384926
+    ],
+    "roll_range_rad": [
+      -0.22968286521623776,
+      0.21070416330938513
+    ],
+    "final_yaw_rad": 0.26592300177285716,
+    "turn_yaw_change_rad": 0.20271563,
+    "turn_mean_yaw_rate_rad_s": 0.5334621842,
+    "turn_min_base_height_m": 0.26140938,
+    "max_abs_roll_rad": 0.2291193703
+  },
+  "metricsPath": "metrics.json",
+  "coverImage": "media/yaw-shortturn-p3-t04/cover.webp",
+  "demoVideo": "media/yaw-shortturn-p3-t04/demo.mp4",
+  "screenshots": [
+    "media/gmu-cpu-01/screenshots/01-stand.png",
+    "media/gmu-cpu-01/screenshots/02-trot-forward.png",
+    "media/gmu-cpu-01/screenshots/03-trot-forward.png",
+    "media/gmu-cpu-01/screenshots/04-trot-turn-left.png",
+    "media/gmu-cpu-01/screenshots/05-trot-turn-left.png",
+    "media/gmu-cpu-01/screenshots/06-trot-forward.png",
+    "media/gmu-cpu-01/screenshots/07-trot-forward.png",
+    "media/screenshots/08-yaw-calibration-sweep.png",
+    "media/yaw-shortturn-p3-t04/screenshots/01-stand.png",
+    "media/yaw-shortturn-p3-t04/screenshots/02-trot-forward.png",
+    "media/yaw-shortturn-p3-t04/screenshots/03-trot-forward.png",
+    "media/yaw-shortturn-p3-t04/screenshots/04-trot-forward.png",
+    "media/yaw-shortturn-p3-t04/screenshots/05-trot-turn-left.png",
+    "media/yaw-shortturn-p3-t04/screenshots/06-trot-turn-left.png",
+    "media/yaw-shortturn-p3-t04/screenshots/07-trot-forward.png"
+  ],
+  "screenshotCaptions": {
+    "screenshots": [
+      {
+        "file": "01-stand.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=0.50 s; control mode=stand; measured yaw decreases during the positive yaw target.",
+        "source": "results/gmu-cpu-01/trajectory.csv",
+        "state_index": 25
+      },
+      {
+        "file": "02-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=1.80 s; control mode=trot_forward; measured yaw decreases during the positive yaw target.",
+        "source": "results/gmu-cpu-01/trajectory.csv",
+        "state_index": 90
+      },
+      {
+        "file": "03-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=3.80 s; control mode=trot_forward; measured yaw decreases during the positive yaw target.",
+        "source": "results/gmu-cpu-01/trajectory.csv",
+        "state_index": 190
+      },
+      {
+        "file": "04-trot-turn-left.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=5.90 s; control mode=trot_turn_left; measured yaw decreases during the positive yaw target.",
+        "source": "results/gmu-cpu-01/trajectory.csv",
+        "state_index": 295
+      },
+      {
+        "file": "05-trot-turn-left.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=7.10 s; control mode=trot_turn_left; measured yaw decreases during the positive yaw target.",
+        "source": "results/gmu-cpu-01/trajectory.csv",
+        "state_index": 355
+      },
+      {
+        "file": "06-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=9.10 s; control mode=trot_forward; measured yaw decreases during the positive yaw target.",
+        "source": "results/gmu-cpu-01/trajectory.csv",
+        "state_index": 455
+      },
+      {
+        "file": "07-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=11.50 s; control mode=trot_forward; measured yaw decreases during the positive yaw target.",
+        "source": "results/gmu-cpu-01/trajectory.csv",
+        "state_index": 575
+      },
+      {
+        "file": "08-yaw-calibration-sweep.png",
+        "caption": "Extended comparison of the baseline and six isolated yaw-offset trials, calculated from saved trajectory CSVs and per-run stability metrics. No tested polarity both turned in the requested direction and stayed upright.",
+        "source": "results/yaw-calibration-summary.json; results/yaw-polarity-sweep-m12, m14 and m16",
+        "state_index": null
+      },
+      {
+        "file": "media/yaw-shortturn-p3-t04/screenshots/01-stand.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=0.50 s; control mode=stand; measured turn yaw change=0.203 rad for requested yaw-rate sign +0.38 rad/s.",
+        "source": "results/yaw-shortturn-p3-t04/trajectory.csv",
+        "state_index": 25
+      },
+      {
+        "file": "media/yaw-shortturn-p3-t04/screenshots/02-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=1.80 s; control mode=trot_forward; measured turn yaw change=0.203 rad for requested yaw-rate sign +0.38 rad/s.",
+        "source": "results/yaw-shortturn-p3-t04/trajectory.csv",
+        "state_index": 90
+      },
+      {
+        "file": "media/yaw-shortturn-p3-t04/screenshots/03-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=3.60 s; control mode=trot_forward; measured turn yaw change=0.203 rad for requested yaw-rate sign +0.38 rad/s.",
+        "source": "results/yaw-shortturn-p3-t04/trajectory.csv",
+        "state_index": 180
+      },
+      {
+        "file": "media/yaw-shortturn-p3-t04/screenshots/04-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=4.80 s; control mode=trot_forward; measured turn yaw change=0.203 rad for requested yaw-rate sign +0.38 rad/s.",
+        "source": "results/yaw-shortturn-p3-t04/trajectory.csv",
+        "state_index": 240
+      },
+      {
+        "file": "media/yaw-shortturn-p3-t04/screenshots/05-trot-turn-left.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=5.20 s; control mode=trot_turn_left; measured turn yaw change=0.203 rad for requested yaw-rate sign +0.38 rad/s.",
+        "source": "results/yaw-shortturn-p3-t04/trajectory.csv",
+        "state_index": 260
+      },
+      {
+        "file": "media/yaw-shortturn-p3-t04/screenshots/06-trot-turn-left.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=5.40 s; control mode=trot_turn_left; measured turn yaw change=0.203 rad for requested yaw-rate sign +0.38 rad/s.",
+        "source": "results/yaw-shortturn-p3-t04/trajectory.csv",
+        "state_index": 270
+      },
+      {
+        "file": "media/yaw-shortturn-p3-t04/screenshots/07-trot-forward.png",
+        "caption": "Native MuJoCo rendering replayed from the saved Go2 state trajectory at t=7.10 s; control mode=trot_forward; measured turn yaw change=0.203 rad for requested yaw-rate sign +0.38 rad/s.",
+        "source": "results/yaw-shortturn-p3-t04/trajectory.csv",
+        "state_index": 355
+      }
+    ]
+  },
+  "charts": [
+    "media/gmu-cpu-01/charts/01-root-trajectory.png",
+    "media/gmu-cpu-01/charts/02-joint-motion.png",
+    "media/gmu-cpu-01/charts/03-body-height.png",
+    "media/gmu-cpu-01/charts/04-torque-effort.png",
+    "media/gmu-cpu-01/charts/05-foot-contact.png",
+    "media/charts/06-yaw-polarity-calibration.png",
+    "media/charts/07-yaw-polarity-extended-calibration.png",
+    "media/charts/08-short-turn-calibration.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "status": "Completed",
+  "executionMode": [
+    "Custom Implementation",
+    "Simulation"
+  ],
+  "attribution": "Unitree Go2 MJCF/meshes from MuJoCo Menagerie, pinned to revision 526cc497b73413ecd990200b926be9357c6e6b26. Controller, telemetry, analysis and renderer are portfolio custom implementation.",
+  "originalRepository": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2",
+  "license": "BSD-3-Clause for Go2 assets; see included license. Project scripts authored for portfolio.",
+  "environment": {
+    "execution_location": "GMU workstation",
+    "device": "CPU (MuJoCo native physics)",
+    "os": "Ubuntu 24.04.5",
+    "python": "3.12",
+    "mujoco": "3.17.0",
+    "latestRunExecutionLocation": "Local Ubuntu 24.04.5 desktop",
+    "latestRunDevice": "CPU (MuJoCo native physics)",
+    "latestRunPython": "3.12.3",
+    "latestRunMuJoCo": "3.17.0"
+  },
+  "limitations": "The basic forward trot and short positive-yaw pulse now pass the explicit 12-second stability screen. The turn remains open-loop, lasts 0.4 s and is sensitive to gait phase; a longer 3.36 s high-amplitude pulse tipped the model. The configured seed is currently unused, so no stochastic robustness is claimed. No foot-placement feedback, terrain adaptation, disturbance recovery, state estimation, or hardware test is included. The demo replays recorded qpos/qvel states through MuJoCo native offscreen rendering: 12 s simulated over 20 s at 30 FPS.",
+  "webAssetsPath": "web-assets/",
+  "webAssetManifest": "web-assets/asset-manifest.json",
+  "projectMetadata": "project.json",
+  "nextAction": "Extend the basic turn pulse to closed-loop heading control and evaluate randomized initial states and disturbances.",
+  "calibrationMetricsPath": "results/short-turn-calibration-summary.json",
+  "baselineMetricsPath": "results/gmu-cpu-01/metrics.json"
+}

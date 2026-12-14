@@ -1,0 +1,13 @@
+# Install PyTorch separately from the official CPU index (see reproduction.md).
+torch==2.15.0+cpu
+langgraph==1.2.25
+langchain-core==1.9.2
+mcp==1.30.0
+transformers==4.57.6
+accelerate==1.16.0
+huggingface-hub==0.36.2
+safetensors==0.8.0
+numpy==2.5.5
+matplotlib==3.11.2
+Pillow==13.0.0
+imageio-ffmpeg==0.8.2

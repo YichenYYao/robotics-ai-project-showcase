@@ -1,0 +1,148 @@
+{
+  "projectId": "act-imitation",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU, CUDA physical index 0",
+  "python": "3.12.3",
+  "pytorch": "2.10.0+cu128",
+  "lerobot": "0.4.4",
+  "trainingRun": "runs/act-105k-fresh-coloraug-seed51-4060-run09",
+  "trainingSteps": 5000,
+  "trainingSeed": 51,
+  "trainingChunkSize": 100,
+  "evaluationActionSteps": 25,
+  "trainingBatchSize": 2,
+  "learningRate": 5e-06,
+  "imageAugmentation": "ColorJitter up to three transforms",
+  "startingCheckpoint": "runs/act-100k-cpu-resume-01/checkpoints/100000/pretrained_model",
+  "lastLoggedTrainingLoss": 0.066,
+  "evaluationRun": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213",
+  "evaluationSeed": 2043,
+  "same20RuntimeAssertedStates": true,
+  "episodes": 20,
+  "successes": 6,
+  "successRatePercent": 30.0,
+  "meanReward": 93.82021844564322,
+  "meanMaxCoverage": 0.8092441835254507,
+  "evaluationDurationSeconds": 22.499898672103882,
+  "episodeSuccess": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+  ],
+  "episodeRewards": [
+    36.93501882746099,
+    0.0,
+    89.04049169930138,
+    153.22127840947888,
+    131.4603984666238,
+    0.0,
+    29.26929984003697,
+    96.7981298720964,
+    67.59648259862703,
+    133.22852753671032,
+    191.20666631908267,
+    124.54727108361152,
+    14.914754439110407,
+    98.31782618397577,
+    124.6841498215244,
+    112.46468073770527,
+    92.44136623780597,
+    56.48204410378695,
+    151.4847311892895,
+    172.31125154663584
+  ],
+  "episodeMaxCoverage": [
+    0.9885116889481451,
+    0.0,
+    0.4622905135347071,
+    0.9822864035230688,
+    0.9980615087124316,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.9734120160886571,
+    1.0,
+    1.0,
+    0.2806565044503026,
+    0.9645791078909298,
+    0.9396471042427977,
+    0.7762623915544747,
+    0.8347042353314893,
+    1.0,
+    0.9979884084757891,
+    0.9864837877562196
+  ],
+  "limitations": "One independent seed and 20 fixed states. Evidence remains seed-sensitive; do not claim broad generalization.",
+  "videoValidation": {
+    "clips": [
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_0.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_1.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_2.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_3.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_4.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_5.mp4",
+        "frames": 300,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_6.mp4",
+        "frames": 111,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_7.mp4",
+        "frames": 219,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_8.mp4",
+        "frames": 135,
+        "decoded": true
+      },
+      {
+        "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_9.mp4",
+        "frames": 300,
+        "decoded": true
+      }
+    ],
+    "allDecoded": true
+  }
+}

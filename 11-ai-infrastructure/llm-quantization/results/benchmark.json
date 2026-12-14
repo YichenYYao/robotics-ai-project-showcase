@@ -1,0 +1,84 @@
+{
+  "FP32": {
+    "serialized_state_bytes": 1976239035,
+    "rows": [
+      {
+        "prompt": "What is 2 plus 3? Reply with a number.",
+        "answer": "5\n\nThe sum of 2 and 3 is 5. \n\nTherefore",
+        "target": "5",
+        "latency_s": 1.3505929659877438,
+        "prefill_s": 0.14259072500863113,
+        "tokens": 16,
+        "expected_word": true
+      },
+      {
+        "prompt": "Name the SI unit of force. Reply with one word.",
+        "answer": "Newtons. The SI unit for force is Newtons (N). This unit",
+        "target": "newton",
+        "latency_s": 1.3581700839858968,
+        "prefill_s": 0.12780467397533357,
+        "tokens": 16,
+        "expected_word": false
+      },
+      {
+        "prompt": "What is the capital of France? Reply with one word.",
+        "answer": "Paris. The capital of France is Paris. It's a beautiful city known for",
+        "target": "paris",
+        "latency_s": 1.3921187100058887,
+        "prefill_s": 0.12247741699684411,
+        "tokens": 16,
+        "expected_word": true
+      },
+      {
+        "prompt": "What is the opposite of hot? Reply with one word.",
+        "answer": "Cold. \n\nThe opposite of \"hot\" in terms of temperature would be \"",
+        "target": "cold",
+        "latency_s": 1.4171861410140991,
+        "prefill_s": 0.13968095398740843,
+        "tokens": 16,
+        "expected_word": true
+      }
+    ]
+  },
+  "Dynamic INT8": {
+    "serialized_state_bytes": 902888987,
+    "rows": [
+      {
+        "prompt": "What is 2 plus 3? Reply with a number.",
+        "answer": "Q. What is the value of x in the equation 4x +",
+        "target": "5",
+        "latency_s": 0.7728773989947513,
+        "prefill_s": 0.07144310401054099,
+        "tokens": 16,
+        "expected_word": false
+      },
+      {
+        "prompt": "Name the SI unit of force. Reply with one word.",
+        "answer": "The SI unit for force is Newton (N). The SI unit for pressure is",
+        "target": "newton",
+        "latency_s": 0.7787135780090466,
+        "prefill_s": 0.06884843998705037,
+        "tokens": 16,
+        "expected_word": true
+      },
+      {
+        "prompt": "What is the capital of France? Reply with one word.",
+        "answer": "The capital of France is Paris. It serves as the administrative and political center for",
+        "target": "paris",
+        "latency_s": 0.7413414780166931,
+        "prefill_s": 0.06832327198935673,
+        "tokens": 16,
+        "expected_word": true
+      },
+      {
+        "prompt": "What is the opposite of hot? Reply with one word.",
+        "answer": "opposite of hot is cold. Is there any other words that can be used",
+        "target": "cold",
+        "latency_s": 0.7329471650009509,
+        "prefill_s": 0.06803739198949188,
+        "tokens": 16,
+        "expected_word": true
+      }
+    ]
+  }
+}

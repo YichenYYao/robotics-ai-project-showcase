@@ -1,0 +1,30 @@
+{
+  "source": {
+    "repo": "lerobot/pusht",
+    "version": "v3.0",
+    "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9",
+    "file": "meta/meta/episodes/chunk-000/file-000.parquet"
+  },
+  "environment_definition": {
+    "package": "gym-pusht 0.1.8",
+    "source_file": "gym_pusht/envs/pusht.py",
+    "success_threshold_coverage": 0.95,
+    "reward_definition": "clip(coverage / 0.95, 0, 1)",
+    "success_definition": "coverage > 0.95"
+  },
+  "dataset": {
+    "episodes": 206,
+    "frames": 25650,
+    "stored_episode_success_flags_true": 0,
+    "episodes_max_reward_at_least_1": 0,
+    "max_reward_quantiles": {
+      "min": 0.8131517767906189,
+      "p25": 0.875596895813942,
+      "median": 0.8958717584609985,
+      "p75": 0.9104785174131393,
+      "p90": 0.9222745001316071,
+      "max": 0.9488797187805176
+    }
+  },
+  "interpretation": "The pinned demonstration metadata contains no frame-level success flag and no episode whose recorded normalized reward reaches 1.0. It is therefore unsuitable to describe these as success-labeled expert demonstrations. This audit does not establish whether the separate policy-training observations/actions are otherwise optimal."
+}

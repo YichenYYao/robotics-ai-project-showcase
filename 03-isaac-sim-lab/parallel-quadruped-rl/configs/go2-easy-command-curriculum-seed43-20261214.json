@@ -1,0 +1,58 @@
+{
+  "task": "Isaac-Velocity-Flat-UnitreeGo2",
+  "executionLocation": "GMU workstation",
+  "gpu": "NVIDIA RTX 5090, physical index 0",
+  "training": {
+    "seed": 43,
+    "iterations": 500,
+    "parallelEnvironments": 256,
+    "updatesPerEnvironment": 24
+  },
+  "commandCurriculum": {
+    "lin_vel_x_mps": [
+      0.2,
+      0.6
+    ],
+    "lin_vel_y_mps": [
+      -0.2,
+      0.2
+    ],
+    "ang_vel_z_radps": [
+      -0.4,
+      0.4
+    ],
+    "headingCommand": false,
+    "resamplingSeconds": 5.0
+  },
+  "rewardWeights": {
+    "track_lin_vel_xy_exp": 3.0,
+    "track_ang_vel_z_exp": 1.5
+  },
+  "evaluation": {
+    "seeds": [
+      501,
+      502
+    ],
+    "environments": 16,
+    "stepsPerEnvironment": 500,
+    "successCriteria": {
+      "meanPlanarVelocityErrorMpsLt": 0.35,
+      "meanYawRateErrorRadpsLt": 0.3,
+      "meanBaseHeightErrorMLt": 0.08,
+      "terminationEvents": 0
+    }
+  },
+  "guard": {
+    "maxTotalGpuMemoryMiB": 30000,
+    "idleBeforeLaunchMiB": 8000,
+    "idleUtilizationPercent": 15,
+    "stallSeconds": 900,
+    "trainTimeoutHours": 3
+  },
+  "executionMode": [
+    "Open-source Reproduction",
+    "Fine-tuning",
+    "Simulation"
+  ],
+  "status": "queued behind isolated Franka PPO run on the same GPU"
+}

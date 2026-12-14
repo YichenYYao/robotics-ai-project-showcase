@@ -1,0 +1,68 @@
+{
+  "per_task": [
+    {
+      "task_group": "pusht",
+      "task_id": 0,
+      "metrics": {
+        "sum_rewards": [
+          90.61728044633642,
+          45.48178078989262,
+          76.02321935178162,
+          68.81781680759715,
+          46.97281128994821
+        ],
+        "max_rewards": [
+          0.9688462917898569,
+          0.972436207508116,
+          1.0,
+          0.8481427825010585,
+          1.0
+        ],
+        "successes": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ],
+        "video_paths": [
+          "[REDACTED LOCAL PATH]",
+          "[REDACTED LOCAL PATH]",
+          "[REDACTED LOCAL PATH]",
+          "[REDACTED LOCAL PATH]",
+          "[REDACTED LOCAL PATH]"
+        ]
+      }
+    }
+  ],
+  "per_group": {
+    "pusht": {
+      "avg_sum_reward": 65.58258173711121,
+      "avg_max_reward": 0.9578850563598064,
+      "pc_success": 40.0,
+      "n_episodes": 5,
+      "video_paths": [
+        "[REDACTED LOCAL PATH]",
+        "[REDACTED LOCAL PATH]",
+        "[REDACTED LOCAL PATH]",
+        "[REDACTED LOCAL PATH]",
+        "[REDACTED LOCAL PATH]"
+      ]
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 65.58258173711121,
+    "avg_max_reward": 0.9578850563598064,
+    "pc_success": 40.0,
+    "n_episodes": 5,
+    "eval_s": 12.242847204208374,
+    "eval_ep_s": 2.448569822311401,
+    "video_paths": [
+      "[REDACTED LOCAL PATH]",
+      "[REDACTED LOCAL PATH]",
+      "[REDACTED LOCAL PATH]",
+      "[REDACTED LOCAL PATH]",
+      "[REDACTED LOCAL PATH]"
+    ]
+  }
+}

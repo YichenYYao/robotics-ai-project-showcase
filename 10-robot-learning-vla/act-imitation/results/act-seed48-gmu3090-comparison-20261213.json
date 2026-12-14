@@ -1,0 +1,50 @@
+{
+  "experiment": "ACT seed48 80%-demo fine-tune vs unchanged base checkpoint, matched RTX 3090 evaluation",
+  "device": "NVIDIA GeForce RTX 3090, physical device 1",
+  "actionHorizon": 25,
+  "fixedStates": 20,
+  "sameResetVectors": true,
+  "results": {
+    "base100k": {
+      "successes": 5,
+      "successRate": 0.25,
+      "meanCumulativeReward": 88.05477693841122,
+      "meanMaximumCoverage": 0.832488832468559,
+      "evaluationSeconds": 22.57853102684021
+    },
+    "seed48": {
+      "successes": 5,
+      "successRate": 0.25,
+      "meanCumulativeReward": 86.99260217706617,
+      "meanMaximumCoverage": 0.8392356669722078,
+      "evaluationSeconds": 22.379226684570312
+    }
+  },
+  "interpretation": "Both checkpoints scored 5/20 success. Seed48 mean cumulative reward was lower (86.993 vs 88.055), while maximum coverage was slightly higher (0.83924 vs 0.83249). This is mixed evidence from one fine-tuning seed and twenty fixed simulator states; it does not demonstrate a reliable improvement or broad generalization.",
+  "training": {
+    "dataset": "lerobot/pusht v3.0",
+    "datasetEpisodesTotal": 206,
+    "trainingEpisodes": 164,
+    "heldOutEpisodes": 42,
+    "split": "configs/pusht-train80-holdout20-split-seed47.json",
+    "trainingSeed": 48,
+    "steps": 5000,
+    "batchSize": 2,
+    "learningRate": 5e-06,
+    "augmentation": "ColorJitter brightness/contrast/saturation/hue",
+    "finalLoggedLoss": 0.067,
+    "trainingLoopSeconds": 150,
+    "executionLocation": "GMU workstation",
+    "trainingDevice": "NVIDIA GeForce RTX 3090, physical device 1",
+    "memoryGuardMiB": 20000,
+    "combinedGpuGuardMiB": 30000,
+    "guardTriggered": false,
+    "trainingLog": "logs/train-act-seed48-train80-attempt02.log",
+    "trainingExitCode": 0
+  },
+  "failedAttemptsRetained": [
+    "The first train launcher failed before GPU use due a malformed CLI episode-list override; logs/script preserved as attempt01_failed.",
+    "The first evaluation launcher omitted CUDA_VISIBLE_DEVICES and both diagnostic evaluations used physical RTX 5090; raw outputs remain under workstation-named run folders with STATUS.md and are not used as the primary comparison. Corrected attempt03 binds CUDA_VISIBLE_DEVICES=1."
+  ],
+  "modelCheckpointLocation": "Remains on the GMU workstation; full checkpoint weights were not copied to the local web handoff."
+}

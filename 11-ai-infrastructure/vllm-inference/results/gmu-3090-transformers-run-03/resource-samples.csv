@@ -1,0 +1,7 @@
+elapsed_s,stage,rtx3090_free_mib,portfolio_server_mib
+0,startup,23544,0
+2,startup,23544,0
+5,startup,23544,0
+7,startup,22290,0
+7,benchmark,22248,0
+9,benchmark,22208,0

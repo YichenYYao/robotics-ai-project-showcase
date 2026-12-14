@@ -1,0 +1,6 @@
+# Reproduction uses the already provisioned CUDA-enabled workstation environment.
+# Exact versions are in environment.json. Select the matching CUDA wheel for PyTorch.
+torch>=2.8,<2.12
+transformers==5.10.4
+fastapi==0.139.2
+uvicorn==0.29.0

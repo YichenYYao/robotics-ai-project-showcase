@@ -1,0 +1,97 @@
+{
+  "experiment": "ACT seed58 additional 5,000-step full-data fine-tune review across two asserted fixed-state blocks",
+  "training": {
+    "source": "100k base checkpoint",
+    "seed53": "5,000-step ColorJitter fine-tune from 100k base",
+    "seed58": "5,000-step ColorJitter fine-tune from same 100k base",
+    "seed58FinalLoggedLoss": 0.069,
+    "device": "Local RTX 4060 Laptop GPU",
+    "batchSize": 2
+  },
+  "evaluation": {
+    "environment": "Gym-PushT PushT-v0",
+    "actionHorizon": 25,
+    "episodesPerBlockAndPolicy": 20,
+    "states": {
+      "original20": "configs/base100k-fixed-unseen20-20261213.json",
+      "new20": "configs/seed53-seed58-newheldout20-fixedstates-20261214-retry02.json"
+    },
+    "units": "PushT pixel coordinates; radians",
+    "stateAssertionCounts": {
+      "original20": {
+        "seed53": 40,
+        "seed58": 40
+      },
+      "new20": {
+        "seed53": 40,
+        "seed58": 40
+      }
+    },
+    "firstFrameVideoAudit": {
+      "original20": {
+        "pairs": 10,
+        "meanPixelMAE_0_255": 0.7763823285698891,
+        "maxPixelMAE_0_255": 0.8999362587928772,
+        "allDecodable": true
+      },
+      "new20": {
+        "pairs": 10,
+        "meanPixelMAE_0_255": 0.7773914471268654,
+        "maxPixelMAE_0_255": 0.8922412991523743,
+        "allDecodable": true
+      }
+    },
+    "successDefinition": "Gym-PushT environment-reported terminal success"
+  },
+  "byBlock": {
+    "original20": {
+      "seed53": {
+        "episodes": 20,
+        "successes": 6,
+        "success_rate": 0.3,
+        "mean_return": 80.09238646348665,
+        "mean_maximum_normalized_coverage": 0.7882656946677877
+      },
+      "seed58": {
+        "episodes": 20,
+        "successes": 7,
+        "success_rate": 0.35,
+        "mean_return": 87.46183199682835,
+        "mean_maximum_normalized_coverage": 0.822366261346822
+      }
+    },
+    "new20": {
+      "seed53": {
+        "episodes": 20,
+        "successes": 4,
+        "success_rate": 0.2,
+        "mean_return": 91.1815746359792,
+        "mean_maximum_normalized_coverage": 0.7904213671840944
+      },
+      "seed58": {
+        "episodes": 20,
+        "successes": 4,
+        "success_rate": 0.2,
+        "mean_return": 79.68389450313288,
+        "mean_maximum_normalized_coverage": 0.6829019251821894
+      }
+    }
+  },
+  "aggregate": {
+    "seed53": {
+      "episodes": 40,
+      "successes": 10,
+      "success_rate": 0.25,
+      "mean_return": 85.63698054973293,
+      "mean_maximum_normalized_coverage": 0.789343530925941
+    },
+    "seed58": {
+      "episodes": 40,
+      "successes": 11,
+      "success_rate": 0.275,
+      "mean_return": 83.57286324998061,
+      "mean_maximum_normalized_coverage": 0.7526340932645057
+    }
+  },
+  "interpretation": "Seed58 produced 7/20 versus seed53 6/20 on the original fixed block, then 4/20 versus 4/20 on a new independent fixed block. Across both blocks it achieved 11/40 versus 10/40; mean return and coverage are included in this summary. The small aggregate difference is not evidence of a reliable training-seed improvement. Both checkpoints demonstrate actual successful simulated pushes, but broad reliability remains unproven."
+}

@@ -1,0 +1,4 @@
+numpy==2.5.5
+matplotlib==3.11.2
+Pillow==13.0.0
+# Install CPU PyTorch separately using the official index; see reproduction.md.

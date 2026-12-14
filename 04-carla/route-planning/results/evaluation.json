@@ -1,0 +1,14 @@
+{
+  "run": "route-astar-02",
+  "routeReached": true,
+  "goalToleranceM": 4.0,
+  "finalGoalDistanceM": 3.797570945306624,
+  "collisionEvents": 0,
+  "meanDistanceToLaneCenterM": 0.6373951954037289,
+  "maximumDistanceToLaneCenterM": 2.570195978281573,
+  "derivedFrom": [
+    "runs/route-astar-02/metrics.json",
+    "runs/route-astar-02/trajectory.csv"
+  ],
+  "note": "Lane-center distances are derived from the captured CARLA poses and the CARLA map waypoint at each sample."
+}

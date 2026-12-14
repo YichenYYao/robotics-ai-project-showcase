@@ -1,0 +1,572 @@
+[
+  {
+    "evaluation_set": "development",
+    "question": "What minimum MuJoCo version does this Panda model require?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "A version of the Franka Emika Panda environment was created for MJX. Steps:",
+        "score": 0.3141627426227385
+      },
+      {
+        "source": "README.md \u00a7 # Franka Emika Panda Description (MJCF)",
+        "text": "> [!IMPORTANT] > Requires MuJoCo 2.3.3 or later.",
+        "score": 0.287963155247426
+      },
+      {
+        "source": "CHANGELOG.md \u00a7 # Changelog \u2013 Franka Emika Panda Description",
+        "text": "All notable changes to this model will be documented in this file.",
+        "score": 0.2595036352421018
+      }
+    ],
+    "answer": "Insufficient evidence.",
+    "evidence": "A version of the Franka Emika Panda environment was created for MJX. Steps:",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": false,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      -6.229122638702393,
+      1.9062819480895996,
+      -10.834171295166016
+    ],
+    "selected_source": "README.md \u00a7 # Franka Emika Panda Description (MJCF)",
+    "selected_context_index": 2,
+    "cited_excerpt": "> [!IMPORTANT] > Requires MuJoCo 2.3.3 or later. [2]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "development",
+    "question": "What tool converted the DAE files to OBJ?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "1. Converted the DAE mesh files to OBJ format using Blender.",
+        "score": 0.7027680734264079
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "2. Processed `.obj` files with `obj2mjcf`.",
+        "score": 0.3642653792661671
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "4. Created a convex decomposition of the STL collision mesh file for `link5` using V-HACD.",
+        "score": 0.19186040625345235
+      }
+    ],
+    "answer": "The tool that converted the DAE files to OBJ was Blender.",
+    "evidence": "1. Converted the DAE mesh files to OBJ format using Blender.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      8.280917167663574,
+      -1.2010231018066406,
+      -9.618470191955566
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "1. Converted the DAE mesh files to OBJ format using Blender. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "development",
+    "question": "What tool processed the OBJ meshes with XML?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "2. Processed `.obj` files with `obj2mjcf`.",
+        "score": 0.5900368411387445
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "1. Converted the DAE mesh files to OBJ format using Blender.",
+        "score": 0.27832375904832446
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "2. Added `mjx_scene.xml` and `mjx_single_cube.xml`, forked from `scene.xml`.",
+        "score": 0.2026931130189792
+      }
+    ],
+    "answer": "The OBJ meshes were processed using Blender's `obj2mjcf` tool.",
+    "evidence": "2. Processed `.obj` files with `obj2mjcf`.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      1.8718416690826416,
+      2.5951056480407715,
+      -5.79401969909668
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "2. Processed `.obj` files with `obj2mjcf`. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "development",
+    "question": "Which tool performed convex decomposition of the STL meshes?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "4. Created a convex decomposition of the STL collision mesh file for `link5` using V-HACD.",
+        "score": 0.6132796219653451
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "1. Converted the DAE mesh files to OBJ format using Blender.",
+        "score": 0.20661091175579333
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "3. Eliminated the perfectly flat `link0_6` from the resulting submeshes created for `link0`.",
+        "score": 0.11907939946328042
+      }
+    ],
+    "answer": "The tool that performed the convex decomposition of the STL meshes was V-HACD.",
+    "evidence": "4. Created a convex decomposition of the STL collision mesh file for `link5` using V-HACD.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      5.6856865882873535,
+      -9.385454177856445,
+      -10.246587753295898
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "4. Created a convex decomposition of the STL collision mesh file for `link5` using V-HACD. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "development",
+    "question": "What is the original robot description file format?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## Overview",
+        "text": "This package contains a simplified robot description (MJCF) of the Franka Emika Panda developed by Franka Emika. It is derived from the publicly available URDF description.",
+        "score": 0.4146493810564674
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "1. Converted the DAE mesh files to OBJ format using Blender.",
+        "score": 0.22281984216559353
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "4. Created a convex decomposition of the STL collision mesh file for `link5` using V-HACD.",
+        "score": 0.21991782045684322
+      }
+    ],
+    "answer": "The original robot description file format used in this package is MJCF (Joint Model Creation Format).",
+    "evidence": "This package contains a simplified robot description (MJCF) of the Franka Emika Panda developed by Franka Emika. It is derived from the publicly available URDF description.",
+    "evidence_source": "README.md \u00a7 ## Overview",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      2.4913172721862793,
+      -8.854514122009277,
+      -10.646927833557129
+    ],
+    "selected_source": "README.md \u00a7 ## Overview",
+    "selected_context_index": 1,
+    "cited_excerpt": "This package contains a simplified robot description (MJCF) of the Franka Emika Panda developed by Franka Emika. It is derived from the publicly available URDF description. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "holdout",
+    "question": "Which file defines the inertial parameters?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "7. Matched inertial parameters with inertial.yaml.",
+        "score": 0.6368167200219357
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "4. Solver parameters were tuned for performance.",
+        "score": 0.3076366311705814
+      },
+      {
+        "source": "CHANGELOG.md \u00a7 ## [2022-09-07]",
+        "text": "- Initial release.",
+        "score": 0.179009312009436
+      }
+    ],
+    "answer": "\u00a7## URDF \u2192 MJCF derivation steps",
+    "evidence": "7. Matched inertial parameters with inertial.yaml.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      4.386472702026367,
+      -8.843177795410156,
+      -10.65576171875
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "7. Matched inertial parameters with inertial.yaml. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "holdout",
+    "question": "Which two links should not collide according to the exclusion clauses?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "10. Added `<exclude>` clauses to prevent collisions between `link7` and `link8`.",
+        "score": 0.4269037406202147
+      },
+      {
+        "source": "CHANGELOG.md \u00a7 ## [2025-07-02]",
+        "text": "- Explicitly exclude contacts between the base and the first link.",
+        "score": 0.2277324869107082
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "8. Added a tracking light to the base.",
+        "score": 0.19596824879320793
+      }
+    ],
+    "answer": "According to the exclusion clauses added in step 10 of the URDF \u2192 MJCF derivation process, links 7 and 8 should not collide.",
+    "evidence": "10. Added `<exclude>` clauses to prevent collisions between `link7` and `link8`.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      4.551628112792969,
+      -3.3427412509918213,
+      -11.186264991760254
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "10. Added `<exclude>` clauses to prevent collisions between `link7` and `link8`. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "holdout",
+    "question": "What device divides force equally between both fingers?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "14. Added a tendon to split the force equally between both fingers and a position actuator acting on this tendon.",
+        "score": 0.6140584630333077
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "13. Added an equality constraint so that the left finger mimics the position of the right finger.",
+        "score": 0.24910966151215289
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "7. Removed tendon and added position actuator for the gripper. Changed gripper `ctrlrange`.",
+        "score": 0.19484807259026984
+      }
+    ],
+    "answer": "The device that divides force equally between both fingers is described as a tendon.",
+    "evidence": "14. Added a tendon to split the force equally between both fingers and a position actuator acting on this tendon.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      8.255464553833008,
+      -7.098161697387695,
+      -11.134676933288574
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "14. Added a tendon to split the force equally between both fingers and a position actuator acting on this tendon. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "holdout",
+    "question": "What collision shape was added to the hand for MJX?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "3. Gripper collision geometries were modified to contain less geoms. A capsule collision geom was added to the hand.",
+        "score": 0.48542646869606426
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "### MJX",
+        "score": 0.3681953195583594
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "11. Manually designed collision geoms for the fingertips.",
+        "score": 0.2757417549494626
+      }
+    ],
+    "answer": "According to the given information, a capsule collision geometry was manually designed for the fingertips in the MJX step of the URDF \u2192 MJCF derivation process.",
+    "evidence": "3. Gripper collision geometries were modified to contain less geoms. A capsule collision geom was added to the hand.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      2.4963815212249756,
+      -4.318581581115723,
+      -5.906414985656738
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "3. Gripper collision geometries were modified to contain less geoms. A capsule collision geom was added to the hand. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "holdout",
+    "question": "What is the Wi-Fi password for the robot?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "5. Added `<mujoco> <compiler discardvisual=\"false\"/> </mujoco>` to the URDF's `<robot>` clause in order to preserve visual geometries.",
+        "score": 0.2702569766941474
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "15. Added `scene.xml` which includes the robot, with a textured groundplane, skybox, and haze.",
+        "score": 0.26401505737497605
+      },
+      {
+        "source": "README.md \u00a7 ## Overview",
+        "text": "This package contains a simplified robot description (MJCF) of the Franka Emika Panda developed by Franka Emika. It is derived from the publicly available URDF description.",
+        "score": 0.24037728357370647
+      }
+    ],
+    "answer": "Insufficient evidence.",
+    "evidence": "5. Added `<mujoco> <compiler discardvisual=\"false\"/> </mujoco>` to the URDF's `<robot>` clause in order to preserve visual geometries.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": false,
+    "retrieval_hit": false,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      -8.479148864746094,
+      -8.111068725585938,
+      -8.721745491027832
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 2,
+    "cited_excerpt": "Insufficient evidence.",
+    "excerpt_support": false,
+    "correct_abstention": true
+  },
+  {
+    "evaluation_set": "fresh",
+    "question": "Which finger mimics the position of the other finger?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "13. Added an equality constraint so that the left finger mimics the position of the right finger.",
+        "score": 0.6517240011286509
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "14. Added a tendon to split the force equally between both fingers and a position actuator acting on this tendon.",
+        "score": 0.3042905223174872
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "12. Added position-controlled actuators for the arm.",
+        "score": 0.27387342407648757
+      }
+    ],
+    "answer": "Based on the provided information, the first finger mimics the position of the second finger.",
+    "evidence": "13. Added an equality constraint so that the left finger mimics the position of the right finger.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      7.645305633544922,
+      -3.770155429840088,
+      -9.588003158569336
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "13. Added an equality constraint so that the left finger mimics the position of the right finger. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "fresh",
+    "question": "Where was a tracking light attached?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "8. Added a tracking light to the base.",
+        "score": 0.7437746462942375
+      },
+      {
+        "source": "CHANGELOG.md \u00a7 ## [2025-07-02]",
+        "text": "- Explicitly exclude contacts between the base and the first link.",
+        "score": 0.17585298416169318
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "10. Added `<exclude>` clauses to prevent collisions between `link7` and `link8`.",
+        "score": 0.17432305507375656
+      }
+    ],
+    "answer": "The tracking light was attached to the base.",
+    "evidence": "8. Added a tracking light to the base.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      0.0029860660433769226,
+      -10.568473815917969,
+      -11.357023239135742
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "8. Added a tracking light to the base. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "fresh",
+    "question": "Which mesh was removed from the link0 submeshes?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "3. Eliminated the perfectly flat `link0_6` from the resulting submeshes created for `link0`.",
+        "score": 0.35867264659324294
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "4. Created a convex decomposition of the STL collision mesh file for `link5` using V-HACD.",
+        "score": 0.24499211551273437
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "1. Converted the DAE mesh files to OBJ format using Blender.",
+        "score": 0.21204786765108924
+      }
+    ],
+    "answer": "The link0 submeshes were eliminated from the resulting submeshes created for link0.",
+    "evidence": "3. Eliminated the perfectly flat `link0_6` from the resulting submeshes created for `link0`.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      4.740278244018555,
+      -3.014132261276245,
+      -9.551813125610352
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "3. Eliminated the perfectly flat `link0_6` from the resulting submeshes created for `link0`. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "fresh",
+    "question": "Which environment file contains the textured ground plane and skybox?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "15. Added `scene.xml` which includes the robot, with a textured groundplane, skybox, and haze.",
+        "score": 0.3555782656332978
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "A version of the Franka Emika Panda environment was created for MJX. Steps:",
+        "score": 0.2872463170880336
+      },
+      {
+        "source": "README.md \u00a7 ## Overview",
+        "text": "This package contains a simplified robot description (MJCF) of the Franka Emika Panda developed by Franka Emika. It is derived from the publicly available URDF description.",
+        "score": 0.20879808348058526
+      }
+    ],
+    "answer": "The scene.xml file in the MJCF derivation steps contains the textured ground plane and skybox.",
+    "evidence": "15. Added `scene.xml` which includes the robot, with a textured groundplane, skybox, and haze.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": true,
+    "retrieval_hit": true,
+    "answer_match": true,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      4.145750045776367,
+      -10.678179740905762,
+      -11.404684066772461
+    ],
+    "selected_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "selected_context_index": 1,
+    "cited_excerpt": "15. Added `scene.xml` which includes the robot, with a textured groundplane, skybox, and haze. [1]",
+    "excerpt_support": true,
+    "correct_abstention": false
+  },
+  {
+    "evaluation_set": "fresh",
+    "question": "What is the service account login credential?",
+    "hits": [
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "13. Added an equality constraint so that the left finger mimics the position of the right finger.",
+        "score": 0.03568319560295636
+      },
+      {
+        "source": "CHANGELOG.md \u00a7 ## [2022-09-07]",
+        "text": "- Initial release.",
+        "score": 0.03320760859071936
+      },
+      {
+        "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+        "text": "A version of the Franka Emika Panda environment was created for MJX. Steps:",
+        "score": 0.031428138628217424
+      }
+    ],
+    "answer": "Insufficient evidence.",
+    "evidence": "13. Added an equality constraint so that the left finger mimics the position of the right finger.",
+    "evidence_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+    "cited_evidence_match": false,
+    "retrieval_hit": false,
+    "answer_match": false,
+    "supported_citation": false,
+    "cross_encoder_scores": [
+      -11.434430122375488,
+      -11.034521102905273,
+      -11.490219116210938
+    ],
+    "selected_source": "CHANGELOG.md \u00a7 ## [2022-09-07]",
+    "selected_context_index": 2,
+    "cited_excerpt": "Insufficient evidence.",
+    "excerpt_support": false,
+    "correct_abstention": true
+  }
+]

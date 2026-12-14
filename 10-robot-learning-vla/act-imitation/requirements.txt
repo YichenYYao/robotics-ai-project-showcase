@@ -1,0 +1,7 @@
+# Install CUDA wheel set before LeRobot to preserve the selected 3090-compatible runtime.
+torch==2.10.0
+torchvision==0.25.0
+lerobot[pusht]==0.4.4
+matplotlib>=3.6
+opencv-python-headless>=4.6
+Pillow>=10

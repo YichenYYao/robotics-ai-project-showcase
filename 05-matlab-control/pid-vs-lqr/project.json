@@ -1,0 +1,166 @@
+{
+  "id": "pid-vs-lqr",
+  "title": "PID vs LQR on a Spring–Mass–Damper",
+  "status": "Completed",
+  "summary": "SciPy simulated a one-metre step and a −4 N disturbance from 7.0 to 7.3 s. PID vs LQR measured 23.81% vs 2.37% overshoot, 6.10 vs 1.92 s to settle, 0.1799 vs 0.1746 m peak disturbance error, and 0.1508 vs 0.1581 m RMS tracking error.",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "matplotlib==3.11.2",
+      "Pillow==12.3.0"
+    ]
+  },
+  "metrics": {
+    "PID": {
+      "overshoot_pct": 23.80811687973001,
+      "settling_time_s": 6.1000000000000005,
+      "peak_disturbance_error": 0.17986754835609087,
+      "rms_error": 0.150813701648925
+    },
+    "LQR": {
+      "overshoot_pct": 2.3672552643918987,
+      "settling_time_s": 1.92,
+      "peak_disturbance_error": 0.1745766603141249,
+      "rms_error": 0.15808647769989728
+    }
+  },
+  "raw_result": "results/response.csv",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "technical_notes": "technical-notes.md",
+  "reproduction": "reproduction.md",
+  "sources": "sources.md",
+  "requirements": "requirements.txt",
+  "config": "configs/environment.json",
+  "media": {
+    "cover": "media/screenshots/01-system-overview.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-system-overview.png",
+        "webp": "media/screenshots/01-system-overview.webp",
+        "thumbnail": "media/thumbnails/01-system-overview.webp",
+        "caption": "Position, force and tracking error over the simulated response."
+      },
+      {
+        "png": "media/screenshots/02-step-response.png",
+        "webp": "media/screenshots/02-step-response.webp",
+        "thumbnail": "media/thumbnails/02-step-response.webp",
+        "caption": "The cursor shows the initial reference-tracking transient."
+      },
+      {
+        "png": "media/screenshots/03-settling.png",
+        "webp": "media/screenshots/03-settling.webp",
+        "thumbnail": "media/thumbnails/03-settling.webp",
+        "caption": "The cursor shows the pre-disturbance settling window."
+      },
+      {
+        "png": "media/screenshots/04-disturbance.png",
+        "webp": "media/screenshots/04-disturbance.webp",
+        "thumbnail": "media/thumbnails/04-disturbance.webp",
+        "caption": "The cursor shows the end of the applied force pulse."
+      },
+      {
+        "png": "media/screenshots/05-recovery.png",
+        "webp": "media/screenshots/05-recovery.webp",
+        "thumbnail": "media/thumbnails/05-recovery.webp",
+        "caption": "The cursor shows position and force during recovery."
+      }
+    ]
+  },
+  "category": "05-matlab-control",
+  "subtitle": "Custom Implementation / Simulation",
+  "shortDescription": "SciPy simulated a one-metre step and a −4 N disturbance from 7.0 to 7.3 s. PID vs LQR measured 23.81% vs 2.37% overshoot, 6.10 vs 1.92 s to settle, 0.1799 vs 0.1746 m peak disturbance error, and 0.1508 vs 0.1581 m RMS tracking error.",
+  "description": "Both controllers include the 2 N equilibrium input. PID adds proportional, integral and velocity feedback. LQR uses a continuous Riccati solution and full state feedback. Settling uses the final pre-disturbance exit from the 2% band. Peak disturbance error is measured from 7 to just before 10 s; RMS uses all 16 seconds. The demo animates a cursor over the saved simulated response and compresses 16 simulated seconds into 16 seconds of video using sampled updates.",
+  "technicalObjectives": [
+    "SciPy simulated a one-metre step and a −4 N disturbance from 7.0 to 7.3 s. PID vs LQR measured 23.81% vs 2.37% overshoot, 6.10 vs 1.92 s to settle, 0.1799 vs 0.1746 m peak disturbance error, and 0.1508 vs 0.1581 m RMS tracking error."
+  ],
+  "techStack": [
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "matplotlib==3.11.2",
+    "Pillow==12.3.0"
+  ],
+  "implementation": "Both controllers include the 2 N equilibrium input. PID adds proportional, integral and velocity feedback. LQR uses a continuous Riccati solution and full state feedback. Settling uses the final pre-disturbance exit from the 2% band. Peak disturbance error is measured from 7 to just before 10 s; RMS uses all 16 seconds. The demo animates a cursor over the saved simulated response and compresses 16 simulated seconds into 16 seconds of video using sampled updates.",
+  "experimentalSetup": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "matplotlib==3.11.2",
+      "Pillow==12.3.0"
+    ]
+  },
+  "results": "SciPy simulated a one-metre step and a −4 N disturbance from 7.0 to 7.3 s. PID vs LQR measured 23.81% vs 2.37% overshoot, 6.10 vs 1.92 s to settle, 0.1799 vs 0.1746 m peak disturbance error, and 0.1508 vs 0.1581 m RMS tracking error.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/01-system-overview.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-system-overview.png",
+      "webp": "media/screenshots/01-system-overview.webp",
+      "thumbnail": "media/thumbnails/01-system-overview.webp",
+      "caption": "Position, force and tracking error over the simulated response."
+    },
+    {
+      "png": "media/screenshots/02-step-response.png",
+      "webp": "media/screenshots/02-step-response.webp",
+      "thumbnail": "media/thumbnails/02-step-response.webp",
+      "caption": "The cursor shows the initial reference-tracking transient."
+    },
+    {
+      "png": "media/screenshots/03-settling.png",
+      "webp": "media/screenshots/03-settling.webp",
+      "thumbnail": "media/thumbnails/03-settling.webp",
+      "caption": "The cursor shows the pre-disturbance settling window."
+    },
+    {
+      "png": "media/screenshots/04-disturbance.png",
+      "webp": "media/screenshots/04-disturbance.webp",
+      "thumbnail": "media/thumbnails/04-disturbance.webp",
+      "caption": "The cursor shows the end of the applied force pulse."
+    },
+    {
+      "png": "media/screenshots/05-recovery.png",
+      "webp": "media/screenshots/05-recovery.webp",
+      "thumbnail": "media/thumbnails/05-recovery.webp",
+      "caption": "The cursor shows position and force during recovery."
+    }
+  ],
+  "screenshotCaptions": [
+    "Position, force and tracking error over the simulated response.",
+    "The cursor shows the initial reference-tracking transient.",
+    "The cursor shows the pre-disturbance settling window.",
+    "The cursor shows the end of the applied force pulse.",
+    "The cursor shows position and force during recovery."
+  ],
+  "charts": [
+    "media/charts/controller-responses.png"
+  ],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://github.com/scipy/scipy",
+  "license": "SciPy BSD-3-Clause",
+  "environment": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "matplotlib==3.11.2",
+      "Pillow==12.3.0"
+    ]
+  },
+  "limitations": "One plant and one tuning per controller. The chosen gains trade transient behavior against error integrated across the experiment. No physical hardware or MATLAB execution.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

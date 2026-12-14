@@ -1,0 +1,118 @@
+{
+  "portfolio_host_cpu_percent": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "portfolio_host_cpu_percent",
+            "instance": "inference:8000",
+            "job": "portfolio-inference"
+          },
+          "value": [
+            1796615538.208,
+            "8.3"
+          ]
+        }
+      ]
+    }
+  },
+  "portfolio_host_ram_percent": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "portfolio_host_ram_percent",
+            "instance": "inference:8000",
+            "job": "portfolio-inference"
+          },
+          "value": [
+            1796615538.209,
+            "7.6"
+          ]
+        }
+      ]
+    }
+  },
+  "portfolio_inference_latency_seconds_count": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "portfolio_inference_latency_seconds_count",
+            "instance": "inference:8000",
+            "job": "portfolio-inference"
+          },
+          "value": [
+            1796615538.21,
+            "6"
+          ]
+        }
+      ]
+    }
+  },
+  "portfolio_inference_latency_seconds_sum": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "portfolio_inference_latency_seconds_sum",
+            "instance": "inference:8000",
+            "job": "portfolio-inference"
+          },
+          "value": [
+            1796615538.21,
+            "17.7555554601131"
+          ]
+        }
+      ]
+    }
+  },
+  "portfolio_generated_tokens_total": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "portfolio_generated_tokens_total",
+            "instance": "inference:8000",
+            "job": "portfolio-inference"
+          },
+          "value": [
+            1796615538.21,
+            "144"
+          ]
+        }
+      ]
+    }
+  },
+  "portfolio_inference_requests_total": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "portfolio_inference_requests_total",
+            "instance": "inference:8000",
+            "job": "portfolio-inference",
+            "route": "/generate",
+            "status": "200"
+          },
+          "value": [
+            1796615538.211,
+            "6"
+          ]
+        }
+      ]
+    }
+  }
+}

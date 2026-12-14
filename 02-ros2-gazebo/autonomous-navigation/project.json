@@ -1,0 +1,152 @@
+{
+  "id": "autonomous-navigation",
+  "category": "02-ros2-gazebo",
+  "title": "TurtleBot3 Autonomous Navigation",
+  "subtitle": "Nav2, Gazebo and RViz2",
+  "shortDescription": "NavigateToPose succeeded on two independently executed runs. The published native recording finished 0.226 m from the goal and includes a planner path, laser scans and both costmaps.",
+  "description": "NavigateToPose succeeded on two independently executed runs. The published native recording finished 0.226 m from the goal and includes a planner path, laser scans and both costmaps.",
+  "technicalObjectives": [
+    "Verify simulated navigation with synchronized pose, plan, laser and costmaps."
+  ],
+  "techStack": [
+    "ROS 2 Jazzy",
+    "Gazebo Harmonic",
+    "Nav2 1.3.14",
+    "RViz2 14.1.24",
+    "TurtleBot3 Burger"
+  ],
+  "implementation": "AMCL localization, Nav2 planning and control, ROS message capture and native RGB/RViz2.",
+  "experimentalSetup": {
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "renderDevice": "Intel Raptor Lake integrated graphics (Gazebo), software Xvfb OpenGL (RViz2)",
+    "runtime": [
+      "ROS 2 Jazzy",
+      "Gazebo Harmonic",
+      "Nav2 1.3.14",
+      "TurtleBot3 Burger"
+    ],
+    "independentReproduction": "GMU workstation, NVIDIA RTX 3090 Docker container"
+  },
+  "results": "NavigateToPose succeeded on two independently executed runs. The published native recording finished 0.226 m from the goal and includes a planner path, laser scans and both costmaps.",
+  "metrics": {
+    "status": 4,
+    "goal_xy_m": [
+      -0.65,
+      -0.65
+    ],
+    "final_xy_m": [
+      -0.8716427596313574,
+      -0.6065613270477354
+    ],
+    "goal_error_m": 0.22585931728591024,
+    "scan_messages": 60,
+    "recorded_samples": 36,
+    "streams": [
+      "camera",
+      "global_costmap",
+      "local_costmap",
+      "map",
+      "plan",
+      "scan"
+    ],
+    "passed": true
+  },
+  "metricsPath": "metrics.json",
+  "rawResult": "runs/local-media96/results/telemetry.jsonl",
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo-native.mp4",
+  "additionalDemos": [
+    "media/demo.mp4"
+  ],
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-scene-and-map.png",
+      "webp": "media/screenshots/01-scene-and-map.webp",
+      "thumbnail": "media/thumbnails/01-scene-and-map.webp",
+      "caption": "The overhead camera and map show the simulated indoor obstacle layout."
+    },
+    {
+      "png": "media/screenshots/02-planned-path.png",
+      "webp": "media/screenshots/02-planned-path.webp",
+      "thumbnail": "media/thumbnails/02-planned-path.webp",
+      "caption": "The planned route is drawn from recorded ROS Path messages."
+    },
+    {
+      "png": "media/screenshots/03-midcourse-lidar.png",
+      "webp": "media/screenshots/03-midcourse-lidar.webp",
+      "thumbnail": "media/thumbnails/03-midcourse-lidar.webp",
+      "caption": "Live lidar returns during motion are reconstructed from the saved scan, yaw and pose."
+    },
+    {
+      "png": "media/screenshots/04-costmap-and-approach.png",
+      "webp": "media/screenshots/04-costmap-and-approach.webp",
+      "thumbnail": "media/thumbnails/04-costmap-and-approach.webp",
+      "caption": "The navigation replay shows the approach and both final costmap snapshots."
+    },
+    {
+      "png": "media/screenshots/05-goal-result.png",
+      "webp": "media/screenshots/05-goal-result.webp",
+      "thumbnail": "media/thumbnails/05-goal-result.webp",
+      "caption": "The final pose and goal marker correspond to the recorded successful action."
+    },
+    {
+      "png": "media/screenshots/06-rviz-live-map.png",
+      "webp": "media/screenshots/06-rviz-live-map.webp",
+      "thumbnail": "media/thumbnails/06-rviz-live-map.webp",
+      "caption": "The native RViz2 map and Gazebo RGB buffer are shown side by side."
+    },
+    {
+      "png": "media/screenshots/07-native-planner-view.png",
+      "webp": "media/screenshots/07-native-planner-view.webp",
+      "thumbnail": "media/thumbnails/07-native-planner-view.webp",
+      "caption": "Native RViz2 displays the navigation planning state near goal start."
+    },
+    {
+      "png": "media/screenshots/08-native-navigation.png",
+      "webp": "media/screenshots/08-native-navigation.webp",
+      "thumbnail": "media/thumbnails/08-native-navigation.webp",
+      "caption": "The native views show the moving robot and active navigation overlays."
+    },
+    {
+      "png": "media/screenshots/09-native-goal-approach.png",
+      "webp": "media/screenshots/09-native-goal-approach.webp",
+      "thumbnail": "media/thumbnails/09-native-goal-approach.webp",
+      "caption": "Gazebo and RViz2 show the late approach to the goal."
+    }
+  ],
+  "screenshotCaptions": [
+    "The overhead camera and map show the simulated indoor obstacle layout.",
+    "The planned route is drawn from recorded ROS Path messages.",
+    "Live lidar returns during motion are reconstructed from the saved scan, yaw and pose.",
+    "The navigation replay shows the approach and both final costmap snapshots.",
+    "The final pose and goal marker correspond to the recorded successful action.",
+    "The native RViz2 map and Gazebo RGB buffer are shown side by side.",
+    "Native RViz2 displays the navigation planning state near goal start.",
+    "The native views show the moving robot and active navigation overlays.",
+    "Gazebo and RViz2 show the late approach to the goal."
+  ],
+  "charts": [],
+  "sourceCodePath": "src/capture.py",
+  "documentationPath": "README.md",
+  "technicalNotesPath": "technical-notes.md",
+  "reproductionPath": "reproduction.md",
+  "status": "Completed",
+  "executionMode": "Open-source Reproduction / Simulation",
+  "attribution": "TurtleBot3, Gazebo, ROS 2 and Nav2 upstream contributions.",
+  "originalRepository": "https://github.com/ROBOTIS-GIT/turtlebot3_simulations",
+  "license": "TurtleBot3, Gazebo and Nav2 Apache-2.0; RViz BSD-3-Clause",
+  "environment": {
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "renderDevice": "Intel Raptor Lake integrated graphics (Gazebo), software Xvfb OpenGL (RViz2)",
+    "runtime": [
+      "ROS 2 Jazzy",
+      "Gazebo Harmonic",
+      "Nav2 1.3.14",
+      "TurtleBot3 Burger"
+    ],
+    "independentReproduction": "GMU workstation, NVIDIA RTX 3090 Docker container"
+  },
+  "limitations": "One known static map and goal. Error measured via AMCL localization.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

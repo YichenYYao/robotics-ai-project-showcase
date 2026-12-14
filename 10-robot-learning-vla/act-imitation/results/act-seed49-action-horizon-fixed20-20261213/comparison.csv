@@ -1,0 +1,3 @@
+n_action_steps,episodes,successes,success_rate_percent,mean_reward,mean_max_coverage
+25,20,7,35.0,78.19245172059975,0.8036228507433725
+100,20,0,0.0,44.84761605519152,0.45784082838261525

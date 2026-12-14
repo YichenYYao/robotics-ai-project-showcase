@@ -1,0 +1,119 @@
+{
+  "id": "yolo-bytetrack",
+  "category": "06-computer-vision",
+  "title": "YOLO11n Detection and ByteTrack",
+  "subtitle": "Pretrained Model Inference",
+  "shortDescription": "All 220 frames had tracks. The run produced 19 distinct track IDs and averaged 75.78 tracking calls/s for a 10 fps source.",
+  "description": "The first 22 seconds of the OpenCV vtest sample were decoded frame by frame. YOLO11n detects objects, ByteTrack associates detections across frames, and the resulting IDs, labels and scores are overlaid on the video. Displayed throughput times the tracking call after warmup.",
+  "technicalObjectives": [
+    "All 220 frames had tracks. The run produced 19 distinct track IDs and averaged 75.78 tracking calls/s for a 10 fps source."
+  ],
+  "techStack": [
+    "Ultralytics 8.4.227",
+    "YOLO11n",
+    "ByteTrack",
+    "OpenCV 5.1.0.95",
+    "PyTorch 2.11.0+cu130"
+  ],
+  "implementation": "The first 22 seconds of the OpenCV vtest sample were decoded frame by frame. YOLO11n detects objects, ByteTrack associates detections across frames, and the resulting IDs, labels and scores are overlaid on the video. Displayed throughput times the tracking call after warmup.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "Ultralytics 8.4.227",
+      "YOLO11n",
+      "ByteTrack",
+      "OpenCV 5.1.0.95",
+      "PyTorch 2.11.0+cu130"
+    ]
+  },
+  "results": "All 220 frames had tracks. The run produced 19 distinct track IDs and averaged 75.78 tracking calls/s for a 10 fps source.",
+  "metrics": {
+    "ultralytics_version": "8.4.227",
+    "frames": 220,
+    "tracked_frames": 220,
+    "distinct_track_ids": 19,
+    "track_calls_per_second": 75.77847416138088,
+    "source_fps": 10.0,
+    "duration_s": 22.0,
+    "device": "0"
+  },
+  "metricsPath": "metrics.json",
+  "rawResult": "runs/gmu-02/tracks.csv",
+  "coverImage": "media/screenshots/0000-input-frame.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/0000-input-frame.png",
+      "webp": "media/screenshots/0000-input-frame.webp",
+      "thumbnail": "media/thumbnails/0000-input-frame.webp",
+      "caption": "Unannotated first frame from the public OpenCV sample."
+    },
+    {
+      "png": "media/screenshots/0001-tracked-frame.png",
+      "webp": "media/screenshots/0001-tracked-frame.webp",
+      "thumbnail": "media/thumbnails/0001-tracked-frame.webp",
+      "caption": "Annotated replay frame 1 shows the recorded track IDs, class labels and scores."
+    },
+    {
+      "png": "media/screenshots/0056-tracked-frame.png",
+      "webp": "media/screenshots/0056-tracked-frame.webp",
+      "thumbnail": "media/thumbnails/0056-tracked-frame.webp",
+      "caption": "Annotated replay frame 56 shows the recorded track IDs, class labels and scores."
+    },
+    {
+      "png": "media/screenshots/0111-tracked-frame.png",
+      "webp": "media/screenshots/0111-tracked-frame.webp",
+      "thumbnail": "media/thumbnails/0111-tracked-frame.webp",
+      "caption": "Annotated replay frame 111 shows the recorded track IDs, class labels and scores."
+    },
+    {
+      "png": "media/screenshots/0165-tracked-frame.png",
+      "webp": "media/screenshots/0165-tracked-frame.webp",
+      "thumbnail": "media/thumbnails/0165-tracked-frame.webp",
+      "caption": "Annotated replay frame 165 shows the recorded track IDs, class labels and scores."
+    },
+    {
+      "png": "media/screenshots/0220-tracked-frame.png",
+      "webp": "media/screenshots/0220-tracked-frame.webp",
+      "thumbnail": "media/thumbnails/0220-tracked-frame.webp",
+      "caption": "Annotated replay frame 220 shows the recorded track IDs, class labels and scores."
+    }
+  ],
+  "screenshotCaptions": [
+    "Unannotated first frame from the public OpenCV sample.",
+    "Annotated replay frame 1 shows the recorded track IDs, class labels and scores.",
+    "Annotated replay frame 56 shows the recorded track IDs, class labels and scores.",
+    "Annotated replay frame 111 shows the recorded track IDs, class labels and scores.",
+    "Annotated replay frame 165 shows the recorded track IDs, class labels and scores.",
+    "Annotated replay frame 220 shows the recorded track IDs, class labels and scores."
+  ],
+  "charts": [],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md",
+  "status": "Completed",
+  "executionMode": "Pretrained Model Inference",
+  "attribution": "See sources.md",
+  "originalRepository": "https://github.com/ultralytics/ultralytics",
+  "license": "AGPL-3.0 edition",
+  "environment": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "Ultralytics 8.4.227",
+      "YOLO11n",
+      "ByteTrack",
+      "OpenCV 5.1.0.95",
+      "PyTorch 2.11.0+cu130"
+    ]
+  },
+  "limitations": "No identity ground truth was used, so distinct tracker IDs are not an accuracy, unique-person, or ID-switch metric. Throughput excludes source decode, rendering and encoding. The public sample was processed locally on the workstation.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

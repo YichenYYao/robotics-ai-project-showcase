@@ -1,0 +1,13 @@
+{
+  "dataset": "CIFAR-10 Python release",
+  "dataset_url": "https://data.brainchip.com/dataset-mirror/cifar10/cifar-10-python.tar.gz",
+  "dataset_md5": "c58f30108f718f92721af3b95e74349a",
+  "seed": 42,
+  "epochs": 4,
+  "batch_size": 256,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "cpu_threads": 4,
+  "device": "cpu",
+  "classes": ["airplane", "automobile", "bird", "cat", "deer", "dog", "frog", "horse", "ship", "truck"]
+}

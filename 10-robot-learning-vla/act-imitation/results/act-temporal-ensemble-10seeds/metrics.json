@@ -1,0 +1,219 @@
+{
+  "projectId": "act-imitation",
+  "experiment": "Paired inference-time ACT temporal ensembling comparison on five new PushT simulator seeds",
+  "dataset": "Gymnasium PushT-v0",
+  "temporalEnsembling": {
+    "coefficient": 0.01,
+    "nActionSteps": 1
+  },
+  "evaluationSeeds": [
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "episodesPerSeedAndCheckpoint": 8,
+  "device": "CPU",
+  "checkpoints": {
+    "43": "runs/act-105k-fresh-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model",
+    "44": "runs/act-105k-fresh-coloraug-seed44-4060-guarded-02/checkpoints/005000/pretrained_model"
+  },
+  "trainingSeeds": {
+    "43": {
+      "trainingSeed": 43,
+      "episodes": 40,
+      "successes": 0,
+      "successRatePercent": 0.0,
+      "meanCumulativeReward": 18.753925158547535,
+      "meanMaximumCoverageReward": 0.2982955161102465,
+      "perEvaluationSeed": [
+        {
+          "evaluationSeed": 1005,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 13.27699769234136,
+          "meanMaximumCoverageReward": 0.2517090432348449,
+          "evaluationSeconds": 52.025418758392334,
+          "runDirectory": "runs/eval-act-te001-train43-seed1005",
+          "source": "logs/eval-act-te001-train43-seed1005.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 25.22744965432899,
+            "meanMaximumCoverageReward": 0.3145100791883169
+          }
+        },
+        {
+          "evaluationSeed": 1006,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 14.335288278720672,
+          "meanMaximumCoverageReward": 0.2715283455028491,
+          "evaluationSeconds": 52.44673156738281,
+          "runDirectory": "runs/eval-act-te001-train43-seed1006",
+          "source": "logs/eval-act-te001-train43-seed1006.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 20.439856688689026,
+            "meanMaximumCoverageReward": 0.2901019431944492
+          }
+        },
+        {
+          "evaluationSeed": 1007,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 15.013934986194606,
+          "meanMaximumCoverageReward": 0.2769500603037267,
+          "evaluationSeconds": 57.588504791259766,
+          "runDirectory": "runs/eval-act-te001-train43-seed1007",
+          "source": "logs/eval-act-te001-train43-seed1007.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 19.528350813760063,
+            "meanMaximumCoverageReward": 0.3041015299491417
+          }
+        },
+        {
+          "evaluationSeed": 1008,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 23.218778830516023,
+          "meanMaximumCoverageReward": 0.32447775251155053,
+          "evaluationSeconds": 52.51827549934387,
+          "runDirectory": "runs/eval-act-te001-train43-seed1008",
+          "source": "logs/eval-act-te001-train43-seed1008.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 30.388519494159112,
+            "meanMaximumCoverageReward": 0.36236799599721276
+          }
+        },
+        {
+          "evaluationSeed": 1009,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 27.92462600496502,
+          "meanMaximumCoverageReward": 0.36681237899826136,
+          "evaluationSeconds": 52.53341317176819,
+          "runDirectory": "runs/eval-act-te001-train43-seed1009",
+          "source": "logs/eval-act-te001-train43-seed1009.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 32.35307975689633,
+            "meanMaximumCoverageReward": 0.34549709931183187
+          }
+        }
+      ]
+    },
+    "44": {
+      "trainingSeed": 44,
+      "episodes": 40,
+      "successes": 0,
+      "successRatePercent": 0.0,
+      "meanCumulativeReward": 24.590039333605734,
+      "meanMaximumCoverageReward": 0.32119231703742424,
+      "perEvaluationSeed": [
+        {
+          "evaluationSeed": 1005,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 17.557905481832112,
+          "meanMaximumCoverageReward": 0.26734561615419233,
+          "evaluationSeconds": 52.56130862236023,
+          "runDirectory": "runs/eval-act-te001-train44-seed1005",
+          "source": "logs/eval-act-te001-train44-seed1005.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 54.7950202257378,
+            "meanMaximumCoverageReward": 0.4978925402068817
+          }
+        },
+        {
+          "evaluationSeed": 1006,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 19.046915634010617,
+          "meanMaximumCoverageReward": 0.2916069748628686,
+          "evaluationSeconds": 52.48394012451172,
+          "runDirectory": "runs/eval-act-te001-train44-seed1006",
+          "source": "logs/eval-act-te001-train44-seed1006.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 48.7876874505971,
+            "meanMaximumCoverageReward": 0.5562102559321905
+          }
+        },
+        {
+          "evaluationSeed": 1007,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 19.70376547907749,
+          "meanMaximumCoverageReward": 0.29628537373840136,
+          "evaluationSeconds": 52.158894062042236,
+          "runDirectory": "runs/eval-act-te001-train44-seed1007",
+          "source": "logs/eval-act-te001-train44-seed1007.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 40.111938095891155,
+            "meanMaximumCoverageReward": 0.4885298252209235
+          }
+        },
+        {
+          "evaluationSeed": 1008,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 28.320158566417994,
+          "meanMaximumCoverageReward": 0.34834559633995016,
+          "evaluationSeconds": 52.2645001411438,
+          "runDirectory": "runs/eval-act-te001-train44-seed1008",
+          "source": "logs/eval-act-te001-train44-seed1008.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 47.7113641958245,
+            "meanMaximumCoverageReward": 0.4897661307372184
+          }
+        },
+        {
+          "evaluationSeed": 1009,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 38.321451506690465,
+          "meanMaximumCoverageReward": 0.40237802409170864,
+          "evaluationSeconds": 52.326985597610474,
+          "runDirectory": "runs/eval-act-te001-train44-seed1009",
+          "source": "logs/eval-act-te001-train44-seed1009.log",
+          "withoutTemporalEnsembling": {
+            "successes": 0,
+            "meanCumulativeReward": 44.655242205437645,
+            "meanMaximumCoverageReward": 0.48999497555066784
+          }
+        }
+      ]
+    }
+  },
+  "interpretation": "This is inference-time action smoothing, not additional training. On the five new held-out seeds, neither checkpoint completed an episode with temporal ensembling. Compare task success separately from partial reward and maximum coverage; the result does not support a task-success improvement. The baseline uses the matching checkpoint and seeds without temporal ensembling.",
+  "rawEvaluationInfo": [
+    "runs/eval-act-te001-train43-seed1005/eval_info.json",
+    "runs/eval-act-te001-train43-seed1006/eval_info.json",
+    "runs/eval-act-te001-train43-seed1007/eval_info.json",
+    "runs/eval-act-te001-train43-seed1008/eval_info.json",
+    "runs/eval-act-te001-train43-seed1009/eval_info.json",
+    "runs/eval-act-te001-train44-seed1005/eval_info.json",
+    "runs/eval-act-te001-train44-seed1006/eval_info.json",
+    "runs/eval-act-te001-train44-seed1007/eval_info.json",
+    "runs/eval-act-te001-train44-seed1008/eval_info.json",
+    "runs/eval-act-te001-train44-seed1009/eval_info.json"
+  ],
+  "videoVerification": {
+    "checked": true,
+    "count": 80,
+    "codec": "H.264 avc1",
+    "framesPerClip": 300,
+    "frameRateHz": 10,
+    "resolution": [
+      384,
+      384
+    ],
+    "method": "OpenCV fully decoded every frame of all 80 saved evaluator MP4s"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "projectName": "Planar 2R Robotic Arm Dynamics",
+  "projectId": "robotic-arm-dynamics",
+  "category": "05-matlab-control",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "execution": "GMU workstation CPU",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "versions": [
+      "Python 3.12.16",
+      "NumPy 2.5.5",
+      "SciPy 1.18.1",
+      "Matplotlib 3.11.2",
+      "Pillow 13.0.0",
+      "FFmpeg 6.1.1"
+    ],
+    "device": "CPU only; GPUs unused"
+  },
+  "source": null,
+  "license": "Custom project code has no public license assigned; SciPy dependency BSD-style license.",
+  "verified": true,
+  "coordinateFrame": "custom vertical X-Z plane; +X right, +Z up; base at origin",
+  "units": {
+    "time_s": "s",
+    "q_rad,qd_rad": "rad",
+    "qd_radps": "rad/s",
+    "qdd_radps2": "rad/s^2",
+    "tau_Nm": "N*m",
+    "x_ee_m,z_ee_m": "m"
+  },
+  "samplingRateHz": 100,
+  "jointNames": [
+    "shoulder",
+    "elbow"
+  ],
+  "jointOrder": [
+    "shoulder",
+    "elbow"
+  ],
+  "rotationRepresentation": "Planar scalar joint angles in radians; q2 is relative elbow angle. Web trajectory provides base/elbow/end-effector XZ coordinates and link lengths.",
+  "knownLimitations": "Custom ideal 2R model only; no payload, collision, joint limits, or physical robot geometry.",
+  "files": [
+    {
+      "path": "screenshots/01-arm-configuration.webp",
+      "type": "webp",
+      "purpose": "Five selected poses from the simulated two-link arm at 0, 2, 4.5, 7 and 10 seconds.",
+      "size_bytes": 44738,
+      "sha256": "28a822bee5c419de49623bc3903f5739b84a46d5aad40cee009c57878fb3f949"
+    },
+    {
+      "path": "screenshots/thumbnails/01-arm-configuration.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8750,
+      "sha256": "69ff5247fbb199ec8a1da461112b1c61a6b49a508b17f56a5c35c4f9bca1ac92"
+    },
+    {
+      "path": "screenshots/02-joint-angle-tracking.webp",
+      "type": "webp",
+      "purpose": "Actual and reference joint angles from the 15-second SciPy dynamics run.",
+      "size_bytes": 54452,
+      "sha256": "2497a4624d81fed42e1da2a2a8d5788643fd7291645a82420a57ecece957af01"
+    },
+    {
+      "path": "screenshots/thumbnails/02-joint-angle-tracking.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 9114,
+      "sha256": "4ab1a2a8b33e586f792da29f7c99acfcbca4a11a9d0e9f2752c5f8dfe976d84e"
+    },
+    {
+      "path": "screenshots/03-joint-velocity-response.webp",
+      "type": "webp",
+      "purpose": "Actual and reference joint velocities during the simulated trajectory.",
+      "size_bytes": 46982,
+      "sha256": "5a81a733495d62e3a121307bd242be6d9ac256eac5d3419e9e497a79c95bd5d2"
+    },
+    {
+      "path": "screenshots/thumbnails/03-joint-velocity-response.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 7614,
+      "sha256": "3c1bf89aba67af3ce648624c8dbb18ff5b5a950b83d40b8ef820af4a446d91e5"
+    },
+    {
+      "path": "screenshots/04-joint-torque-disturbance.webp",
+      "type": "webp",
+      "purpose": "Joint torque response, including the external torque pulse from 4.5 to 4.7 seconds.",
+      "size_bytes": 53382,
+      "sha256": "bb097d32f9567e78180cc589e60db5dc0c77bd2244c227e25ac1be3621baaf51"
+    },
+    {
+      "path": "screenshots/thumbnails/04-joint-torque-disturbance.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 8996,
+      "sha256": "7c6fd4ddfb38c73c00b74e6cea10e06bc47f540b3325614d612339db164837a4"
+    },
+    {
+      "path": "screenshots/05-end-effector-path.webp",
+      "type": "webp",
+      "purpose": "Actual and reference end-effector paths in the vertical X-Z plane.",
+      "size_bytes": 62460,
+      "sha256": "89531836079f30f783da5c486de5f52295b8466c16146f30054f41f58f4a1ee7"
+    },
+    {
+      "path": "screenshots/thumbnails/05-end-effector-path.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 11594,
+      "sha256": "a284408fd795fc3173334103e160985e4b99e6461eaec68865ba6fe8262d37c2"
+    },
+    {
+      "path": "screenshots/06-dynamics-model-and-metrics.webp",
+      "type": "webp",
+      "purpose": "Dynamics equation, physical parameters and measured tracking errors for the model.",
+      "size_bytes": 44496,
+      "sha256": "acd611a40f8fc3268d25f60fb14bace3800084f3bdd15abb6fec8606191db092"
+    },
+    {
+      "path": "screenshots/thumbnails/06-dynamics-model-and-metrics.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6674,
+      "sha256": "7c4125d809fc67d38c749ea2c4773d7e55d36ab5df5dcf4b16ab79631d35fe74"
+    },
+    {
+      "path": "metrics/02-joint-angle-tracking.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 219744,
+      "sha256": "c9a61ed9b726354c9a6a36c0d9a1dc0e73180f1be3a329585059bdd76b821dbb"
+    },
+    {
+      "path": "metrics/03-joint-velocity-response.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 180963,
+      "sha256": "d3729be4aef647e811a86fdfca286f7d80ec7093d386773c62cdf058afe31df9"
+    },
+    {
+      "path": "metrics/04-joint-torque-disturbance.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 184988,
+      "sha256": "da846796b3c1b9750e7f42ebdbabdb49917dd399b973f5db0f21410d0b388b0d"
+    },
+    {
+      "path": "metrics/05-end-effector-path.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 301330,
+      "sha256": "4d26ace9b663973642b2a4e575cb9ecf708ac9a75ed0896d25cd8250042b1bbd"
+    },
+    {
+      "path": "metrics/06-dynamics-model-and-metrics.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 192311,
+      "sha256": "5badd6ae48ba91fc471287639ac22cc564122e9e015a508fb0c0b30e7342011b"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 1595107,
+      "sha256": "9bff244801c306bcc3272b62ed700032f0d54d4b61f430c5ac44be0bc45270d4"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 1002,
+      "sha256": "748633f4f90b2a1c46f057781c2bf964bd3254bbe30fac2a45da8b228db072ba"
+    },
+    {
+      "path": "metadata/data/results/run-01/arm-model.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 738,
+      "sha256": "2b1d26e8d1a218161113ff50aaebe63cb332575d09b815aaf67a2b44515f899f"
+    },
+    {
+      "path": "metadata/data/results/run-01/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 745,
+      "sha256": "6e3652b115c089a6a0e015d02818ef018d35039d35fd96971fd06070e1cb8ad1"
+    },
+    {
+      "path": "trajectories/results/run-01/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 394290,
+      "sha256": "ddc9e5e25aa70e6f4364feef70ead1a35288394ac3229a62c30cad0109bcf772"
+    },
+    {
+      "path": "metadata/data/results/run-02/arm-model.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 738,
+      "sha256": "2b1d26e8d1a218161113ff50aaebe63cb332575d09b815aaf67a2b44515f899f"
+    },
+    {
+      "path": "metadata/data/results/run-02/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 745,
+      "sha256": "6e3652b115c089a6a0e015d02818ef018d35039d35fd96971fd06070e1cb8ad1"
+    },
+    {
+      "path": "trajectories/results/run-02/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 394290,
+      "sha256": "ddc9e5e25aa70e6f4364feef70ead1a35288394ac3229a62c30cad0109bcf772"
+    },
+    {
+      "path": "metadata/data/results/run-03/arm-model.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 738,
+      "sha256": "2b1d26e8d1a218161113ff50aaebe63cb332575d09b815aaf67a2b44515f899f"
+    },
+    {
+      "path": "metadata/data/results/run-03/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 748,
+      "sha256": "270ad9890b0a637efec00162d2413f0a605d83952deadbcdb468cd262a1fe4a0"
+    },
+    {
+      "path": "metadata/data/results/run-03/state-space-linearization.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 1523,
+      "sha256": "a670057b636dd91249c3e15a4ca15492cddcdf9186bed7754f51a619a0f8cbad"
+    },
+    {
+      "path": "trajectories/results/run-03/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 590330,
+      "sha256": "84796fb192945d1fefde33722bf667dcd373a41ba92fe5a8e47d8c3c079cedde"
+    },
+    {
+      "path": "trajectories/results/run-03/web-trajectory.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 428406,
+      "sha256": "5ae568273dddd6c8258c310a7132f87a75b23a91b3173718ec3dd95abc272231"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 7362,
+      "sha256": "876c4d4eaa25f15625dd0ec0e78a1c7a629db69a3ce48eca20fe0cc7e796d773"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 4987,
+      "sha256": "4fd7a11dcb83d456cc234e8ee72ca36a692b4318416e5b45dddcc29629e27abb"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 738,
+      "sha256": "7ceb475b37ce72c107688d9e50b4bb209d1bde09102521e196346121187c063b"
+    },
+    {
+      "path": "metadata/source_code/simulate_2r.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 10589,
+      "sha256": "58c771bf606344a24355b2cb0736f85909e86924a120ebd76cf8829b21a1830c"
+    },
+    {
+      "path": "metadata/source_code/export_web_data.py",
+      "type": "py",
+      "purpose": "Structure-aware kinematic trajectory and local state-space exporter",
+      "size_bytes": 3181,
+      "sha256": "132086b12261c56aaadf3183017172405822ab563a0d970c01676fcb9b983443"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 705,
+      "sha256": "900b7811e09c7558ed9231341960ba9693969184b58f22b5dd25fd6fd5aedd27"
+    }
+  ]
+}

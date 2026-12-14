@@ -1,0 +1,61 @@
+{
+  "modelId": "Unitree Go2",
+  "modelSource": "Isaac Lab asset config UNITREE_GO2_CFG; USD loaded from NVIDIA Isaac Lab Nucleus path at runtime",
+  "redistributedGeometry": false,
+  "jointNames": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "jointOrder": "Isaac Lab articulation order, extracted from independent rollout metadata",
+  "groupingByPrefix": {
+    "FL": [
+      "FL_hip_joint",
+      "FL_thigh_joint",
+      "FL_calf_joint"
+    ],
+    "FR": [
+      "FR_hip_joint",
+      "FR_thigh_joint",
+      "FR_calf_joint"
+    ],
+    "RL": [
+      "RL_hip_joint",
+      "RL_thigh_joint",
+      "RL_calf_joint"
+    ],
+    "RR": [
+      "RR_hip_joint",
+      "RR_thigh_joint",
+      "RR_calf_joint"
+    ]
+  },
+  "bodyHierarchy": null,
+  "bodyHierarchyNote": "Not exported; exact link hierarchy was not independently extracted. Do not infer link transforms from the joint names. USD/mesh redistribution terms were not verified.",
+  "configuredInitialJointPositionsRad": {
+    "*_L_hip_joint": 0.1,
+    "*_R_hip_joint": -0.1,
+    "F*_thigh_joint": 0.8,
+    "R*_thigh_joint": 1.0,
+    "*_calf_joint": -1.5
+  },
+  "actuatorConfiguration": {
+    "type": "DC motor",
+    "stiffness_Nm_per_rad": 25.0,
+    "damping_Nm_s_per_rad": 0.5,
+    "effortLimitHipThigh_Nm": 23.7,
+    "effortLimitCalf_Nm": 45.43,
+    "velocityLimitHipThigh_rad_s": 30.1,
+    "velocityLimitCalf_rad_s": 15.7
+  },
+  "sourceLicense": "Isaac Lab source BSD-3-Clause; runtime USD asset licensing remains subject to NVIDIA/Unitree terms and was not confirmed for redistribution."
+}

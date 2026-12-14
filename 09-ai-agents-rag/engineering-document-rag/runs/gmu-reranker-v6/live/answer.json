@@ -1,0 +1,27 @@
+{
+  "question": "Which file defines the inertial parameters?",
+  "answer": "7. Matched inertial parameters with inertial.yaml. [1]",
+  "cited_source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+  "retrieved": [
+    {
+      "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+      "text": "7. Matched inertial parameters with inertial.yaml.",
+      "score": 0.6368167200219357
+    },
+    {
+      "source": "README.md \u00a7 ## URDF \u2192 MJCF derivation steps",
+      "text": "4. Solver parameters were tuned for performance.",
+      "score": 0.3076366311705814
+    },
+    {
+      "source": "CHANGELOG.md \u00a7 ## [2022-09-07]",
+      "text": "- Initial release.",
+      "score": 0.179009312009436
+    }
+  ],
+  "reranker_scores": [
+    4.386472702026367,
+    -8.843177795410156,
+    -10.65576171875
+  ]
+}

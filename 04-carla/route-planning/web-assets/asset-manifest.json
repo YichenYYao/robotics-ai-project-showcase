@@ -1,0 +1,341 @@
+{
+  "projectName": "CARLA A* Route Planning and Navigation",
+  "projectId": "carla-route-planning",
+  "category": "04-carla",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "executionLocation": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "simulator": "CARLA 0.9.15",
+    "python": "3.10.22",
+    "ffmpeg": "6.1.1",
+    "device": "NVIDIA GeForce RTX 3090 for rendering; CPU route search/control"
+  },
+  "source": "https://github.com/carla-simulator/carla/releases/tag/0.9.15",
+  "license": "Portfolio code MIT; CARLA code MIT and CARLA assets CC-BY with upstream attribution.",
+  "verified": true,
+  "coordinateFrame": "CARLA Town10HD_Opt map world coordinates",
+  "units": {
+    "time_s": "s",
+    "x_m": "m",
+    "y_m": "m",
+    "z_m": "m",
+    "yaw_deg": "degrees",
+    "speed_m_s": "m/s",
+    "steer/throttle/brake": "normalized commands"
+  },
+  "samplingRateHz": 20,
+  "rotationRepresentation": "Yaw in degrees; no quaternion used.",
+  "jointNames": null,
+  "jointOrder": null,
+  "modelMapping": "vehicle.lincoln.mkz_2017; CARLA map waypoint graph.",
+  "routeAlgorithm": "A* over directed CARLA driving waypoints at nominal 2 m spacing; Euclidean goal heuristic.",
+  "knownLimitations": "Single successful Town10HD_Opt run without dynamic traffic. The initial 1.08 km route was not completed and is disclosed. Simulation only.",
+  "files": [
+    {
+      "path": "README.md",
+      "type": "md",
+      "purpose": "Website preview asset",
+      "size_bytes": 3839,
+      "sha256": "600ef31f40d0199dc7082e8ef81665edf318ee05758744c1b70aae99e3b397da",
+      "verified": true
+    },
+    {
+      "path": "charts/01-astar-route-vs-vehicle-trace.webp",
+      "type": "webp",
+      "purpose": "A* planned waypoint route and the actual vehicle trajectory, computed from saved coordinates.",
+      "size_bytes": 40356,
+      "sha256": "bb30a8faaa30ec901f25cd080b14d89ca0adfb90c62e3a9862ec87b37956904d",
+      "verified": true
+    },
+    {
+      "path": "charts/02-state-and-control.webp",
+      "type": "webp",
+      "purpose": "Measured speed, steering, throttle and brake commands at the simulator sample times.",
+      "size_bytes": 47716,
+      "sha256": "415c63ff7f5a09258f968911e9fea42544a7160a3976cec0b4c69c40081e0dbb",
+      "verified": true
+    },
+    {
+      "path": "environment.json",
+      "type": "json",
+      "purpose": "Website preview asset",
+      "size_bytes": 552,
+      "sha256": "dd03eeebb9624690dbd16a7c60aeb378e1e701ae9f9cbd39ed9187edd5270523",
+      "verified": true
+    },
+    {
+      "path": "metadata/LICENSE",
+      "type": "",
+      "purpose": "Website preview or project documentation.",
+      "size_bytes": 1080,
+      "sha256": "54bb0f1a482f0b14da433c3df8fcd5632d1739df8b3c637754370bd90053c1c2",
+      "verified": true
+    },
+    {
+      "path": "metadata/environment.json",
+      "type": "json",
+      "purpose": "Project documentation and reproducibility metadata.",
+      "size_bytes": 552,
+      "sha256": "dd03eeebb9624690dbd16a7c60aeb378e1e701ae9f9cbd39ed9187edd5270523",
+      "verified": true
+    },
+    {
+      "path": "metadata/reproduction.md",
+      "type": "md",
+      "purpose": "Project documentation and reproducibility metadata.",
+      "size_bytes": 609,
+      "sha256": "dab58586444a69a12e6ad4e0e5c27fa95b636d72e15cd6575bd5352e624a641e",
+      "verified": true
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project documentation and reproducibility metadata.",
+      "size_bytes": 828,
+      "sha256": "757a24e849b20f68007818da63cf64fbb33f482c8e72a02f7c329816ea1782e7",
+      "verified": true
+    },
+    {
+      "path": "metadata/technical-notes.md",
+      "type": "md",
+      "purpose": "Project documentation or web preview asset.",
+      "size_bytes": 3344,
+      "sha256": "c54309a2530c81a26064faa85fdd92d0101fc3f3aba9ed1a4b71aa9603e9b412",
+      "verified": true
+    },
+    {
+      "path": "metrics/initial-unreached-run.json",
+      "type": "json",
+      "purpose": "Actual first attempt; route not reached within 45 s. Preserved for iteration evidence.",
+      "size_bytes": 669,
+      "sha256": "96b3fd0b0f51f1f02228a38077e9d8e28e011fcfdc86afed3eeef3d95aac66c6",
+      "verified": true
+    },
+    {
+      "path": "metrics/project-metrics.json",
+      "type": "json",
+      "purpose": "Website preview asset",
+      "size_bytes": 2410,
+      "sha256": "fb4e5b831a353c87cbb77193d0ddcf8910e7902f89b76b11592588624a5d8b15",
+      "verified": true
+    },
+    {
+      "path": "metrics/run-evaluation.json",
+      "type": "json",
+      "purpose": "Website preview asset",
+      "size_bytes": 475,
+      "sha256": "2340d5417986c62ab6b1a86773b3c7c27963a28ca268fd6fa7799760c4fb4d0b",
+      "verified": true
+    },
+    {
+      "path": "metrics/verified-run.json",
+      "type": "json",
+      "purpose": "Website preview asset",
+      "size_bytes": 660,
+      "sha256": "787b34663aae016c12a632f34222e7d499d79c26fc3ae999da5bef9a7065ae38",
+      "verified": true
+    },
+    {
+      "path": "project.json",
+      "type": "json",
+      "purpose": "Website preview asset",
+      "size_bytes": 8268,
+      "sha256": "2d4ff0514e1bfba35fb69d487d3623346042a9d413c7c8fec1b7531a02a791fa",
+      "verified": true
+    },
+    {
+      "path": "reproduction.md",
+      "type": "md",
+      "purpose": "Website preview asset",
+      "size_bytes": 609,
+      "sha256": "dab58586444a69a12e6ad4e0e5c27fa95b636d72e15cd6575bd5352e624a641e",
+      "verified": true
+    },
+    {
+      "path": "screenshots/01-carla-route-camera-01.webp",
+      "type": "webp",
+      "purpose": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+      "size_bytes": 312810,
+      "sha256": "43aee510ffaa720acfc7e62062ea204f75a7c4240d589347292d586a438e3ce3",
+      "verified": true
+    },
+    {
+      "path": "screenshots/02-carla-route-camera-02.webp",
+      "type": "webp",
+      "purpose": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+      "size_bytes": 313930,
+      "sha256": "887d6ec89513cdd70d94f11efb984d409c116fdfdb7e2aa7883cc34efae21496",
+      "verified": true
+    },
+    {
+      "path": "screenshots/03-carla-route-camera-03.webp",
+      "type": "webp",
+      "purpose": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+      "size_bytes": 352446,
+      "sha256": "c81082e259366455f3cdcfeed419928ec409a39204538e6db537c41762118070",
+      "verified": true
+    },
+    {
+      "path": "screenshots/04-carla-route-camera-04.webp",
+      "type": "webp",
+      "purpose": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+      "size_bytes": 310388,
+      "sha256": "bb268a762119766589e10c94e689f81a3d2b90df12a20e51d53e04ea73b9dd55",
+      "verified": true
+    },
+    {
+      "path": "screenshots/05-carla-route-camera-05.webp",
+      "type": "webp",
+      "purpose": "Actual synchronized RGB output from the CARLA vehicle camera during the planned route; frame sampled from the simulator recording.",
+      "size_bytes": 242328,
+      "sha256": "be2742584226780284df4b79fc1bcfed76c07596602406e79b08cf37714aabf2",
+      "verified": true
+    },
+    {
+      "path": "screenshots/06-route-planning-result.webp",
+      "type": "webp",
+      "purpose": "Simulator screenshot",
+      "size_bytes": 47530,
+      "sha256": "c67f0e6cd8d0ade93f46ff0ed5bf6d2b1b4e1f0b61dfee9ed85f259c23828bbc",
+      "verified": true
+    },
+    {
+      "path": "screenshots/07-goal-approach.webp",
+      "type": "webp",
+      "purpose": "Simulator screenshot",
+      "size_bytes": 34336,
+      "sha256": "135c1d5f62ec9123ed2f533e1bcf3589da1eb71fc51f10912d915ee228b5337e",
+      "verified": true
+    },
+    {
+      "path": "screenshots/08-route-planning-result-1920.webp",
+      "type": "webp",
+      "purpose": "Planned path compared with measured vehicle positions; completion, final goal distance, route length, collision count and recorded frame count are read from the real run data.",
+      "size_bytes": 48814,
+      "sha256": "687c81e301ba3a6f6bf5729b4cd4a1f7b9d027e7bd9d26f36ff54aa57b4f721f",
+      "verified": true
+    },
+    {
+      "path": "screenshots/09-goal-approach-1920.webp",
+      "type": "webp",
+      "purpose": "Goal-distance trace measured from the CARLA vehicle pose to the planned final waypoint.",
+      "size_bytes": 34780,
+      "sha256": "f1262f4e7504a4c63a53bf5b9bb6ebb0b63188a0ab4ef95083d4fc18a7cf1bc3",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/01-carla-route-camera-01.webp",
+      "type": "webp",
+      "purpose": "Website preview asset",
+      "size_bytes": 32728,
+      "sha256": "e8e39b97a1024098c0ee5137fc7e55ca5f7e388cb1364bd516de3cf92b1cbfc6",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/02-carla-route-camera-02.webp",
+      "type": "webp",
+      "purpose": "Website preview asset",
+      "size_bytes": 32728,
+      "sha256": "55dabcb72b48e6e9459c69876d0b2a9dc7e7772d7d70b45bd4adf4f2b450d388",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/03-carla-route-camera-03.webp",
+      "type": "webp",
+      "purpose": "Website preview asset",
+      "size_bytes": 35934,
+      "sha256": "9b1e2a653894f9fdcf1aaff66ed7a5ec38f82a35e6e4b07b60d983587d3d4bb1",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/04-carla-route-camera-04.webp",
+      "type": "webp",
+      "purpose": "Website preview asset",
+      "size_bytes": 34224,
+      "sha256": "b4bb332116d5142fecd20b07313214174f7cb9e7e14174ee326b14022a08121c",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/05-carla-route-camera-05.webp",
+      "type": "webp",
+      "purpose": "Website preview asset",
+      "size_bytes": 28750,
+      "sha256": "a527c683768cfbcbfb3eaa7dc4bc48dc38c32784337c6ee6961c04abb5ac4a7d",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/06-route-planning-result.webp",
+      "type": "webp",
+      "purpose": "Website preview asset",
+      "size_bytes": 7688,
+      "sha256": "e6880540ed5a9d0f47878af0fc0819cf67ffcd6baddf06a1d46713d658e295b0",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/07-goal-approach.webp",
+      "type": "webp",
+      "purpose": "Website preview asset",
+      "size_bytes": 5728,
+      "sha256": "9ee521b9e10ea643fae0bbab073409c10801393b81a728bd89dd1cb070b31c47",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/08-route-planning-result-1920.webp",
+      "type": "webp",
+      "purpose": "Website preview or reproducibility metadata.",
+      "size_bytes": 7682,
+      "sha256": "9b44d481fbde93c7ae904cd5c7c522c32942e06b4ef847831e05f06be73a9f53",
+      "verified": true
+    },
+    {
+      "path": "screenshots/thumbnails/09-goal-approach-1920.webp",
+      "type": "webp",
+      "purpose": "Website preview or reproducibility metadata.",
+      "size_bytes": 5724,
+      "sha256": "27b1c280442a3868148a3c441e5821cb43baace46e6773977d952006b62ffcc1",
+      "verified": true
+    },
+    {
+      "path": "sources.md",
+      "type": "md",
+      "purpose": "Website preview asset",
+      "size_bytes": 516,
+      "sha256": "9793341a8e4a37e76d80a0635569916e7b88d7c2b5fef45cdd330ca34bb1f5f8",
+      "verified": true
+    },
+    {
+      "path": "technical-notes.md",
+      "type": "md",
+      "purpose": "Website preview asset",
+      "size_bytes": 3344,
+      "sha256": "c54309a2530c81a26064faa85fdd92d0101fc3f3aba9ed1a4b71aa9603e9b412",
+      "verified": true
+    },
+    {
+      "path": "trajectories/planned-waypoints.csv",
+      "type": "csv",
+      "purpose": "Measured CARLA waypoint or vehicle trajectory data; coordinate conventions documented in the manifest.",
+      "size_bytes": 3101,
+      "sha256": "d1ea4a9122d982c8c97f460b6b5860659593e631c3e365aeba54d80fef5575b2",
+      "verified": true
+    },
+    {
+      "path": "trajectories/vehicle-trajectory.csv",
+      "type": "csv",
+      "purpose": "Measured CARLA waypoint or vehicle trajectory data; coordinate conventions documented in the manifest.",
+      "size_bytes": 47248,
+      "sha256": "2b34870b07da7655e461ebcb446a11f5ae29a4c2349e17b5e77ef09c3b3e6cfb",
+      "verified": true
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 recording of the real CARLA route-following run; 1920x1080 at 20 FPS.",
+      "size_bytes": 24411980,
+      "sha256": "4c5b8336fab5c30729ae29a6bbe1e84a8cc0fcf07376c17459b3188c32cd62dc",
+      "verified": true
+    }
+  ]
+}

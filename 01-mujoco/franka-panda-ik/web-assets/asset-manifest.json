@@ -1,0 +1,842 @@
+{
+  "projectName": "Franka Panda IK Pick and Place",
+  "projectId": "franka-panda-ik",
+  "category": "01-mujoco",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU and MuJoCo offscreen rendering",
+    "direct_dependencies": [
+      "mujoco==3.17.0",
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "source": "https://github.com/google-deepmind/mujoco",
+  "license": "MuJoCo and Panda assets Apache-2.0",
+  "verified": true,
+  "coordinateFrame": "MuJoCo world, Z up",
+  "units": {
+    "time_s": "s",
+    "position_m": "m",
+    "joint1-joint7 qpos": "rad",
+    "finger_joint1-finger_joint2 qpos": "m",
+    "joint1-joint7 qvel": "rad/s",
+    "finger_joint1-finger_joint2 qvel": "m/s"
+  },
+  "samplingRateHz": 50,
+  "jointNames": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7",
+    "finger_joint1",
+    "finger_joint2"
+  ],
+  "jointOrder": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6",
+    "joint7",
+    "finger_joint1",
+    "finger_joint2"
+  ],
+  "rotationRepresentation": "quaternion XYZW",
+  "knownLimitations": "Early-release failure is deliberately induced by commanding the gripper open during lift. It is a real simulated drop, not an uncontrolled hardware failure.",
+  "files": [
+    {
+      "path": "screenshots/01-approach.webp",
+      "type": "webp",
+      "purpose": "The open gripper approaches the cube.",
+      "size_bytes": 153288,
+      "sha256": "67803dbf972ec784d1b074d4a10f1cb528f6da77986173a7fc1f61dd3a741c68"
+    },
+    {
+      "path": "screenshots/thumbnails/01-approach.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18994,
+      "sha256": "469ec86043b56949bd1139231670c6c82b0c78e86ad525494fc111fb9bebe520"
+    },
+    {
+      "path": "screenshots/02-descent.webp",
+      "type": "webp",
+      "purpose": "The arm descends toward grasp height.",
+      "size_bytes": 152732,
+      "sha256": "453de1929920e140655c9b006849fbc1bcddb7a2fda41674b5e65a7e0069bfbc"
+    },
+    {
+      "path": "screenshots/thumbnails/02-descent.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18976,
+      "sha256": "349daa18572bffe1f087c2db69afa89e373d8e2f5d03638e25d71258f69fc9ac"
+    },
+    {
+      "path": "screenshots/03-grasp.webp",
+      "type": "webp",
+      "purpose": "The gripper closes on the free cube.",
+      "size_bytes": 152166,
+      "sha256": "a8594bd331db5285a5245c7649aab3d5394c5afae6a9f43e9f1dfda6678c1fc2"
+    },
+    {
+      "path": "screenshots/thumbnails/03-grasp.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18906,
+      "sha256": "2ffa1e994a38e0f7d55911f6ac154e6228721106fc0a9509cd80ed985423ca5e"
+    },
+    {
+      "path": "screenshots/04-lift.webp",
+      "type": "webp",
+      "purpose": "The gripper lifts the cube from the table.",
+      "size_bytes": 153758,
+      "sha256": "aa7c1ffd850190af861228de944b45c48161498eab4e2045efed572691ff3b1b"
+    },
+    {
+      "path": "screenshots/thumbnails/04-lift.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18856,
+      "sha256": "449fd2057b1a762f53b39c5177078675ad985d624e32b23ab75100c2e269aa45"
+    },
+    {
+      "path": "screenshots/05-transfer.webp",
+      "type": "webp",
+      "purpose": "The arm transfers the cube toward the target.",
+      "size_bytes": 153290,
+      "sha256": "042c5ee648d34fb444a78332dd77df79e35f21d6f439992011ffdafef650d8d5"
+    },
+    {
+      "path": "screenshots/thumbnails/05-transfer.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18648,
+      "sha256": "20eca71f20ca66f49be4fbf05ec960dc87390ec2a44320d9d3f2e6d45d8bb692"
+    },
+    {
+      "path": "screenshots/06-placement.webp",
+      "type": "webp",
+      "purpose": "The arm lowers the cube to the placement height.",
+      "size_bytes": 151762,
+      "sha256": "e557fa480b24c589c5d639dd20201b88b658ea034beecddd37bb134fd4f13d6f"
+    },
+    {
+      "path": "screenshots/thumbnails/06-placement.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18738,
+      "sha256": "dddf4384b2b6f7978baa4987fdf3cd4783927c07050d7b1385e70bc48e288426"
+    },
+    {
+      "path": "screenshots/07-release.webp",
+      "type": "webp",
+      "purpose": "The fingers open to release the cube.",
+      "size_bytes": 153308,
+      "sha256": "9940f793f35afa2365e54d75007a2f3ff4440cb835723d234619d5d7b7785644"
+    },
+    {
+      "path": "screenshots/thumbnails/07-release.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18740,
+      "sha256": "664d1b3d6d841c3a995c4bf94c39d23401b8360af77bbac32cdb28ad8203d6e8"
+    },
+    {
+      "path": "screenshots/08-retreat.webp",
+      "type": "webp",
+      "purpose": "The arm retreats after release.",
+      "size_bytes": 152854,
+      "sha256": "7574e89826c9fef8658c44f48c6184d58cb2310435c00b22ee8cfc33806c03c9"
+    },
+    {
+      "path": "screenshots/thumbnails/08-retreat.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 18706,
+      "sha256": "6a13647e05c19e8b94ff452428186fb9e6ad6eb0e953e5fcd3e759e2810160fb"
+    },
+    {
+      "path": "screenshots/09-trajectory.webp",
+      "type": "webp",
+      "purpose": "Both trials show the recorded XY paths for the gripper and cube.",
+      "size_bytes": 63092,
+      "sha256": "de05d15fb76c680e0cd928bb4456ad8037084c5e4bccf8c71f87731db087998c"
+    },
+    {
+      "path": "screenshots/thumbnails/09-trajectory.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 9162,
+      "sha256": "ddf18b9d5236e47fd8bee74b2672c37885d9c1a3574400890b6b25cc52b88553"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 7750300,
+      "sha256": "83b66ad2ae28f0c3c062617c56ffa368c19863acc1b0d87a32af5940dff9245d"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 564,
+      "sha256": "b5e452e616e5b4f7b77c0f92faf1535e1d68768e872eaf5be3b61735d0162daf"
+    },
+    {
+      "path": "trajectories/results/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 229396,
+      "sha256": "2947cd4b64a9c9ea9845726ef31e4a0582347a911bd2fdad8be43aaebb8777f7"
+    },
+    {
+      "path": "metadata/data/runs/web-telemetry-early-release/metadata.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3875,
+      "sha256": "9833271ea38e8e90cbabef603d69f2af816bb62ec35d933c6c5a7d5827383964"
+    },
+    {
+      "path": "trajectories/runs/web-telemetry-early-release/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 393650,
+      "sha256": "7ce8d051fd92b406811b481eef6317a1e220d916900c5f669025515325374cd4"
+    },
+    {
+      "path": "metadata/data/runs/web-telemetry-success/metadata.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 4144,
+      "sha256": "65a15a7590bf6e62091b575ec24359b0bf4f279184d1fc72c6a5fc51c0ce2e7d"
+    },
+    {
+      "path": "trajectories/runs/web-telemetry-success/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 784159,
+      "sha256": "7bb52b589a69f268bac57c619db0fe26be6e909bff3f76c7266eba0798d8f6fa"
+    },
+    {
+      "path": "models/franka-panda/CHANGELOG.md",
+      "type": "md",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 235,
+      "sha256": "164a6ec704aa1714b1311f8b1538e20b4223b6ef08b7d3cb03edc26192892f67"
+    },
+    {
+      "path": "models/franka-panda/LICENSE",
+      "type": "",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    {
+      "path": "models/franka-panda/README.md",
+      "type": "md",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 2908,
+      "sha256": "e12684556d0154bdf2a9e77e7009ed680cd06ca89904f9e6303050f9fe59300c"
+    },
+    {
+      "path": "models/franka-panda/assets/finger_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 87872,
+      "sha256": "215098c0fcdf7192f6c503a37cf49e3efecf8a9e1320f02b17c5584d89cc5b2c"
+    },
+    {
+      "path": "models/franka-panda/assets/finger_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 64651,
+      "sha256": "cf239e9aca26bba09dbbf1c544c47d87cfc9a2f0637c8bb786af750b6d4eca44"
+    },
+    {
+      "path": "models/franka-panda/assets/hand.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 10084,
+      "sha256": "94493e94f30fe940f2c8ca2f155c3bbe67bbff406d3edf5e261670d2f0f6e2ed"
+    },
+    {
+      "path": "models/franka-panda/assets/hand_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 9091,
+      "sha256": "b94aab901086f85df04c019b30f43bf9aa23a7ad0443ec80a8c14662a41cabd2"
+    },
+    {
+      "path": "models/franka-panda/assets/hand_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 121863,
+      "sha256": "cd76f7494bb314406a1819c46eb826ee254894f87235714f604a470653d9badb"
+    },
+    {
+      "path": "models/franka-panda/assets/hand_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 596001,
+      "sha256": "e0f44a71712afa5b98eb20355eff17763d3e2e19f459b2bef19abed3727e64b3"
+    },
+    {
+      "path": "models/franka-panda/assets/hand_3.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 902145,
+      "sha256": "a431a06d99e88a1b322b3122a01424ee7704daeaad0bc343b90b9604f014ad0c"
+    },
+    {
+      "path": "models/franka-panda/assets/hand_4.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 151988,
+      "sha256": "21f96ef6a8de082e41b1ea9834f1043de359e5d60305541bcb63539581f53bff"
+    },
+    {
+      "path": "models/franka-panda/assets/link0.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 10084,
+      "sha256": "dfc6d94330de8ddb005b311bfdba9f3b8e1aa7c256b71592ee7ff32cb9a9a5aa"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 296497,
+      "sha256": "6b9f41a4c203540daaeb7a33cc3d0d6c6a32dc8bba187074eeaf97b3e36b3f9c"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 103978,
+      "sha256": "57673d2ee2a9db2e10c8986ae57c56a7c39c012b60fd26d7d8549553b664a5ed"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_10.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 343308,
+      "sha256": "c9198b9d8534d628d097b0f2b239bb30343353182df098ce0d9db6bc13326848"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_11.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 22295,
+      "sha256": "f0adec78d6677b7799d25121981270e8bfe119b5c18d08a91ee37a54ad75f65c"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 590892,
+      "sha256": "1ca435a2a87a9608a146a47955724d43dd7ce10fc3dd3018800aa98f8ba86e05"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_3.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 47588,
+      "sha256": "3e9c6334d2b3b47944af3458ee5f20519abc20fe7ee23063bb53405ccab28046"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_4.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 211200,
+      "sha256": "215d25789704936120f119c0bc1cc7f68516dd3f8f1df61457b71acac3873f26"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_5.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 17023,
+      "sha256": "9361b104e93743045107aa5b15fb1a0835ba9c1f355aae71f56403cf6a9c33f6"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_7.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 30699,
+      "sha256": "2dc0b8ebbbc80e4c065d71e195adbc384f673438641fac82b07b801b4d2837cb"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_8.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3263194,
+      "sha256": "3b8c436999db5586b8eb47bed2b0aa7de6993868b2681b4c04246eeac42fdb7a"
+    },
+    {
+      "path": "models/franka-panda/assets/link0_9.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 105629,
+      "sha256": "45178f97d2b5da6bce11f610212c4ef7d08c73db33a4fc38e1b7f66b93d023f5"
+    },
+    {
+      "path": "models/franka-panda/assets/link1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3274995,
+      "sha256": "51091e776b16babdbe2f3849b5c041f921d1f11dd94ac19a0f1c81abf496fbae"
+    },
+    {
+      "path": "models/franka-panda/assets/link1.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 15084,
+      "sha256": "e41a39a94108fcf56aacff603fc91ec80541f4c1af17b51a0de5617f5566e6d2"
+    },
+    {
+      "path": "models/franka-panda/assets/link2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3295608,
+      "sha256": "5c9f8e715de52c3eb71b475de35993b3b96081e02abea9f28c414768877fc59b"
+    },
+    {
+      "path": "models/franka-panda/assets/link2.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 15084,
+      "sha256": "370f7605a0fae3529db169ded50f52f171024aa792d4d773bc84197301f6a039"
+    },
+    {
+      "path": "models/franka-panda/assets/link3.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 15084,
+      "sha256": "0a8d638b9349c6c0eefc4e888636ac4838c4b27170f18a51699321118af709c1"
+    },
+    {
+      "path": "models/franka-panda/assets/link3_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3046804,
+      "sha256": "ce2da87f51708e11b189249d41401065dabe89a06e251185a06cef4d5ff27178"
+    },
+    {
+      "path": "models/franka-panda/assets/link3_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 65260,
+      "sha256": "2880b7753a7173f38fa87ee21da4dfc7fa7be46fbe07bac5aef9e128513cb118"
+    },
+    {
+      "path": "models/franka-panda/assets/link3_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 83591,
+      "sha256": "670cff81ae84693769ca4ae658c154cf909d81167e7c8d22b70ea977f2504efa"
+    },
+    {
+      "path": "models/franka-panda/assets/link3_3.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 457684,
+      "sha256": "30ede0c812efd0e0b767d134a4eae0b84e0fa407bb6325a5a555e0569b3a3ffd"
+    },
+    {
+      "path": "models/franka-panda/assets/link4.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 15084,
+      "sha256": "0180ebb5772ec9840cb049750cffb29a9ddc90311752a16ea34757782ef9e48d"
+    },
+    {
+      "path": "models/franka-panda/assets/link4_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 83486,
+      "sha256": "443bf6d178177cf347951ecf107ccd10ca444e605e375b67304579e5f948806f"
+    },
+    {
+      "path": "models/franka-panda/assets/link4_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3148001,
+      "sha256": "ca935ec7cc8b3f0e86aa079c76b0b3bf593b1e9830bab0fa7131ac51577c74f0"
+    },
+    {
+      "path": "models/franka-panda/assets/link4_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 455522,
+      "sha256": "c89caf26d379c35bb9e191ee2d91d09ab29ecc792b48d8bc10b39e5b38222175"
+    },
+    {
+      "path": "models/franka-panda/assets/link4_3.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 67497,
+      "sha256": "1495d17f45bdb230cf58b0beef9da4e8c9cfe76a3d2d38da89017efe5e093136"
+    },
+    {
+      "path": "models/franka-panda/assets/link5_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 824158,
+      "sha256": "a3238b8f2af0f2eb66d9fe63dc5d41ac52d5d38507241b5ed10e3cb019ab3e71"
+    },
+    {
+      "path": "models/franka-panda/assets/link5_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 63174,
+      "sha256": "9d994bbf83ec241e301b5197a6846da13f2a4a0582edb2c0f76962c5549649d6"
+    },
+    {
+      "path": "models/franka-panda/assets/link5_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3856621,
+      "sha256": "83b4ffe9f772cd7fe182e98640650eebc899aaf01842656574b0416c90dd40a4"
+    },
+    {
+      "path": "models/franka-panda/assets/link5_collision_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3861,
+      "sha256": "3e5aa75fb13f193555c3dfb999df91d81df25006a5c3af5338297d78137c129b"
+    },
+    {
+      "path": "models/franka-panda/assets/link5_collision_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 2412,
+      "sha256": "87cd8f621071df010f774cbde789282b8463840dfe704f8bdfa2e29be0142e15"
+    },
+    {
+      "path": "models/franka-panda/assets/link5_collision_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3786,
+      "sha256": "823ab6c8f7b1d79e0844fa071d82a03499ff68e34fddb1ba3451032c22736040"
+    },
+    {
+      "path": "models/franka-panda/assets/link6.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 10084,
+      "sha256": "20b768e99a0e0440b5754dcca108016434e57937cc356acd9c352ccd3cb27f77"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 157563,
+      "sha256": "0504c70ebf1b284ee8faae7dcb896b8830bc672a6552015dd5dbd121fa031fb9"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 27106,
+      "sha256": "45f7ca77695198b6d86ec2417ad4e42e6275044f0f96266699ee8e1057757ac1"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_10.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 368502,
+      "sha256": "365f26c21d10332cab8d8704645cb46930c30b3085956f2d097498c793f24db4"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_11.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 32653,
+      "sha256": "8ae61e08b3ad064f25bbf03b22e59cc15d65883b5a7ce92711aff29df2493901"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_12.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3894,
+      "sha256": "f28d1bfd62b0244ffd19fb35fe9edefdf583d3c9167db944e87185d919e1d021"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_13.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3798,
+      "sha256": "0a55fa92dccb261d07200e6565fca4c850fd17f0c1ecf38821c0b97d51796c7d"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_14.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 444469,
+      "sha256": "750ae3ee4781e62e3a045c662195247b03f6642b05aa93104f08258e5f6eba26"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_15.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 668552,
+      "sha256": "5999c1c2497a004a7c4bbe034cdf13744f839d85ae7a11b1bc386c48a3e642e6"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_16.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 3675358,
+      "sha256": "551d7a8b37c53e7a152d008b4e36992e5b5abe74a4be18b57ee6319c27def09f"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 9916,
+      "sha256": "e54eee4d8232947ee8af65afd5a067e09dac2da6e7e585cb1dccb65496457da0"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_3.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 11943,
+      "sha256": "d4f6a25ef32fa1fa4734146981994ee760232cb077c80fea6487d78a077c7f27"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_4.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 13846,
+      "sha256": "be353480fe71d46f7a96f0a3cbb7e112caaf8d88368826f321a36a253c8749b2"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_5.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 11841,
+      "sha256": "7c87664623c3e1a6cb330db273227a69626dc5e53b4caff1d4ee7911eb3340c6"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_6.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 12597,
+      "sha256": "8fbc031e0d07b795ebf99115c75223141caaba317cab569159f3d477a7821681"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_7.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 4382,
+      "sha256": "7dc5ebb799fe281aab27d6e84e7a4efa0a8e42da2369ec83de3ea3f206f62d73"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_8.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 9131,
+      "sha256": "e3f77381817a341030f9dcc4c4aa7c559f80411b453fd87eb0fefecca82151bf"
+    },
+    {
+      "path": "models/franka-panda/assets/link6_9.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 17616,
+      "sha256": "25a56ea9b02a03b6cb5a81f31c54f54d0185e1a0b3937c37e4289d896e50215a"
+    },
+    {
+      "path": "models/franka-panda/assets/link7.stl",
+      "type": "stl",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 10084,
+      "sha256": "92ac6afcf7574c034d3170d8a68e95ac9048ab9d0dd5bbd8311b86e551b9ab1c"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_0.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 1362355,
+      "sha256": "04586b0bde011715cfc22072ac72fe0717eb4d4817bcf665987ce6cd88eb2b93"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_1.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 121358,
+      "sha256": "c3f72289f394c9d6749a4a327fb11f05b203c37c95032c92f28019b40ebe7e00"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_2.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 208907,
+      "sha256": "d2faecedb304d0989040d082410378dc949dbbda23bd18c05134f08aae984db5"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_3.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 123684,
+      "sha256": "b62d87c4d4bdb7b281ed341d347c39dad0e50bf36aed8ac11d050073701d5f70"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_4.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 85732,
+      "sha256": "cb78ccb61fd4ad6c7bff4c4d2e6cb41e1964a5a3e1a28e67c0c6202371cfc018"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_5.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 226402,
+      "sha256": "099071d3090b51471ba52f4f90814fd3089f4975d196e4d488117073d0bfe491"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_6.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 99900,
+      "sha256": "99469e2d95ab74ce0292f2f16954c87a8a7dc16652e62e970fe37c94330a81bb"
+    },
+    {
+      "path": "models/franka-panda/assets/link7_7.obj",
+      "type": "obj",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 792162,
+      "sha256": "426c3db8a19373f3dc73d4bec672e948121b2914c10e2e7b9c7ea80643a19e54"
+    },
+    {
+      "path": "models/franka-panda/hand.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 4547,
+      "sha256": "d2a6539d0fd7c55c75c14f11c78f04505ee33f31d93e6112e3ad7120e5ee786a"
+    },
+    {
+      "path": "models/franka-panda/mjx_hand.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 4222,
+      "sha256": "cf1d16467d4bd5c69f77cdcc5af2e7e1ad957416661f20d3c4029b73622b4068"
+    },
+    {
+      "path": "models/franka-panda/mjx_panda.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 14387,
+      "sha256": "8c0f15b755f686a09f04a2cae4afa3b8444d61d3318ea36cee87cc8bb98f9098"
+    },
+    {
+      "path": "models/franka-panda/mjx_panda_nohand.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 10468,
+      "sha256": "92a6ff0be23a90f3a5888e57067f0ecad1b2bda95c58aa30c4284750da97d075"
+    },
+    {
+      "path": "models/franka-panda/mjx_scene.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 1163,
+      "sha256": "7877363e91409da51973cc042209b34257354c17c8e7b4eccde8353e88398af7"
+    },
+    {
+      "path": "models/franka-panda/mjx_single_cube.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 1180,
+      "sha256": "333997ddcb065ff94871247fb2b96e1847119549bfba7a6db645fdb6cdc5199b"
+    },
+    {
+      "path": "models/franka-panda/panda.png",
+      "type": "png",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 2192427,
+      "sha256": "d6ad5fcfc60237f0f006cf22d6e0b70febb559f609d915cd4316e9f1ad383c2d"
+    },
+    {
+      "path": "models/franka-panda/panda.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 14438,
+      "sha256": "96ad67da03710f17f798c9478fd9e9efdf24a3bf8359f05e456dd9fb158ea273"
+    },
+    {
+      "path": "models/franka-panda/panda_nohand.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 11246,
+      "sha256": "e7090a5e2384b18a223ef532d98bf914f7f9a6b74dc8bc9f74c8291201074071"
+    },
+    {
+      "path": "models/franka-panda/scene.xml",
+      "type": "xml",
+      "purpose": "MuJoCo Menagerie Panda model asset, Apache-2.0; see bundled LICENSE",
+      "size_bytes": 819,
+      "sha256": "4b08c2e5108f0ed67fa689e096e58850210130c3e6ef889b1e22822d369fd8c3"
+    },
+    {
+      "path": "models/robot-description.json",
+      "type": "json",
+      "purpose": "Extracted body hierarchy, joint order and limits from the MuJoCo model",
+      "size_bytes": 2705,
+      "sha256": "ba1ef4553a2552eda6e6a3613ccb51a164ea97181c7f5c3600547c9bf1a22023"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 9549,
+      "sha256": "45b4a7b7c78aa4f0983b3516ed886efe86a9393edab5f93e5364710f04ba2489"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 1876,
+      "sha256": "43dcb653c20c71e9b8fd499735309f6ee76d1d5792e842202deb8a78775148d4"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 255,
+      "sha256": "d223eb5ea4d2bf88b54bf3a608a42cbaf71c1eb13f298ea804e9ee4a48653487"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 5032,
+      "sha256": "e789667e50f0165622711c4b49d9cf35dcb00acac02924a02f0de877a4d896c6"
+    },
+    {
+      "path": "metadata/source_code/export_telemetry.py",
+      "type": "py",
+      "purpose": "Independent telemetry and early-release simulation runner",
+      "size_bytes": 6908,
+      "sha256": "0641ec395407f48e90edd31fb06ea02c395ad9012b24349d5d479ddbe4060a15"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 868,
+      "sha256": "9f834ab0141fb59b246093bf6db891f5a5e5d1ab1deaef3d898b7dac6580fd6b"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "source_project": "03-isaac-sim-lab/synthetic-data",
+  "source_run": "gmu-04-pathtrace",
+  "dataset_capture_count": 12,
+  "calibration_frame": 0,
+  "evaluation_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "evaluated_object_count": 33,
+  "camera": {
+    "position_world_m": [
+      2.8,
+      -3.9,
+      3.25
+    ],
+    "look_at_world_m": [
+      0.0,
+      0.0,
+      0.15
+    ],
+    "frame": "world Z-up; camera x-right y-down z-forward",
+    "intrinsics_estimated": {
+      "fx_px": 1439.5234710783823,
+      "fy_px": 1439.5234710783823,
+      "cx_px": 639.5,
+      "cy_px": 359.5
+    },
+    "calibration": "Frame-0 known 0.55 m sphere diameter, center distance and tight 2D box; principal point assumed centered; square pixels assumed."
+  },
+  "depth": {
+    "source": "distance_to_camera",
+    "representation": "radial distance from camera center",
+    "unit": "m",
+    "converted_to": "axial pinhole depth"
+  },
+  "pose_scope": "Planar tabletop pose; roll and pitch are constrained to zero by the source scene. Cube yaw is evaluated modulo 90 degrees; sphere/cylinder yaw is not observable.",
+  "position_error_m": {
+    "mean": 0.07390862521589074,
+    "median": 0.08912867994675594,
+    "p90": 0.1310463123125649
+  },
+  "cube_yaw_error_mod_90_deg": {
+    "mean": 35.13644652588599,
+    "median": 39.044723401977926
+  },
+  "per_object": {
+    "cube": {
+      "count": 11,
+      "mean_position_error_m": 0.11345403690756779
+    },
+    "sphere": {
+      "count": 11,
+      "mean_position_error_m": 0.00778456305683627
+    },
+    "cylinder": {
+      "count": 11,
+      "mean_position_error_m": 0.10048727568326815
+    }
+  },
+  "actual_pointcloud_export": "pointclouds/frame_0001.ply",
+  "coordinate_unit": "m",
+  "time_unit": "not applicable; source frames are randomized still captures, not a temporal sequence.",
+  "execution_device": "CPU; Open3D geometry only",
+  "limitations": [
+    "Approximate camera intrinsics calibrated from one known-size sphere; source capture did not save a calibration matrix.",
+    "Only frames 1-11 are scored; frame 0 is reserved for focal-length calibration.",
+    "Simple primitives and one fixed viewpoint; planar roll/pitch are constrained.",
+    "PCA yaw for a symmetric cube is evaluated modulo 90 degrees."
+  ]
+}

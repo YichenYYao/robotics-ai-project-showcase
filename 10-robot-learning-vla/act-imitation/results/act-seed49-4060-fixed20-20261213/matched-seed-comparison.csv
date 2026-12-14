@@ -1,0 +1,5 @@
+model,episodes,successes,success_rate_percent,mean_cumulative_reward,mean_max_coverage,fixed_state_set,action_horizon
+base100k,20,5,25.0,113.83590684465142,0.8469407003291352,PushT reset seeds 1043-1062,25
+seed46,20,7,35.0,80.73901728304132,0.8328907969936699,PushT reset seeds 1043-1062,25
+seed47,20,5,25.0,103.80031367470642,0.8598331165996932,PushT reset seeds 1043-1062,25
+seed49,20,7,35.0,78.19245172059975,0.8036228507433725,PushT reset seeds 1043-1062,25

@@ -1,0 +1,199 @@
+{
+  "id": "model-predictive-control",
+  "category": "05-matlab-control",
+  "title": "SciPy Nonlinear MPC Trajectory Tracking",
+  "summary": "A SciPy SLSQP MPC tracked a curved path for 22 seconds and recovered from a 0.30 rad yaw impulse with 9.2 mm post-disturbance RMS lateral error.",
+  "shortDescription": "A SciPy SLSQP MPC tracked a curved path for 22 seconds and recovered from a 0.30 rad yaw impulse with 9.2 mm post-disturbance RMS lateral error.",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU nonlinear optimization; workstation RTX GPUs unused",
+    "versions": [
+      "Python 3.12",
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0"
+    ]
+  },
+  "status": "Completed",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "raw_result": "results/trajectory.csv",
+  "metrics": {
+    "solver": "SciPy SLSQP nonlinear receding-horizon MPC",
+    "duration_s": 22.0,
+    "timestep_s": 0.05,
+    "samples": 440,
+    "horizon_steps": 14,
+    "wheelbase_m": 0.35,
+    "speed_mps": 0.7,
+    "initial_lateral_offset_m": -0.45,
+    "initial_heading_rad": 0.12,
+    "disturbance_time_s": 7.5,
+    "disturbance_yaw_impulse_rad": 0.3,
+    "rms_lateral_error_m": 0.0977672993115132,
+    "max_abs_lateral_error_m": 0.49149094213524747,
+    "post_disturbance_rms_lateral_error_m": 0.00919684198924738,
+    "final_lateral_error_m": -0.006859081270616407,
+    "final_x_m": 14.60898423473283,
+    "max_abs_steering_rad": 0.55,
+    "optimizer_success_rate": 1.0,
+    "solver_wall_time_s": 4.010713815689087
+  },
+  "reproduction": "reproduction.md",
+  "technical_notes": "technical-notes.md",
+  "requirements": "requirements.txt",
+  "sources": "sources.md",
+  "media": {
+    "cover": "media/screenshots/01-route-overview.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-route-overview.png",
+        "webp": "media/screenshots/01-route-overview.webp",
+        "thumbnail": "media/thumbnails/01-route-overview.webp",
+        "caption": "Measured bicycle trajectory plotted against the mathematical reference route."
+      },
+      {
+        "png": "media/screenshots/02-lateral-error.png",
+        "webp": "media/screenshots/02-lateral-error.webp",
+        "thumbnail": "media/thumbnails/02-lateral-error.webp",
+        "caption": "Time series of measured lateral tracking error with disturbance time indicated."
+      },
+      {
+        "png": "media/screenshots/03-steering-response.png",
+        "webp": "media/screenshots/03-steering-response.webp",
+        "thumbnail": "media/thumbnails/03-steering-response.webp",
+        "caption": "Bounded steering command selected by the receding-horizon optimizer."
+      },
+      {
+        "png": "media/screenshots/04-disturbance-recovery.png",
+        "webp": "media/screenshots/04-disturbance-recovery.webp",
+        "thumbnail": "media/thumbnails/04-disturbance-recovery.webp",
+        "caption": "Measured lateral error before and after the yaw impulse."
+      },
+      {
+        "png": "media/screenshots/05-controller-configuration.png",
+        "webp": "media/screenshots/05-controller-configuration.webp",
+        "thumbnail": "media/thumbnails/05-controller-configuration.webp",
+        "caption": "MPC dynamics, constraints, horizon and disturbance settings used for the run."
+      }
+    ]
+  },
+  "subtitle": "Custom Implementation / Simulation",
+  "description": "State is `(x, y, ψ)`, speed is constant, and steering controls yaw rate through the bicycle wheelbase. The reference is a smooth sinusoidal road with analytically computed tangent heading and curvature. The objective penalizes lateral deviation, heading error, steering magnitude and change. Steering is constrained to ±0.55 rad. A +0.30 rad heading impulse is injected at 7.5 seconds.\n\n## Experimental Setup\n\nThe simulation ran for 22 seconds at a 50 ms step (440 recorded samples), with 0.35 m wheelbase and 0.70 m/s speed. The initial state was 0 m longitudinal, −0.45 m lateral and +0.12 rad heading. Metrics are computed from `results/trajectory.csv` and `results/metrics.json`.\n\n## Results\n\nThe optimizer reported success at every step. RMS lateral error over the entire run was 0.0978 m, including the initial transient. After the yaw impulse, RMS lateral error was 0.00920 m. Final lateral error was −0.00686 m at x = 14.61 m. Steering reached its configured 0.55 rad limit during the initial correction. These metrics describe this simulated kinematic model and tested path only.",
+  "technicalObjectives": [
+    "A SciPy SLSQP MPC tracked a curved path for 22 seconds and recovered from a 0.30 rad yaw impulse with 9.2 mm post-disturbance RMS lateral error."
+  ],
+  "techStack": [
+    "NumPy 1.26.4",
+    "SciPy 1.11.4",
+    "Matplotlib 3.8.4",
+    "Pillow 10.2.0"
+  ],
+  "implementation": "State is `(x, y, ψ)`, speed is constant, and steering controls yaw rate through the bicycle wheelbase. The reference is a smooth sinusoidal road with analytically computed tangent heading and curvature. The objective penalizes lateral deviation, heading error, steering magnitude and change. Steering is constrained to ±0.55 rad. A +0.30 rad heading impulse is injected at 7.5 seconds.\n\n## Experimental Setup\n\nThe simulation ran for 22 seconds at a 50 ms step (440 recorded samples), with 0.35 m wheelbase and 0.70 m/s speed. The initial state was 0 m longitudinal, −0.45 m lateral and +0.12 rad heading. Metrics are computed from `results/trajectory.csv` and `results/metrics.json`.\n\n## Results\n\nThe optimizer reported success at every step. RMS lateral error over the entire run was 0.0978 m, including the initial transient. After the yaw impulse, RMS lateral error was 0.00920 m. Final lateral error was −0.00686 m at x = 14.61 m. Steering reached its configured 0.55 rad limit during the initial correction. These metrics describe this simulated kinematic model and tested path only.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU nonlinear optimization; workstation RTX GPUs unused",
+    "versions": [
+      "Python 3.12",
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0"
+    ]
+  },
+  "results": "A SciPy SLSQP MPC tracked a curved path for 22 seconds and recovered from a 0.30 rad yaw impulse with 9.2 mm post-disturbance RMS lateral error.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/01-route-overview.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-route-overview.png",
+      "webp": "media/screenshots/01-route-overview.webp",
+      "thumbnail": "media/thumbnails/01-route-overview.webp",
+      "caption": "Measured bicycle trajectory plotted against the mathematical reference route."
+    },
+    {
+      "png": "media/screenshots/02-lateral-error.png",
+      "webp": "media/screenshots/02-lateral-error.webp",
+      "thumbnail": "media/thumbnails/02-lateral-error.webp",
+      "caption": "Time series of measured lateral tracking error with disturbance time indicated."
+    },
+    {
+      "png": "media/screenshots/03-steering-response.png",
+      "webp": "media/screenshots/03-steering-response.webp",
+      "thumbnail": "media/thumbnails/03-steering-response.webp",
+      "caption": "Bounded steering command selected by the receding-horizon optimizer."
+    },
+    {
+      "png": "media/screenshots/04-disturbance-recovery.png",
+      "webp": "media/screenshots/04-disturbance-recovery.webp",
+      "thumbnail": "media/thumbnails/04-disturbance-recovery.webp",
+      "caption": "Measured lateral error before and after the yaw impulse."
+    },
+    {
+      "png": "media/screenshots/05-controller-configuration.png",
+      "webp": "media/screenshots/05-controller-configuration.webp",
+      "thumbnail": "media/thumbnails/05-controller-configuration.webp",
+      "caption": "MPC dynamics, constraints, horizon and disturbance settings used for the run."
+    }
+  ],
+  "screenshotCaptions": [
+    "Measured bicycle trajectory plotted against the mathematical reference route.",
+    "Time series of measured lateral tracking error with disturbance time indicated.",
+    "Bounded steering command selected by the receding-horizon optimizer.",
+    "Measured lateral error before and after the yaw impulse.",
+    "MPC dynamics, constraints, horizon and disturbance settings used for the run."
+  ],
+  "charts": [
+    "media/charts/disturbance-recovery.png",
+    "media/charts/lateral-error.png",
+    "media/charts/route-tracking.png",
+    "media/charts/steering-command.png"
+  ],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+  "license": "SciPy BSD-3-Clause; original bicycle model and MPC implementation",
+  "environment": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU nonlinear optimization; workstation RTX GPUs unused",
+    "versions": [
+      "Python 3.12",
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0"
+    ]
+  },
+  "limitations": "The vehicle is a kinematic bicycle at fixed speed without tire dynamics, actuator lag, sensor noise, collision checking or obstacles. The route is a mathematical curve, not a real road map. There is one disturbance and no baseline controller comparison. This is a custom SciPy implementation, not MATLAB or Simulink.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

@@ -1,0 +1,199 @@
+{
+  "projectName": "YOLO11n Detection and ByteTrack",
+  "projectId": "yolo-bytetrack",
+  "category": "06-computer-vision",
+  "status": "Completed",
+  "executionMode": "Pretrained Model Inference",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "Ultralytics 8.4.227",
+      "YOLO11n",
+      "ByteTrack",
+      "OpenCV 5.1.0.95",
+      "PyTorch 2.11.0+cu130"
+    ]
+  },
+  "source": "https://github.com/ultralytics/ultralytics",
+  "license": "AGPL-3.0 edition",
+  "verified": true,
+  "coordinateFrame": "Input video image pixels, origin top-left, x right/y down",
+  "units": {
+    "frame": "zero-based frame index",
+    "track_id": "integer identity",
+    "class_id": "COCO class index",
+    "confidence": "unit interval",
+    "x1,y1,x2,y2": "pixels"
+  },
+  "samplingRateHz": 10,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": null,
+  "knownLimitations": "No identity ground truth was used, so distinct tracker IDs are not an accuracy, unique-person, or ID-switch metric. Throughput excludes source decode, rendering and encoding. The public sample was processed locally on the workstation.",
+  "files": [
+    {
+      "path": "screenshots/0000-input-frame.webp",
+      "type": "webp",
+      "purpose": "Unannotated first frame from the public OpenCV sample.",
+      "size_bytes": 168654,
+      "sha256": "3fe2a451b8f35e77cb1b2fd3d29c16b4b8ae1d19a736a61550cbaef937f5d6ef"
+    },
+    {
+      "path": "screenshots/thumbnails/0000-input-frame.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 20916,
+      "sha256": "b140bd7910e4f1fad9c8dbeffa907d9229efe19368ec7884d682135a53847aba"
+    },
+    {
+      "path": "screenshots/0001-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Annotated replay frame 1 shows the recorded track IDs, class labels and scores.",
+      "size_bytes": 184118,
+      "sha256": "f781920c4c560d6f8b52116cf9c620fea1090d862a9018c46b9ba4b8df84d801"
+    },
+    {
+      "path": "screenshots/thumbnails/0001-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 23530,
+      "sha256": "d70147b77956ca141914456911211967c7037be14830ccdbfdd34e8dfffb3482"
+    },
+    {
+      "path": "screenshots/0056-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Annotated replay frame 56 shows the recorded track IDs, class labels and scores.",
+      "size_bytes": 208490,
+      "sha256": "6e7fb3a7cc48b20060f2e87edb21012c7b13056be4f838000452f4453c61b0d4"
+    },
+    {
+      "path": "screenshots/thumbnails/0056-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 25516,
+      "sha256": "6008c41c27ffe6a3e0ce6e23e651557683ac9971836bd54779981d12a78d7264"
+    },
+    {
+      "path": "screenshots/0111-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Annotated replay frame 111 shows the recorded track IDs, class labels and scores.",
+      "size_bytes": 200768,
+      "sha256": "60764a2848be4c5e599b2bf93be3c8b08eda92531330dd4579820da0e5257aea"
+    },
+    {
+      "path": "screenshots/thumbnails/0111-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 24806,
+      "sha256": "f325b553923bbfa5c0b608cd3d864a4a43fafaaf34abd2b11d91d1c43ca78a28"
+    },
+    {
+      "path": "screenshots/0165-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Annotated replay frame 165 shows the recorded track IDs, class labels and scores.",
+      "size_bytes": 207608,
+      "sha256": "de12d28012965d9e71c5da6e46ddbe1e50061e76f62823965df9c6a30c6f6037"
+    },
+    {
+      "path": "screenshots/thumbnails/0165-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 25950,
+      "sha256": "db1def4651cbc6938432310cd5fd404db7069b3374c800d48938dd0bf740eb30"
+    },
+    {
+      "path": "screenshots/0220-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Annotated replay frame 220 shows the recorded track IDs, class labels and scores.",
+      "size_bytes": 223010,
+      "sha256": "0a70b769c31b69d740b923a6d388020e0ae9a2a3605dc1e7898ac9aff52a52dd"
+    },
+    {
+      "path": "screenshots/thumbnails/0220-tracked-frame.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 27652,
+      "sha256": "85fa69c4ffbbfac6233af937f8d75bf2829ce4bbfcf11d7f433ccec1f75843a1"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 4462891,
+      "sha256": "b9fe8c1f9d682187faf29c8177f78602aa36d96548cf572290538b09201874aa"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 217,
+      "sha256": "28609f6ef28e91f6dacdc158a98a52dfe88c5e1f007470d42b013131c9aed444"
+    },
+    {
+      "path": "metadata/data/runs/gmu-01/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 227,
+      "sha256": "386562edcd947460eb32ab2dee3c923945274b26f93cc7a516fadc29a530f33a"
+    },
+    {
+      "path": "trajectories/runs/gmu-01/tracks.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 120109,
+      "sha256": "5aff1b264d051e1e6b69782a42ced90787a4a63c1508f94f8a2e259572af6d48"
+    },
+    {
+      "path": "metadata/data/runs/gmu-02/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 216,
+      "sha256": "2a1c51052658d6caf91ff22ecd3056c7d2cf36f4f4e3ed23f2a7a8ab9a3cc07b"
+    },
+    {
+      "path": "trajectories/runs/gmu-02/tracks.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 176069,
+      "sha256": "abb4da7c1c568a0bda431ecc0595852e19d135a5b6a506880d58d75b4ec0eff0"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 5392,
+      "sha256": "46a516fd5be3a4489d74aea165ec794b2ef5e856739b02d6471a8e62229c00f7"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 2250,
+      "sha256": "3957810db17ded43fed68cfcb24cfa03c95bef799c2d0d33f3ae47f364f301f1"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 399,
+      "sha256": "aa37df3b16e5f38d88273b3d0b65c846cba4a265c51c1030707e7cf738a5592f"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 3775,
+      "sha256": "9e6713c036492b32a485429c954539ae6a981de279a2ce9e6ac8c98edfb753aa"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 368,
+      "sha256": "5c48b12b7d797e700a3d7450893ef329a3f0696e0775af9d7b1300c48e3da2f6"
+    }
+  ]
+}

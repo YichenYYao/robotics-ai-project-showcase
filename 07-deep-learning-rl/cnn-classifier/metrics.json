@@ -1,0 +1,99 @@
+{
+  "execution": "GMU workstation CPU",
+  "model": "SmallCNN custom implementation; random initialization",
+  "parameters": 620810,
+  "device": "CPU",
+  "gpu_used": false,
+  "torch": "2.15.0+cpu",
+  "python": "3.12.16",
+  "dataset": "CIFAR-10 official Python archive via verified BrainChip mirror",
+  "dataset_archive_md5": "c58f30108f718f92721af3b95e74349a",
+  "train_samples": 50000,
+  "test_samples": 10000,
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "config": {
+    "dataset": "CIFAR-10 Python release",
+    "dataset_url": "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz",
+    "dataset_md5": "c58f30108f718f92721af3b95e74349a",
+    "seed": 42,
+    "epochs": 4,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "cpu_threads": 4,
+    "device": "cpu",
+    "classes": [
+      "airplane",
+      "automobile",
+      "bird",
+      "cat",
+      "deer",
+      "dog",
+      "frog",
+      "horse",
+      "ship",
+      "truck"
+    ]
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "steps": 196,
+      "train_loss_online": 1.321152211780548,
+      "train_loss_eval": 1.0098695792770385,
+      "train_accuracy": 0.64658,
+      "test_loss": 1.0365841304779053,
+      "test_accuracy": 0.637,
+      "epoch_s": 40.91352319717407
+    },
+    {
+      "epoch": 2,
+      "steps": 392,
+      "train_loss_online": 0.9198745079040528,
+      "train_loss_eval": 0.7764736163330078,
+      "train_accuracy": 0.7301,
+      "test_loss": 0.8442426854133606,
+      "test_accuracy": 0.7041,
+      "epoch_s": 41.77198100090027
+    },
+    {
+      "epoch": 3,
+      "steps": 588,
+      "train_loss_online": 0.7781970035171509,
+      "train_loss_eval": 0.7011837906646728,
+      "train_accuracy": 0.75826,
+      "test_loss": 0.7999355655670166,
+      "test_accuracy": 0.72,
+      "epoch_s": 40.23185706138611
+    },
+    {
+      "epoch": 4,
+      "steps": 784,
+      "train_loss_online": 0.6868824397468567,
+      "train_loss_eval": 0.6256241142654418,
+      "train_accuracy": 0.78446,
+      "test_loss": 0.7647161840438843,
+      "test_accuracy": 0.734,
+      "epoch_s": 39.89563751220703
+    }
+  ],
+  "final_test_accuracy": 0.734,
+  "test_loss": 0.7647161840438843,
+  "confusion_matrix_accuracy": 0.734,
+  "confusion_matrix": "confusion-matrix.csv",
+  "independent_evaluation": "post-run-evaluation.json",
+  "epoch_compute_time_s": 162.81299877166748,
+  "total_wall_elapsed_s": null,
+  "recovery_note": "The original run completed all four epochs and saved checkpoints/confusion matrix, then failed while writing its final metrics JSON because the archive digest was scoped inside the loader. This metadata was reconstructed from saved logs, checkpoint and an independent held-out prediction pass; training was not repeated."
+}

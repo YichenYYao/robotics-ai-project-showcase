@@ -1,0 +1,29 @@
+{
+  "runId": "run-03",
+  "model": "custom planar 2R rigid-link arm; no external robot asset",
+  "duration_s": 15.0,
+  "sample_rate_hz": 100.0,
+  "samples": 1501,
+  "solver": "SciPy solve_ivp DOP853",
+  "solver_rtol": 1e-09,
+  "solver_atol": 1e-11,
+  "joint_rms_tracking_error_rad_after_1s": 0.08012386158750166,
+  "end_effector_rms_tracking_error_m_after_1s": 0.024547076401001185,
+  "end_effector_final_error_m": 1.2412670766236366e-16,
+  "max_abs_torque_Nm": 8.0,
+  "torque_saturation_fraction": 0.006329113924050633,
+  "disturbance_window_s": [
+    4.5,
+    4.7
+  ],
+  "disturbance_torque_Nm": [
+    0.8,
+    -0.5
+  ],
+  "coordinate_frame": "vertical X-Z plane; +X right, +Z up; joint angles CCW from +X",
+  "rotation_representation": "planar scalar joint angles in rad",
+  "raw_metrics": "results/run-03/metrics.json",
+  "trajectory": "results/run-03/trajectory.csv",
+  "web_trajectory": "results/run-03/web-trajectory.json",
+  "linearized_model": "results/run-03/state-space-linearization.json"
+}

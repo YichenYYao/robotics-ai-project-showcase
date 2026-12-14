@@ -1,0 +1,1 @@
+Intermediate summary/CSV assembled before a later aggregation step failed on video-array length assumptions. Use the final validated report at `../act-action-horizon-validation-report-20261213-03/` plus the corrected per-run metrics at `../act-action-horizon-unseen20-metrics-20261213/`. Preserved for audit, not indexed as the final source.

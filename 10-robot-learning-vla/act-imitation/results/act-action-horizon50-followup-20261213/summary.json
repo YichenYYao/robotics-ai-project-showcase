@@ -1,0 +1,182 @@
+{
+  "experiment": "ACT PushT inference action horizon comparison on four paired held-out seeds",
+  "date": "2026-12-13",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "execution": "n_action_steps=50 evaluated locally on CPU; 25 and 100 step matched baselines from GMU workstation CPU",
+  "seeds": [
+    1019,
+    1020,
+    1021,
+    1022
+  ],
+  "episodes_per_horizon": 20,
+  "results": [
+    {
+      "action_horizon": 100,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate_percent": 0.0,
+      "mean_cumulative_reward": 29.741739838461243,
+      "mean_max_coverage_reward": 0.28673633883022503,
+      "per_seed": [
+        {
+          "seed": 1019,
+          "action_horizon": 100,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 23.77249811197063,
+          "mean_max_coverage_reward": 0.2725445093639999,
+          "eval_seconds": 8.499351024627686,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1019-validation3"
+        },
+        {
+          "seed": 1020,
+          "action_horizon": 100,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 20.820148639397374,
+          "mean_max_coverage_reward": 0.22278747268759114,
+          "eval_seconds": 8.40797209739685,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1020-validation3"
+        },
+        {
+          "seed": 1021,
+          "action_horizon": 100,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 32.94199107003442,
+          "mean_max_coverage_reward": 0.2999799374701149,
+          "eval_seconds": 8.989803314208984,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3"
+        },
+        {
+          "seed": 1022,
+          "action_horizon": 100,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 41.43232153244254,
+          "mean_max_coverage_reward": 0.35163343579919426,
+          "eval_seconds": 8.36107850074768,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1022-validation3"
+        }
+      ]
+    },
+    {
+      "action_horizon": 25,
+      "episodes": 20,
+      "successes": 4,
+      "success_rate_percent": 20.0,
+      "mean_cumulative_reward": 65.8182030845239,
+      "mean_max_coverage_reward": 0.5779242968800542,
+      "per_seed": [
+        {
+          "seed": 1019,
+          "action_horizon": 25,
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_cumulative_reward": 30.06697451113506,
+          "mean_max_coverage_reward": 0.39074872863797055,
+          "eval_seconds": 8.756377458572388,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1019-validation3"
+        },
+        {
+          "seed": 1020,
+          "action_horizon": 25,
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_cumulative_reward": 55.05698775744911,
+          "mean_max_coverage_reward": 0.5433714960709872,
+          "eval_seconds": 8.988155364990234,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1020-validation3"
+        },
+        {
+          "seed": 1021,
+          "action_horizon": 25,
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_cumulative_reward": 77.34267100810169,
+          "mean_max_coverage_reward": 0.6486087403096081,
+          "eval_seconds": 9.289674282073975,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1021-validation3"
+        },
+        {
+          "seed": 1022,
+          "action_horizon": 25,
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_cumulative_reward": 100.80617906140976,
+          "mean_max_coverage_reward": 0.728968222501651,
+          "eval_seconds": 8.983931064605713,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1022-validation3"
+        }
+      ]
+    },
+    {
+      "action_horizon": 50,
+      "episodes": 20,
+      "successes": 0,
+      "success_rate_percent": 0.0,
+      "mean_cumulative_reward": 59.718359841249864,
+      "mean_max_coverage_reward": 0.5276391903915872,
+      "per_seed": [
+        {
+          "seed": 1019,
+          "action_horizon": 50,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 37.438752170715006,
+          "mean_max_coverage_reward": 0.44361754378103874,
+          "eval_seconds": 8.56336259841919,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1019-horizon50-followup"
+        },
+        {
+          "seed": 1020,
+          "action_horizon": 50,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 50.92495997360339,
+          "mean_max_coverage_reward": 0.48327429290347546,
+          "eval_seconds": 7.9807305335998535,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1020-horizon50-followup"
+        },
+        {
+          "seed": 1021,
+          "action_horizon": 50,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 70.71576876878393,
+          "mean_max_coverage_reward": 0.576427391398745,
+          "eval_seconds": 8.166954517364502,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1021-horizon50-followup"
+        },
+        {
+          "seed": 1022,
+          "action_horizon": 50,
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 79.79395845189711,
+          "mean_max_coverage_reward": 0.6072375334830898,
+          "eval_seconds": 7.91840672492981,
+          "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1022-horizon50-followup"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Only four seed groups and 20 episodes per horizon.",
+    "50-step follow-up was CPU-run locally because workstation SSH hostname resolution was temporarily unavailable; inference device is CPU on all three settings.",
+    "Results apply to this checkpoint and task configuration; no generalization claim."
+  ]
+}

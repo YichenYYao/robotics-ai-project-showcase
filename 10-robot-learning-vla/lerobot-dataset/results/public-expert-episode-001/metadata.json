@@ -1,0 +1,20 @@
+{
+  "dataset_repo_id": "lerobot/pusht",
+  "revision": "v3.0",
+  "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9",
+  "license": "MIT per official dataset card",
+  "episode_index": 0,
+  "task": "Push the T-shaped block onto the T-shaped target.",
+  "frames": 161,
+  "fps": 10,
+  "coordinate_frame": "PushT simulator image/environment plane; raw coordinates preserve source convention",
+  "units": "Native PushT environment coordinates (pixel-like values, observed range about 0-512); not meters or radians",
+  "fields": {
+    "agent_x_environment_units": "demonstrated agent point x",
+    "agent_y_environment_units": "demonstrated agent point y",
+    "action_x_environment_units": "demonstrated target/control point x",
+    "action_y_environment_units": "demonstrated target/control point y"
+  },
+  "source_type": "public demonstration dataset replay; not collected by this project and not ACT policy output",
+  "terminal_success": false
+}

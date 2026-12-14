@@ -1,0 +1,133 @@
+{
+  "actual_ros_gazebo_slam_run": true,
+  "execution_device": "CPU simulation; Gazebo rendering/sensors may use local graphics driver, no RTX 5090 used",
+  "ros_domain_id": 49,
+  "duration_wall_s": 50.05,
+  "odometry_samples": 2469,
+  "laser_scan_samples": 50,
+  "tf_samples": 78,
+  "map_snapshots": [
+    {
+      "stamp_s": 8.8,
+      "file": "map_snapshots/map-000008.800.npz"
+    },
+    {
+      "stamp_s": 11.8,
+      "file": "map_snapshots/map-000011.800.npz"
+    },
+    {
+      "stamp_s": 14.8,
+      "file": "map_snapshots/map-000014.800.npz"
+    },
+    {
+      "stamp_s": 17.8,
+      "file": "map_snapshots/map-000017.800.npz"
+    },
+    {
+      "stamp_s": 20.8,
+      "file": "map_snapshots/map-000020.800.npz"
+    },
+    {
+      "stamp_s": 23.8,
+      "file": "map_snapshots/map-000023.800.npz"
+    },
+    {
+      "stamp_s": 27.8,
+      "file": "map_snapshots/map-000027.800.npz"
+    },
+    {
+      "stamp_s": 31.8,
+      "file": "map_snapshots/map-000031.800.npz"
+    },
+    {
+      "stamp_s": 34.8,
+      "file": "map_snapshots/map-000034.800.npz"
+    },
+    {
+      "stamp_s": 38.8,
+      "file": "map_snapshots/map-000038.800.npz"
+    },
+    {
+      "stamp_s": 41.8,
+      "file": "map_snapshots/map-000041.800.npz"
+    },
+    {
+      "stamp_s": 44.8,
+      "file": "map_snapshots/map-000044.800.npz"
+    },
+    {
+      "stamp_s": 48.8,
+      "file": "map_snapshots/map-000048.800.npz"
+    },
+    {
+      "stamp_s": 51.8,
+      "file": "map_snapshots/map-000051.800.npz"
+    },
+    {
+      "stamp_s": 54.8,
+      "file": "map_snapshots/map-000054.800.npz"
+    }
+  ],
+  "cmd_samples": 51,
+  "map": {
+    "frame_id": "map",
+    "width": 112,
+    "height": 105,
+    "resolution_m": 0.05000000074505806,
+    "origin_m": [
+      -0.9574968894305533,
+      -2.0884963295207024,
+      0.0
+    ],
+    "origin_yaw_rad": 0.0,
+    "data_encoding": "signed occupancy values: -1 unknown, 0 free, 100 occupied",
+    "orientation_quaternion_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "map_snapshot_files": [
+    "map_snapshots/map-000008.800.npz",
+    "map_snapshots/map-000011.800.npz",
+    "map_snapshots/map-000014.800.npz",
+    "map_snapshots/map-000017.800.npz",
+    "map_snapshots/map-000020.800.npz",
+    "map_snapshots/map-000023.800.npz",
+    "map_snapshots/map-000027.800.npz",
+    "map_snapshots/map-000031.800.npz",
+    "map_snapshots/map-000034.800.npz",
+    "map_snapshots/map-000038.800.npz",
+    "map_snapshots/map-000041.800.npz",
+    "map_snapshots/map-000044.800.npz",
+    "map_snapshots/map-000048.800.npz",
+    "map_snapshots/map-000051.800.npz",
+    "map_snapshots/map-000054.800.npz"
+  ],
+  "path_length_m": 4.171309735484056,
+  "start_pose": [
+    9.600834490833548e-09,
+    -2.2140710075115402e-21,
+    -5.316587192813747e-13
+  ],
+  "end_pose": [
+    0.9052938804234809,
+    1.3243903605840852,
+    0.029859999303598395
+  ],
+  "source_files": [
+    "world.sdf",
+    "configs/mapper.yaml"
+  ],
+  "map_service_saved": true,
+  "occupancy_counts": {
+    "-1": 3318,
+    "0": 7604,
+    "100": 838
+  },
+  "map_saved_files": [
+    "saved-map.yaml",
+    "saved-map.pgm"
+  ]
+}

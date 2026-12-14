@@ -1,0 +1,125 @@
+{
+  "id": "lane-tracking",
+  "category": "04-carla",
+  "title": "CARLA Autonomous Lane Following",
+  "subtitle": "Custom Implementation / Simulation",
+  "shortDescription": "A 15-second Town10HD_Opt rollout traveled 47.16 m with zero collision events, 1.48 cm RMS lane-center error and 3.68 cm maximum absolute error.",
+  "description": "CARLA runs synchronously at a 50 ms tick. A waypoint lookahead guides steering, and proportional speed feedback selects throttle or brake. The chase camera is simulator output, recorded in sync with control and resized to 1080p.",
+  "technicalObjectives": [
+    "A 15-second Town10HD_Opt rollout traveled 47.16 m with zero collision events, 1.48 cm RMS lane-center error and 3.68 cm maximum absolute error."
+  ],
+  "techStack": [
+    "CARLA 0.9.15",
+    "Python 3.10",
+    "FFmpeg 6.1.1"
+  ],
+  "implementation": "CARLA runs synchronously at a 50 ms tick. A waypoint lookahead guides steering, and proportional speed feedback selects throttle or brake. The chase camera is simulator output, recorded in sync with control and resized to 1080p.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "CARLA 0.9.15",
+      "Python 3.10",
+      "FFmpeg 6.1.1"
+    ]
+  },
+  "results": "A 15-second Town10HD_Opt rollout traveled 47.16 m with zero collision events, 1.48 cm RMS lane-center error and 3.68 cm maximum absolute error.",
+  "metrics": {
+    "server_version": "0.9.15",
+    "map": "Town10HD_Opt",
+    "frames": 300,
+    "distance_m": 47.15974560783621,
+    "rms_lane_center_error_m": 0.014824746586448896,
+    "max_abs_lane_center_error_m": 0.03684498791142521,
+    "collision_events": 0
+  },
+  "metricsPath": "metrics.json",
+  "rawResult": "runs/gmu-05/results/trajectory.csv",
+  "coverImage": "media/screenshots/01-frame-0008.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-frame-0008.png",
+      "webp": "media/screenshots/01-frame-0008.webp",
+      "thumbnail": "media/thumbnails/01-frame-0008.webp",
+      "caption": "Initial chase-camera view after the vehicle starts controlled motion."
+    },
+    {
+      "png": "media/screenshots/02-frame-0065.png",
+      "webp": "media/screenshots/02-frame-0065.webp",
+      "thumbnail": "media/thumbnails/02-frame-0065.webp",
+      "caption": "Early closed-loop tracking along the simulator lane."
+    },
+    {
+      "png": "media/screenshots/03-frame-0119.png",
+      "webp": "media/screenshots/03-frame-0119.webp",
+      "thumbnail": "media/thumbnails/03-frame-0119.webp",
+      "caption": "The vehicle follows the mapped lane mid-run."
+    },
+    {
+      "png": "media/screenshots/04-frame-0173.png",
+      "webp": "media/screenshots/04-frame-0173.webp",
+      "thumbnail": "media/thumbnails/04-frame-0173.webp",
+      "caption": "The chase camera records continued lane following."
+    },
+    {
+      "png": "media/screenshots/05-frame-0224.png",
+      "webp": "media/screenshots/05-frame-0224.webp",
+      "thumbnail": "media/thumbnails/05-frame-0224.webp",
+      "caption": "The vehicle remains centered as the trial progresses."
+    },
+    {
+      "png": "media/screenshots/06-frame-0278.png",
+      "webp": "media/screenshots/06-frame-0278.webp",
+      "thumbnail": "media/thumbnails/06-frame-0278.webp",
+      "caption": "The camera shows the final segment of the validated run."
+    },
+    {
+      "png": "media/screenshots/07-windshield-view.png",
+      "webp": "media/screenshots/07-windshield-view.webp",
+      "thumbnail": "media/thumbnails/07-windshield-view.webp",
+      "caption": "An independent validated run captures the same controller from the windshield-mounted RGB camera."
+    }
+  ],
+  "screenshotCaptions": [
+    "Initial chase-camera view after the vehicle starts controlled motion.",
+    "Early closed-loop tracking along the simulator lane.",
+    "The vehicle follows the mapped lane mid-run.",
+    "The chase camera records continued lane following.",
+    "The vehicle remains centered as the trial progresses.",
+    "The camera shows the final segment of the validated run.",
+    "An independent validated run captures the same controller from the windshield-mounted RGB camera."
+  ],
+  "charts": [
+    "media/charts/lateral-error.png",
+    "media/charts/route.png"
+  ],
+  "sourceCodePath": "runs/gmu-05/run.py",
+  "documentationPath": "README.md",
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "See sources.md",
+  "originalRepository": "https://github.com/carla-simulator/carla/releases/tag/0.9.15",
+  "license": "MIT for CARLA code",
+  "environment": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "CARLA 0.9.15",
+      "Python 3.10",
+      "FFmpeg 6.1.1"
+    ]
+  },
+  "limitations": "Single non-junction route without other traffic. Lane reference comes from the simulator map. Earlier failed independent trials are retained under runs/.",
+  "additionalDemos": [
+    "runs/gmu-06-first-person/demo.mp4"
+  ],
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

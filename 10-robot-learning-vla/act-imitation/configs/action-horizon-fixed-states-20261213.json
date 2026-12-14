@@ -1,0 +1,65 @@
+{
+  "experiment": "ACT PushT fixed-initial-state action-horizon comparison",
+  "task": "PushT-v0",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "device": "cpu",
+  "initialStateOrder": [
+    "agent_x",
+    "agent_y",
+    "block_x",
+    "block_y",
+    "block_angle"
+  ],
+  "positionUnits": "PushT environment coordinates (pixels)",
+  "angleUnits": "radians",
+  "states": [
+    [
+      154.0,
+      185.0,
+      324.2071557027157,
+      453.93433290285304,
+      0.0
+    ],
+    [
+      273.0,
+      178.0,
+      330.25682666631496,
+      191.1311710614047,
+      0.0
+    ],
+    [
+      344.0,
+      378.0,
+      253.68374084423704,
+      356.5979720380462,
+      0.0
+    ],
+    [
+      298.0,
+      118.0,
+      237.70169037333363,
+      338.35750639676456,
+      0.0
+    ],
+    [
+      296.0,
+      61.0,
+      127.9136988825194,
+      271.71926124272454,
+      0.0
+    ]
+  ],
+  "stateSampling": "Agent and block positions based on five sampled PushTEnv resets (seeds 1023\u20131027); block angles set to zero to avoid the documented center-of-mass reset offset.",
+  "conditions": [
+    100,
+    25
+  ],
+  "episodesPerCondition": 5,
+  "sameResetStatePerEpisode": true,
+  "expectedResetCallsPerEpisode": 2,
+  "outputs": [
+    "runs/eval-act-110k-fixedreset-horizon100-five-states-v2",
+    "runs/eval-act-110k-fixedreset-horizon25-five-states-v2"
+  ],
+  "notes": "First launch with nonzero block angles was stopped at reset-call 0 because PushTEnv shifts the block center to account for its rotated collision geometry. The failed first launch is preserved in the run log and empty run directory. This version uses zero block angles so requested state coordinates can be asserted exactly."
+}

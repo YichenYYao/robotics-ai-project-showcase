@@ -1,0 +1,193 @@
+{
+  "id": "langgraph-mcp-agent",
+  "category": "09-ai-agents-rag",
+  "title": "LangGraph + MCP Engineering Audit Agent",
+  "subtitle": "CPU Qwen planner with validated native function calls and read-only MCP tools",
+  "shortDescription": "Qwen2.5-0.5B-Instruct generated three valid native function calls to audit a recorded CARLA run; all four checks passed with no fallback.",
+  "description": "A local Qwen2.5-0.5B-Instruct model plans a bounded CARLA metrics audit inside a LangGraph workflow. A validator restricts tool names and run IDs, an MCP stdio server exposes three read-only tools, and the final report is deterministically formatted from returned evidence.",
+  "technicalObjectives": [
+    "Run a local pretrained model inside a LangGraph workflow.",
+    "Connect to an MCP stdio server exposing three bounded read-only tools.",
+    "Audit measured lane-following metrics against explicit thresholds and preserve evidence."
+  ],
+  "techStack": [
+    "Python 3.12.16",
+    "PyTorch 2.15.0+cpu",
+    "Transformers 4.57.6",
+    "LangGraph 1.2.25",
+    "MCP Python SDK 1.30.0",
+    "Qwen2.5-0.5B-Instruct"
+  ],
+  "implementation": "Three LangGraph nodes plan_tools → mcp_tools → summarize. The successful native function-call prompt includes the exact run ID and thresholds. Calls are validated against an allow-list before MCP execution; the final measured values come from structured tool results.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "device": "CPU only; CUDA_VISIBLE_DEVICES empty",
+    "python": "3.12.16",
+    "pytorch": "2.15.0+cpu",
+    "langgraph": "1.2.25",
+    "mcp": "1.30.0",
+    "transformers": "4.57.6",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "modelRevision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "elapsed_s": 15.60168719291687,
+    "acceptedRun": "runs/agent-05-contextfix"
+  },
+  "results": "The accepted run completed in 15.60 s on CPU. Qwen produced three valid native function calls with the exact run ID, the MCP server executed all three, and all four threshold checks passed. Two earlier planner attempts failed validation and are retained with their fallback traces.",
+  "metrics": {
+    "source_run_id": "carla-gmu-lane-run",
+    "source_project": "04-carla/lane-tracking",
+    "scenario": {
+      "simulator": "CARLA",
+      "version": "0.9.15",
+      "map": "Town10HD_Opt",
+      "frames": 300
+    },
+    "measured_metrics": {
+      "server_version": "0.9.15",
+      "map": "Town10HD_Opt",
+      "frames": 300,
+      "distance_m": 47.15974560783621,
+      "rms_lane_center_error_m": 0.014824746586448896,
+      "max_abs_lane_center_error_m": 0.03684498791142521,
+      "collision_events": 0
+    },
+    "threshold_checks": {
+      "distance_m": {
+        "actual": 47.15974560783621,
+        "limit": 47.0,
+        "operator": ">=",
+        "passed": true
+      },
+      "collision_events": {
+        "actual": 0,
+        "limit": 0,
+        "operator": "==",
+        "passed": true
+      },
+      "rms_lane_center_error_m": {
+        "actual": 0.014824746586448896,
+        "limit": 0.03,
+        "operator": "<=",
+        "passed": true
+      },
+      "max_abs_lane_center_error_m": {
+        "actual": 0.03684498791142521,
+        "limit": 0.05,
+        "operator": "<=",
+        "passed": true
+      }
+    },
+    "workflow": {
+      "elapsed_s": 15.60168719291687,
+      "gpu_used": false,
+      "mcp_tool_count": 3,
+      "fallback_used": false,
+      "planner_interface": "Qwen native chat-template function calling via Transformers tools schema",
+      "summary_mode": "deterministic rendering from validated MCP results"
+    },
+    "data_source": null,
+    "agent_runs": [
+      {
+        "run": "runs/agent-03",
+        "elapsed_s": 13.237278699874878,
+        "fallback_used": true,
+        "nativePlanner": false,
+        "reason": "Generated invalid run ID and incomplete plan; constrained fallback ran all three tools."
+      },
+      {
+        "run": "runs/agent-04-structured",
+        "elapsed_s": 9.826457262039185,
+        "fallback_used": true,
+        "nativePlanner": true,
+        "reason": "Generated only evaluate_run and used placeholder run ID your_run_id; constrained fallback ran all three tools."
+      },
+      {
+        "run": "runs/agent-05-contextfix",
+        "elapsed_s": 15.60168719291687,
+        "fallback_used": false,
+        "nativePlanner": true,
+        "validNativeCalls": 3,
+        "executedMcpTools": 3,
+        "gpu_used": false,
+        "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "reason": "Generated all three allow-listed function calls with the exact configured run ID; MCP calls and four threshold checks succeeded."
+      }
+    ],
+    "acceptedRun": "runs/agent-05-contextfix/execution-trace.json"
+  },
+  "coverImage": "media/screenshots/06-native-tool-plan.webp",
+  "demoVideo": "media/demo-native-tool-calls.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-agent-workflow.png",
+      "webp": "media/screenshots/01-agent-workflow.webp",
+      "thumbnail": "media/thumbnails/01-agent-workflow.webp",
+      "caption": "Actual workflow stages and measured elapsed times from the saved execution trace; planner fallback is disclosed."
+    },
+    {
+      "png": "media/screenshots/02-mcp-tool-calls.png",
+      "webp": "media/screenshots/02-mcp-tool-calls.webp",
+      "thumbnail": "media/thumbnails/02-mcp-tool-calls.webp",
+      "caption": "Three allow-listed MCP tools returned successfully; artifact listing exposes 23 curated evidence paths."
+    },
+    {
+      "png": "media/screenshots/03-acceptance-results.png",
+      "webp": "media/screenshots/03-acceptance-results.webp",
+      "thumbnail": "media/thumbnails/03-acceptance-results.webp",
+      "caption": "Actual CARLA metrics and their threshold checks, read from the MCP tool result."
+    },
+    {
+      "png": "media/screenshots/04-lane-error-limits.png",
+      "webp": "media/screenshots/04-lane-error-limits.webp",
+      "thumbnail": "media/thumbnails/04-lane-error-limits.webp",
+      "caption": "The two measured lane-center errors are displayed relative to the recorded acceptance limits."
+    },
+    {
+      "png": "media/screenshots/05-evidence-provenance.png",
+      "webp": "media/screenshots/05-evidence-provenance.webp",
+      "thumbnail": "media/thumbnails/05-evidence-provenance.webp",
+      "caption": "Curated source paths and scenario identifiers from the actual allow-listed evidence listing."
+    },
+    {
+      "png": "media/screenshots/06-native-tool-plan.png",
+      "webp": "media/screenshots/06-native-tool-plan.webp",
+      "thumbnail": "media/thumbnails/06-native-tool-plan.webp",
+      "caption": "Actual run 05 native Qwen function-call sequence, exact validated run ID, MCP tool results and no fallback."
+    }
+  ],
+  "charts": [
+    "media/charts/acceptance-results.png",
+    "media/charts/lane-error-limits.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "status": "Completed",
+  "executionMode": "AI-assisted Implementation / Pretrained Model Inference / CPU",
+  "attribution": "LangGraph (MIT), MCP Python SDK (MIT), Qwen2.5-0.5B-Instruct (Apache-2.0); CARLA metric fixture from this portfolio run.",
+  "originalRepository": "https://github.com/langchain-ai/langgraph; https://github.com/modelcontextprotocol/python-sdk; https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Project code: MIT; Qwen model: Apache-2.0; LangGraph and MCP SDK: MIT. CARLA attribution and license are documented in 04-carla/lane-tracking/sources.md.",
+  "environment": "runs/agent-03/environment.json",
+  "limitations": [
+    "Successful planner selection has been shown on one fixed CARLA record; more independent audit tasks are needed to measure reliability.",
+    "The MCP server exposes only three read-only tools over a copied fixture; this is not an unrestricted or open-ended agent.",
+    "The demo is a static replay of saved traces and result panels, not a live screen recording.",
+    "Model weights are cached on the workstation and are not included."
+  ],
+  "screenshotCaptions": [
+    "Actual workflow stages and measured elapsed times from the saved execution trace; planner fallback is disclosed.",
+    "Three allow-listed MCP tools returned successfully; artifact listing exposes 23 curated evidence paths.",
+    "Actual CARLA metrics and their threshold checks, read from the MCP tool result.",
+    "The two measured lane-center errors are displayed relative to the recorded acceptance limits.",
+    "Curated source paths and scenario identifiers from the actual allow-listed evidence listing.",
+    "Actual run 05 native Qwen function-call sequence, exact validated run ID, MCP tool results and no fallback."
+  ],
+  "additionalDemos": [
+    "media/demo.mp4"
+  ],
+  "additionalDemoDescriptions": [
+    "Earlier 15-second static replay from run 03, whose model plan failed validation and used the guarded fallback."
+  ],
+  "metricsPath": "metrics.json",
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md"
+}

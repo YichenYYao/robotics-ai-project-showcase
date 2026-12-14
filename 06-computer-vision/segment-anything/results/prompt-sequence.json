@@ -1,0 +1,31 @@
+{
+  "input": "input/carla-camera-frame.png",
+  "coordinate_frame": "image pixel coordinates; origin top-left; x right, y down",
+  "points_xy_px": [
+    [
+      955.0,
+      745.0
+    ],
+    [
+      1050.0,
+      825.0
+    ],
+    [
+      620.0,
+      760.0
+    ],
+    [
+      1250.0,
+      900.0
+    ]
+  ],
+  "labels": [
+    1,
+    1,
+    0,
+    0
+  ],
+  "mask": "vehicle-mask.png",
+  "mask_encoding": "RGBA PNG alpha channel; transparent outside foreground",
+  "score": 0.8784798979759216
+}

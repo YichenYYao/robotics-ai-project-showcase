@@ -1,0 +1,185 @@
+{
+  "experiment": "ACT seed53/seed58 fresh held-out PushT state block; independent seeded position samples; zero angle avoids legacy CoM shift.",
+  "task": "PushT-v0",
+  "checkpoint": "runs/act-100k-cpu-resume-01/checkpoints/100000/pretrained_model",
+  "device": "cuda:0",
+  "initialStateOrder": [
+    "agent_x",
+    "agent_y",
+    "block_x",
+    "block_y",
+    "block_angle"
+  ],
+  "positionUnits": "PushT environment coordinates (pixels)",
+  "angleUnits": "radians",
+  "states": [
+    [
+      79.0,
+      246.0,
+      219.0,
+      373.0,
+      0.0
+    ],
+    [
+      381.0,
+      409.0,
+      143.0,
+      367.0,
+      0.0
+    ],
+    [
+      279.0,
+      293.0,
+      336.0,
+      164.0,
+      0.0
+    ],
+    [
+      384.0,
+      278.0,
+      257.0,
+      121.0,
+      0.0
+    ],
+    [
+      280.0,
+      212.0,
+      192.0,
+      208.0,
+      0.0
+    ],
+    [
+      295.0,
+      103.0,
+      262.0,
+      393.0,
+      0.0
+    ],
+    [
+      331.0,
+      441.0,
+      252.0,
+      387.0,
+      0.0
+    ],
+    [
+      160.0,
+      337.0,
+      192.0,
+      117.0,
+      0.0
+    ],
+    [
+      194.0,
+      64.0,
+      198.0,
+      267.0,
+      0.0
+    ],
+    [
+      338.0,
+      401.0,
+      294.0,
+      293.0,
+      0.0
+    ],
+    [
+      250.0,
+      341.0,
+      206.0,
+      344.0,
+      0.0
+    ],
+    [
+      85.0,
+      326.0,
+      334.0,
+      166.0,
+      0.0
+    ],
+    [
+      85.0,
+      69.0,
+      234.0,
+      308.0,
+      0.0
+    ],
+    [
+      308.0,
+      352.0,
+      229.0,
+      379.0,
+      0.0
+    ],
+    [
+      304.0,
+      69.0,
+      172.0,
+      100.0,
+      0.0
+    ],
+    [
+      441.0,
+      104.0,
+      200.0,
+      225.0,
+      0.0
+    ],
+    [
+      329.0,
+      271.0,
+      233.0,
+      341.0,
+      0.0
+    ],
+    [
+      353.0,
+      139.0,
+      203.0,
+      278.0,
+      0.0
+    ],
+    [
+      208.0,
+      426.0,
+      240.0,
+      167.0,
+      0.0
+    ],
+    [
+      171.0,
+      148.0,
+      299.0,
+      102.0,
+      0.0
+    ]
+  ],
+  "stateSampling": "For each environment seed 20261229..20261248, sample agent x/y uniformly as integers in [50,450), block x/y in [100,400), and set block angle to 0 rad. Both policies use the same 20 stored states, injected and runtime-asserted.",
+  "actionHorizon": 25,
+  "episodes": 20,
+  "sameResetStatePerEpisode": true,
+  "expectedResetCallsPerEpisode": 2,
+  "output": "runs/eval-act-seed53-seed58-newheldout20-fixed-h25-cuda4060-20261214-retry02",
+  "stateSeedArguments": [
+    20261229,
+    20261230,
+    20261231,
+    20261232,
+    20261233,
+    20261234,
+    20261235,
+    20261236,
+    20261237,
+    20261238,
+    20261239,
+    20261240,
+    20261241,
+    20261242,
+    20261243,
+    20261244,
+    20261245,
+    20261246,
+    20261247,
+    20261248
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "source_run_id": "carla-gmu-lane-run",
+  "source_project": "04-carla/lane-tracking",
+  "scenario": {
+    "simulator": "CARLA",
+    "version": "0.9.15",
+    "map": "Town10HD_Opt",
+    "frames": 300
+  },
+  "measured_metrics": {
+    "server_version": "0.9.15",
+    "map": "Town10HD_Opt",
+    "frames": 300,
+    "distance_m": 47.15974560783621,
+    "rms_lane_center_error_m": 0.014824746586448896,
+    "max_abs_lane_center_error_m": 0.03684498791142521,
+    "collision_events": 0
+  },
+  "threshold_checks": {
+    "distance_m": {
+      "actual": 47.15974560783621,
+      "limit": 47.0,
+      "operator": ">=",
+      "passed": true
+    },
+    "collision_events": {
+      "actual": 0,
+      "limit": 0,
+      "operator": "==",
+      "passed": true
+    },
+    "rms_lane_center_error_m": {
+      "actual": 0.014824746586448896,
+      "limit": 0.03,
+      "operator": "<=",
+      "passed": true
+    },
+    "max_abs_lane_center_error_m": {
+      "actual": 0.03684498791142521,
+      "limit": 0.05,
+      "operator": "<=",
+      "passed": true
+    }
+  },
+  "workflow": {
+    "elapsed_s": 15.60168719291687,
+    "gpu_used": false,
+    "mcp_tool_count": 3,
+    "fallback_used": false,
+    "planner_interface": "Qwen native chat-template function calling via Transformers tools schema",
+    "summary_mode": "deterministic rendering from validated MCP results"
+  },
+  "data_source": "copied actual CARLA metrics fixture; see runs/agent-03/execution-trace.json",
+  "agent_runs": [
+    {
+      "run": "runs/agent-03",
+      "elapsed_s": 13.237278699874878,
+      "fallback_used": true,
+      "nativePlanner": false,
+      "reason": "Generated invalid run ID and incomplete plan; constrained fallback ran all three tools."
+    },
+    {
+      "run": "runs/agent-04-structured",
+      "elapsed_s": 9.826457262039185,
+      "fallback_used": true,
+      "nativePlanner": true,
+      "reason": "Generated only evaluate_run and used placeholder run ID your_run_id; constrained fallback ran all three tools."
+    },
+    {
+      "run": "runs/agent-05-contextfix",
+      "elapsed_s": 15.60168719291687,
+      "fallback_used": false,
+      "nativePlanner": true,
+      "validNativeCalls": 3,
+      "executedMcpTools": 3,
+      "gpu_used": false,
+      "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "reason": "Generated all three allow-listed function calls with the exact configured run ID; MCP calls and four threshold checks succeeded."
+    }
+  ],
+  "acceptedRun": "runs/agent-05-contextfix/execution-trace.json"
+}

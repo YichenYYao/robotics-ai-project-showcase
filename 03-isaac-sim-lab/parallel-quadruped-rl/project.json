@@ -1,0 +1,365 @@
+{
+  "id": "parallel-quadruped-rl",
+  "category": "03-isaac-sim-lab",
+  "title": "Isaac Lab Unitree Go2 Parallel PPO Locomotion",
+  "subtitle": "500-iteration PPO training and fresh simulation rollout",
+  "shortDescription": "A 2,000-iteration low-speed Go2 PPO policy passed all four explicit flat-ground tracking and posture checks in 54/64 held-out environments (84.4%). A native Isaac Kit seed507 playback and 10 rendered screenshots are included; the policy is validated only within the tested low-speed scope.",
+  "description": "A Unitree Go2 velocity-tracking task ran 500 PPO iterations in Isaac Lab with 256 parallel environments. A fresh one-environment rollout records 120 states at 50 Hz, including root pose, velocity, 12 joint positions and velocities, reward and commanded base velocity. Reward improved, but training success ended at zero, so this is not presented as a validated walking controller.",
+  "technicalObjectives": [
+    "Train and preserve a PPO Go2 policy in Isaac Lab.",
+    "Record independent root and joint state trajectories with explicit frames and units.",
+    "Compare reward and success metrics without treating reward gain as task success."
+  ],
+  "techStack": [
+    "NVIDIA Isaac Sim 6.2.0.0",
+    "Isaac Lab 28.0.0",
+    "Isaac Lab Tasks 25.2.0",
+    "RSL-RL 5.5.1",
+    "PyTorch 2.11.0+cu130",
+    "Python 3.12.16"
+  ],
+  "implementation": "Reproduced the upstream manager-based Unitree Go2 flat velocity task and trained RSL-RL PPO from scratch; ran a separate seeded checkpoint evaluation.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "cuda:0; RTX 5090 reported by Isaac Sim Kit",
+    "driver": "580.178.04",
+    "cuda": "13.0",
+    "python": "3.12.16",
+    "isaacsim": "6.2.0.0",
+    "isaaclab": "28.0.0",
+    "isaaclab_tasks": "25.2.0",
+    "rsl_rl": "5.5.1",
+    "torch": "2.11.0+cu130",
+    "isaaclab_revision": "e3f7d9ff1f5d7f8280de3ece9000b7117f66bcf4",
+    "training_seed": 42,
+    "evaluation_seed": 421
+  },
+  "results": "500 iterations × 256 environments × 24 transitions per environment = 3,072,000 training transitions in 137.97 s. Mean reward rose from −0.789 to +0.179, while the task success metric fell from 0.125 to 0.000. Fresh evaluation: 120 samples at 50 Hz, mean reward 0.0329 and no done event. Result remains in progress. A separate guarded 500-iteration easy-command PPO experiment on RTX 5090 (seed43, 256 environments) was evaluated on seeds 501 and 502. Both yielded 0/16 successful environments. Mean planar velocity errors were 0.415 and 0.369 m/s; mean base-height errors were 0.146 and 0.136 m; no seed met the predefined multi-criterion walking screen. A conservative low-speed PPO run (seed44, 2,000 iterations, 256 environments) passed the declared joint speed/posture/no-termination screen in 54/64 held-out environments across seeds 503–506 (84.4%). The prior higher-speed seed43 experiment passed 0/32. This supports a flat-ground, low-speed locomotion demonstration only. The held-out seed507 policy was rendered with Isaac Lab native Kit after the playback argument and output-folder handoff were fixed. The raw 500-frame H.264 clip decoded; the website demo removes only the initial all-black startup frame and preserves 50 FPS playback. This video is checkpoint playback, not a separate quantitative pass. Project acceptance is limited to the declared low-speed flat-ground screen: 54/64 held-out environments passed all four criteria. The upstream training success scalar ended at zero, and the earlier higher-speed run passed 0/32; this does not imply rough-terrain or hardware capability.",
+  "metrics": {
+    "training": {
+      "iterations": 500,
+      "parallel_environments": 256,
+      "steps_per_environment_per_iteration": 24,
+      "total_environment_transitions": 3072000,
+      "wall_time_s": 137.97,
+      "seed": 42,
+      "mean_episode_reward": {
+        "initial_step": 0,
+        "initial_value": -0.7890413403511047,
+        "final_step": 499,
+        "final_value": 0.17937305569648743
+      },
+      "logged_success_rate": {
+        "initial_step": 0,
+        "initial_value": 0.125,
+        "final_step": 499,
+        "final_value": 0.0
+      },
+      "xy_velocity_error_mps": {
+        "initial_step": 0,
+        "initial_value": 0.6556395888328552,
+        "final_step": 499,
+        "final_value": 0.7692922353744507
+      },
+      "yaw_velocity_error_radps": {
+        "initial_step": 0,
+        "initial_value": 0.8493718504905701,
+        "final_step": 499,
+        "final_value": 0.3455147445201874
+      },
+      "value_loss": {
+        "initial_step": 0,
+        "initial_value": 0.21591569483280182,
+        "final_step": 499,
+        "final_value": 0.02568974159657955
+      }
+    },
+    "independent_evaluation": {
+      "seed": 421,
+      "environments": 1,
+      "steps": 120,
+      "sample_rate_hz": 50,
+      "mean_reward": 0.032880217673179384,
+      "done_events": 0,
+      "trajectory_csv": "runs/eval-01/trajectory.csv",
+      "metrics_json": "runs/eval-01/metrics.json"
+    },
+    "success_claimed": false,
+    "success_basis": "Upstream training success_rate ended at 0.0; one short rollout is insufficient to establish locomotion success.",
+    "guarded_go2_seed43_heldout": {
+      "run_id": "guarded-go2-20261214-seed43-easy-curriculum",
+      "task": "Isaac-Velocity-Flat-UnitreeGo2",
+      "algorithm": "PPO (RSL-RL)",
+      "training": {
+        "iterations": 500,
+        "num_envs": 256,
+        "steps_per_environment_per_iteration": 24,
+        "seed": 43,
+        "total_environment_transitions": 3072000,
+        "mean_reward_first_logged": -0.39,
+        "mean_reward_last_logged": 36.74
+      },
+      "evaluation": {
+        "501": {
+          "num_envs": 16,
+          "steps_per_environment": 500,
+          "mean_planar_velocity_error_mps": 0.41508057713508606,
+          "mean_yaw_rate_error_radps": 0.2938275933265686,
+          "mean_base_height_error_m": 0.14615069329738617,
+          "mean_reward": 0.026141622087435736,
+          "successes": 0,
+          "success_rate_percent": 0.0
+        },
+        "502": {
+          "num_envs": 16,
+          "steps_per_environment": 500,
+          "mean_planar_velocity_error_mps": 0.3693371117115021,
+          "mean_yaw_rate_error_radps": 0.23474270105361938,
+          "mean_base_height_error_m": 0.13595283031463623,
+          "mean_reward": 0.0387152354699208,
+          "successes": 0,
+          "success_rate_percent": 0.0
+        }
+      },
+      "acceptance_criteria": {
+        "mean_planar_velocity_error_mps_lt": 0.35,
+        "mean_yaw_rate_error_radps_lt": 0.3,
+        "mean_base_height_error_m_lt": 0.08,
+        "termination_events": 0
+      },
+      "execution": {
+        "location": "GMU workstation",
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "isaacsim": "6.2.0.0",
+        "isaaclab": "28.0.0",
+        "rsl_rl": "5.5.1"
+      },
+      "limitations": "Neither independent held-out seed met all criteria; both had 0/16 successful environments. Trajectory is diagnostic and does not show accepted walking."
+    },
+    "guarded_go2_low_speed_seed44_heldout": {
+      "project": "Isaac Lab Parallel Go2 PPO Locomotion",
+      "run_id": "guarded-go2-low-speed-20261214-seed44-2000it",
+      "task": "Isaac-Velocity-Flat-UnitreeGo2",
+      "algorithm": "PPO with RSL-RL",
+      "training": {
+        "iterations": 2000,
+        "parallel_environments": 256,
+        "steps_per_environment_per_iteration": 24,
+        "total_environment_transitions": 12288000,
+        "seed": 44,
+        "mean_reward_initial": -0.74,
+        "mean_reward_final": 26.0,
+        "command_ranges_mps_radps": {
+          "vx": [
+            0.1,
+            0.35
+          ],
+          "vy": [
+            -0.05,
+            0.05
+          ],
+          "yaw_rate": [
+            -0.15,
+            0.15
+          ]
+        },
+        "tracking_reward_weights": "Isaac Lab upstream defaults"
+      },
+      "evaluation": {
+        "heldout_seeds": {
+          "503": {
+            "mean_planar_velocity_error_mps": 0.2275390326976776,
+            "mean_yaw_rate_error_radps": 0.0968339815735817,
+            "mean_base_height_error_m": 0.054271478205919266,
+            "successes": 12,
+            "success_rate_percent": 75.0
+          },
+          "504": {
+            "mean_planar_velocity_error_mps": 0.2168213427066803,
+            "mean_yaw_rate_error_radps": 0.08884726464748383,
+            "mean_base_height_error_m": 0.053394898772239685,
+            "successes": 13,
+            "success_rate_percent": 81.25
+          },
+          "505": {
+            "mean_planar_velocity_error_mps": 0.21486406028270721,
+            "mean_yaw_rate_error_radps": 0.07864218950271606,
+            "mean_base_height_error_m": 0.051530852913856506,
+            "successes": 14,
+            "success_rate_percent": 87.5
+          },
+          "506": {
+            "mean_planar_velocity_error_mps": 0.2199249267578125,
+            "mean_yaw_rate_error_radps": 0.07810560613870621,
+            "mean_base_height_error_m": 0.051192644983530045,
+            "successes": 15,
+            "success_rate_percent": 93.75
+          }
+        },
+        "successes": 54,
+        "environments": 64,
+        "success_rate_percent": 84.375,
+        "criteria": {
+          "mean_planar_velocity_error_mps_lt": 0.35,
+          "mean_yaw_rate_error_radps_lt": 0.3,
+          "mean_base_height_error_m_lt": 0.08,
+          "termination_events": 0
+        }
+      },
+      "execution": {
+        "location": "GMU workstation",
+        "gpu": "NVIDIA GeForce RTX 5090",
+        "cuda": "13.0",
+        "isaacsim": "6.2.0.0",
+        "isaaclab": "28.0.0",
+        "rsl_rl": "5.5.1"
+      },
+      "limitations": "Evaluated on flat terrain and conservative velocity commands only; evaluation uses 16 parallel environments per seed for 10 simulated seconds. No claim of rough-terrain or hardware transfer."
+    }
+  },
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/03-go2-sim-step-059.webp",
+  "demoVideo": "media/demo-seed507-native-kit.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-go2-sim-step-000.png",
+      "webp": "media/screenshots/01-go2-sim-step-000.webp",
+      "thumbnail": "media/screenshots/thumbnails/01-go2-sim-step-000.webp",
+      "caption": "Isaac Lab Kit render at the start of the checkpoint 499 evaluation rollout."
+    },
+    {
+      "png": "media/screenshots/02-go2-sim-step-029.png",
+      "webp": "media/screenshots/02-go2-sim-step-029.webp",
+      "thumbnail": "media/screenshots/thumbnails/02-go2-sim-step-029.webp",
+      "caption": "Go2 articulation during the early phase of the independently evaluated rollout."
+    },
+    {
+      "png": "media/screenshots/03-go2-sim-step-059.png",
+      "webp": "media/screenshots/03-go2-sim-step-059.webp",
+      "thumbnail": "media/screenshots/thumbnails/03-go2-sim-step-059.webp",
+      "caption": "Mid-rollout Isaac Lab state; the source is a rendered simulation frame."
+    },
+    {
+      "png": "media/screenshots/04-go2-sim-step-089.png",
+      "webp": "media/screenshots/04-go2-sim-step-089.webp",
+      "thumbnail": "media/screenshots/thumbnails/04-go2-sim-step-089.webp",
+      "caption": "Later policy rollout frame recorded by the headless Kit visualizer."
+    },
+    {
+      "png": "media/screenshots/05-go2-sim-step-119.png",
+      "webp": "media/screenshots/05-go2-sim-step-119.webp",
+      "thumbnail": "media/screenshots/thumbnails/05-go2-sim-step-119.webp",
+      "caption": "Final captured simulation state after 120 policy steps."
+    },
+    {
+      "png": "media/screenshots/06-go2-seed507-native-kit-step-010.png",
+      "webp": "media/screenshots/06-go2-seed507-native-kit-step-010.webp",
+      "thumbnail": "media/screenshots/thumbnails/06-go2-seed507-native-kit-step-010-thumbnail.webp",
+      "caption": "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 10 of 500 (0.20 s; 50 FPS)."
+    },
+    {
+      "png": "media/screenshots/07-go2-seed507-native-kit-step-125.png",
+      "webp": "media/screenshots/07-go2-seed507-native-kit-step-125.webp",
+      "thumbnail": "media/screenshots/thumbnails/07-go2-seed507-native-kit-step-125-thumbnail.webp",
+      "caption": "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 125 of 500 (2.50 s; 50 FPS)."
+    },
+    {
+      "png": "media/screenshots/08-go2-seed507-native-kit-step-250.png",
+      "webp": "media/screenshots/08-go2-seed507-native-kit-step-250.webp",
+      "thumbnail": "media/screenshots/thumbnails/08-go2-seed507-native-kit-step-250-thumbnail.webp",
+      "caption": "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 250 of 500 (5.00 s; 50 FPS)."
+    },
+    {
+      "png": "media/screenshots/09-go2-seed507-native-kit-step-375.png",
+      "webp": "media/screenshots/09-go2-seed507-native-kit-step-375.webp",
+      "thumbnail": "media/screenshots/thumbnails/09-go2-seed507-native-kit-step-375-thumbnail.webp",
+      "caption": "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 375 of 500 (7.50 s; 50 FPS)."
+    },
+    {
+      "png": "media/screenshots/10-go2-seed507-native-kit-step-499.png",
+      "webp": "media/screenshots/10-go2-seed507-native-kit-step-499.webp",
+      "thumbnail": "media/screenshots/thumbnails/10-go2-seed507-native-kit-step-499-thumbnail.webp",
+      "caption": "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 499 of 500 (9.98 s; 50 FPS)."
+    }
+  ],
+  "screenshotCaptions": [
+    "Isaac Lab Kit render at the start of the checkpoint 499 evaluation rollout.",
+    "Go2 articulation during the early phase of the independently evaluated rollout.",
+    "Mid-rollout Isaac Lab state; the source is a rendered simulation frame.",
+    "Later policy rollout frame recorded by the headless Kit visualizer.",
+    "Final captured simulation state after 120 policy steps.",
+    "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 10 of 500 (0.20 s; 50 FPS).",
+    "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 125 of 500 (2.50 s; 50 FPS).",
+    "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 250 of 500 (5.00 s; 50 FPS).",
+    "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 375 of 500 (7.50 s; 50 FPS).",
+    "Native Isaac Sim 6.2 / Isaac Lab 28 Kit render from the seed507 Go2 policy playback at frame 499 of 500 (9.98 s; 50 FPS)."
+  ],
+  "charts": [
+    "media/charts/ppo-success-rate.png",
+    "media/charts/ppo-training-loss.png",
+    "media/charts/ppo-training-reward.png",
+    "media/charts/rollout-joint-positions.png",
+    "media/charts/rollout-root-trajectory.png",
+    "media/charts/rollout-velocity-tracking.png"
+  ],
+  "sourceCodePath": "src/evaluate_policy.py",
+  "documentationPath": "README.md",
+  "technicalNotesPath": "technical-notes.md",
+  "reproductionPath": "reproduction.md",
+  "status": "Completed",
+  "executionMode": "Open-source Reproduction / Training from Scratch / Simulation",
+  "attribution": "Isaac Lab Unitree Go2 velocity task and RSL-RL PPO; see sources.md. The Nucleus Go2 USD is runtime-loaded and not redistributed.",
+  "originalRepository": "https://github.com/isaac-sim/IsaacLab",
+  "license": "Isaac Lab source BSD-3-Clause; Isaac Sim and Go2 asset terms apply. Go2 USD/meshes omitted because redistribution terms were not verified.",
+  "environment": {
+    "execution": "GMU workstation",
+    "device": "RTX 5090 via cuda:0",
+    "versions": [
+      "Ubuntu 24.04.5",
+      "Python 3.12.16",
+      "Isaac Sim 6.2.0.0",
+      "Isaac Lab 28.0.0",
+      "Isaac Lab Tasks 25.2.0",
+      "RSL-RL 5.5.1",
+      "PyTorch 2.11.0+cu130"
+    ],
+    "gpu": "NVIDIA GeForce RTX 5090 for 2026-12-14 PPO runs"
+  },
+  "limitations": "One bounded training seed and a single short evaluation seed. Training success_rate ended at zero; no multi-seed robustness or predefined gait acceptance evaluation was completed. Reward improvement alone does not establish successful locomotion. Demo is rendered Kit output assembled at 8 fps from 50 Hz simulation samples (6.25× slow playback). Go2 USD geometry is not redistributed. The 2026-12-14 guarded seed43 run also produced 0/32 environments meeting the declared velocity, posture and no-termination screen. The 84.4% held-out pass rate is limited to the specific flat-ground, low-speed command distribution and 10 s simulations; it is not evidence of rough-terrain robustness or real-robot transfer. The seed507 video is a 10-second rollout and demonstrates playback only; it is not an additional measured locomotion evaluation.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json",
+  "queuedVideoCapture": {
+    "run": "runs/play-go2-low-speed-seed507-video-retry5-20261214",
+    "status": "completed_and_validated",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "video": "runs/play-go2-low-speed-seed507-video-retry5-20261214/output/videos/play/clip_0000.mp4",
+    "codec": "H.264",
+    "resolution": "1280x720",
+    "fps": 50,
+    "durationSeconds": 10,
+    "decodedFrames": 500,
+    "curatedDemo": "media/demo-seed507-native-kit.mp4",
+    "curatedFrameCount": 499,
+    "startupFrameTrimmed": true
+  },
+  "videoAttempts": {
+    "retry1": "failed before Isaac startup: --headless no longer accepted",
+    "retry2": "failed before Isaac startup: Hydra received configuration overrides; replaced with project-specific play/record entrypoint",
+    "retry3": "failed during run_playback: custom CLI parser omitted the real_time attribute required by Isaac Lab; tiny MP4 is invalid and preserved remotely.",
+    "retry4": "Failed after passing the GPU idle gate: the detached watcher pre-created the recorder output directory, and the recorder correctly refused to overwrite it. This run is preserved.",
+    "retry5": "Corrected watcher leaves the video output directory absent for the recorder; detached retry is waiting for the RTX 5090 idle gate."
+  },
+  "nextAction": "Optional extension: evaluate higher command speeds or uneven terrain; current acceptance is limited to the documented low-speed flat-ground setup.",
+  "additionalDemos": [
+    {
+      "path": "runs/play-go2-low-speed-seed507-video-retry5-20261214/output/videos/play/clip_0000.mp4",
+      "description": "Raw 10 s native Isaac Kit H.264 rollout, 1280x720 at 50 FPS. Curated demo removes only the first black startup frame.",
+      "metrics": "runs/play-go2-low-speed-seed507-video-retry5-20261214/metrics.json"
+    }
+  ],
+  "screenshotCount": 10,
+  "videoCount": 2,
+  "transferVerification": "results/seed507-transfer-verification.json",
+  "blockers": []
+}

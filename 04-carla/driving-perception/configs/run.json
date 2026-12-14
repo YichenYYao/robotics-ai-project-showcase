@@ -1,0 +1,4 @@
+{
+  "carla": {"version":"0.9.15","map":"Town10HD_Opt","rpc_port":2288,"traffic_manager_port":8088,"seconds":12,"sample_rate_hz":20,"camera":{"width":1280,"height":720,"fov_deg":105},"traffic_actors":10,"gpu_index":1},
+  "perception": {"model":"YOLO11n pretrained COCO checkpoint","tracker":"ByteTrack","confidence_threshold":0.18,"image_size":640,"inference_gpu_index":1}
+}

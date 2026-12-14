@@ -1,0 +1,263 @@
+{
+  "experiment": "ACT PushT fixed-initial-state action-horizon evaluation",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "trainingSteps": 5000,
+  "trainingLearningRate": 2e-06,
+  "task": "PushT-v0",
+  "device": "CPU; local computer; CUDA disabled",
+  "seedArgument": 2027,
+  "config": "configs/action-horizon-fixed-states-20261213.json",
+  "reproductionScript": "src/eval_act_action_horizon_fixed_states_20261213.sh",
+  "episodesPerCondition": 5,
+  "initialStates": [
+    [
+      154.0,
+      185.0,
+      324.2071557027157,
+      453.93433290285304,
+      0.0
+    ],
+    [
+      273.0,
+      178.0,
+      330.25682666631496,
+      191.1311710614047,
+      0.0
+    ],
+    [
+      344.0,
+      378.0,
+      253.68374084423704,
+      356.5979720380462,
+      0.0
+    ],
+    [
+      298.0,
+      118.0,
+      237.70169037333363,
+      338.35750639676456,
+      0.0
+    ],
+    [
+      296.0,
+      61.0,
+      127.9136988825194,
+      271.71926124272454,
+      0.0
+    ]
+  ],
+  "stateOrder": [
+    "agent_x",
+    "agent_y",
+    "block_x",
+    "block_y",
+    "block_angle"
+  ],
+  "positionUnits": "PushT environment coordinates (pixels)",
+  "angleUnits": "radians",
+  "conditions": {
+    "100": {
+      "episodes": 5,
+      "successes": 0,
+      "successRate": 0.0,
+      "meanCumulativeReward": 68.9462716205039,
+      "stdCumulativeReward": 46.19409654248809,
+      "meanMaximumCoverage": 0.5889022506345664,
+      "stdMaximumCoverage": 0.42085283655777694,
+      "evalSeconds": 7.2272255420684814,
+      "perEpisode": [
+        {
+          "episode": 0,
+          "stateIndex": 0,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_0.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 1,
+          "stateIndex": 1,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 106.31813458109433,
+          "maximumCoverageReward": 0.7862872854274552,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_1.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 2,
+          "stateIndex": 2,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 105.51529931576178,
+          "maximumCoverageReward": 0.9650675431238759,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_2.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 3,
+          "stateIndex": 3,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 89.20381668117093,
+          "maximumCoverageReward": 0.8974798235920658,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_3.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 4,
+          "stateIndex": 4,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 43.69410752449237,
+          "maximumCoverageReward": 0.2956766010294349,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_4.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        }
+      ],
+      "resetAssertions": 10,
+      "allRequestedStatesAsserted": true
+    },
+    "25": {
+      "episodes": 5,
+      "successes": 2,
+      "successRate": 0.4,
+      "meanCumulativeReward": 87.6581357481853,
+      "stdCumulativeReward": 64.65076664175857,
+      "meanMaximumCoverage": 0.7938658186391894,
+      "stdMaximumCoverage": 0.4438891417731468,
+      "evalSeconds": 6.541113615036011,
+      "perEpisode": [
+        {
+          "episode": 0,
+          "stateIndex": 0,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_0.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 1,
+          "stateIndex": 1,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 50.78682640980775,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_1.mp4",
+          "videoFrames": 110,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 2,
+          "stateIndex": 2,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 153.13266449952005,
+          "maximumCoverageReward": 0.9929238474391365,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_2.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 3,
+          "stateIndex": 3,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 88.50817416257607,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_3.mp4",
+          "videoFrames": 191,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        },
+        {
+          "episode": 4,
+          "stateIndex": 4,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 145.86301366902265,
+          "maximumCoverageReward": 0.9764052457568102,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_4.mp4",
+          "videoFrames": 300,
+          "codecTag": "h264",
+          "fps": 10.0,
+          "resolution": "384x384"
+        }
+      ],
+      "resetAssertions": 10,
+      "allRequestedStatesAsserted": true
+    }
+  },
+  "pairingAudit": {
+    "pairs": [
+      {
+        "stateIndex": 0,
+        "initialFrameMAE": 0.029676649305555556,
+        "visuallyMatched": true,
+        "pixelExact": false
+      },
+      {
+        "stateIndex": 1,
+        "initialFrameMAE": 0.8030056423611112,
+        "visuallyMatched": false,
+        "pixelExact": false
+      },
+      {
+        "stateIndex": 2,
+        "initialFrameMAE": 0.8515896267361112,
+        "visuallyMatched": false,
+        "pixelExact": false
+      },
+      {
+        "stateIndex": 3,
+        "initialFrameMAE": 0.8226205331307871,
+        "visuallyMatched": false,
+        "pixelExact": false
+      },
+      {
+        "stateIndex": 4,
+        "initialFrameMAE": 0.8314005533854166,
+        "visuallyMatched": false,
+        "pixelExact": false
+      }
+    ],
+    "visuallyMatchedPairs": 1,
+    "pixelExactPairs": 0,
+    "conclusion": "All five requested state vectors were asserted twice per episode in both runs; matching simulator states provide the controlled reset condition. First-frame MAE is retained to quantify video-encoding differences."
+  },
+  "videoValidation": {
+    "files": 10,
+    "fullyDecoded": 10,
+    "codec": "H.264",
+    "expectedFPS": 10,
+    "expectedResolution": "384x384"
+  },
+  "notes": "These are five fixed simulator initial states repeated across two inference action horizons. Reset wrapper asserted the requested state twice per episode. This small deterministic state set is an exploratory result, not a broad generalization estimate."
+}

@@ -1,0 +1,126 @@
+{
+  "id": "multi-agent-collaboration",
+  "category": "09-ai-agents-rag",
+  "title": "Multi-Agent Collaboration for Robotics Evidence Review",
+  "subtitle": "CPU-only Researcher → Robotics Engineer → Reviewer with deterministic fallback",
+  "shortDescription": "Three Qwen role agents review a 40-episode ACT evaluation; a Python gate catches bad reviewer text and preserves a grounded decision.",
+  "description": "A LangGraph pipeline uses one cached Qwen2.5-0.5B-Instruct checkpoint with three role prompts to examine a real ACT PushT evaluation. Numeric evidence is checked in Python. The small-model reviewer failed its text-grounding gate, so a labeled rule-based fallback produced the final status while preserving the raw model response.",
+  "technicalObjectives": [
+    "Pass a fixed evidence task through three role prompts with traceable messages.",
+    "Use bounded local tools to compute and verify key evaluation metrics.",
+    "Detect reviewer text that confuses pooled and per-seed evidence and fall back visibly."
+  ],
+  "techStack": [
+    "Python 3.12.16",
+    "PyTorch 2.15.0+cpu",
+    "Transformers 4.57.6",
+    "LangGraph 1.2.25",
+    "Qwen2.5-0.5B-Instruct"
+  ],
+  "implementation": "A three-node LangGraph workflow reads fixed JSON evidence, computes weighted metrics, invokes three advisory role prompts, validates numeric totals and role text, and applies an explicit rule-based review fallback when the LLM text gate fails.",
+  "experimentalSetup": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "CPU",
+    "cuda_visible": false,
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "langgraph": "1.2.25",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu_threads": 4,
+    "wall_seconds": 21.020272731781006
+  },
+  "results": "Across 40 ACT evaluation episodes, 1 succeeded (2.5%). Six numeric checks passed. The LLM reviewer text gate failed in the canonical run and the labeled fallback passed the overall gate, retaining the correct In Progress recommendation.",
+  "metrics": {
+    "roleCount": 3,
+    "toolCallCount": 5,
+    "heldOutEpisodes": 40,
+    "successes": 1,
+    "successRatePercent": 2.5,
+    "meanSumReward": 41.44080087033458,
+    "meanMaximumReward": 0.4221970121303288,
+    "numericValidationPassed": true,
+    "roleTextGatePassed": false,
+    "safeFallbackApplied": true,
+    "workflowValidationPassed": true,
+    "canonicalRunId": "agent-collaboration-run-04",
+    "wallSeconds": 21.020272731781006
+  },
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-agent-workflow.png",
+      "webp": "media/screenshots/01-agent-workflow.webp",
+      "thumbnail": "media/thumbnails/01-agent-workflow.webp",
+      "caption": "Executed three-role LangGraph sequence and the bounded Python tools."
+    },
+    {
+      "png": "media/screenshots/02-heldout-evidence.png",
+      "webp": "media/screenshots/02-heldout-evidence.webp",
+      "thumbnail": "media/thumbnails/02-heldout-evidence.webp",
+      "caption": "Observed ACT success counts by seed from five actual eight-episode evaluations."
+    },
+    {
+      "png": "media/screenshots/03-agent-messages.png",
+      "webp": "media/screenshots/03-agent-messages.webp",
+      "thumbnail": "media/thumbnails/03-agent-messages.webp",
+      "caption": "Verbatim Qwen role messages, including the reviewer text error."
+    },
+    {
+      "png": "media/screenshots/04-validator-results.png",
+      "webp": "media/screenshots/04-validator-results.webp",
+      "thumbnail": "media/thumbnails/04-validator-results.webp",
+      "caption": "Six numeric checks passed; the LLM text gate failed and the explicit rule fallback applied."
+    },
+    {
+      "png": "media/screenshots/05-runtime-provenance.png",
+      "webp": "media/screenshots/05-runtime-provenance.webp",
+      "thumbnail": "media/thumbnails/05-runtime-provenance.webp",
+      "caption": "Cached model revision and CPU-only software/runtime details from the workstation run."
+    }
+  ],
+  "screenshotCaptions": [
+    "Executed three-role LangGraph sequence and the bounded Python tools.",
+    "Observed ACT success counts by seed from five actual eight-episode evaluations.",
+    "Verbatim Qwen role messages, including the reviewer text error.",
+    "Six numeric checks passed; the LLM text gate failed and the explicit rule fallback applied.",
+    "Cached model revision and CPU-only software/runtime details from the workstation run."
+  ],
+  "charts": [
+    "media/charts/success-by-seed.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md",
+  "status": "Completed",
+  "executionMode": [
+    "Custom Implementation",
+    "Pretrained Model Inference"
+  ],
+  "attribution": "Qwen2.5-0.5B-Instruct is pretrained; the workflow was authored for this fixed review task. No model weights are included.",
+  "originalRepository": "https://github.com/langchain-ai/langgraph",
+  "license": "Project code and generated analysis: MIT; Qwen model: Apache-2.0; LangGraph: MIT.",
+  "environment": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "device": "CPU",
+    "cuda_visible": false,
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "langgraph": "1.2.25",
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "cpu_threads": 4,
+    "wall_seconds": 21.020272731781006
+  },
+  "limitations": [
+    "All three LLM roles share one 0.5B model; prompts do not create independent models.",
+    "The reviewer failed text grounding and required a deterministic fallback.",
+    "Text gate is task-specific, not a general fact checker.",
+    "One fixed evidence-review task does not establish general agent reliability.",
+    "Video is a 15-second H.264 evidence montage, not a live agent or simulator recording."
+  ]
+}

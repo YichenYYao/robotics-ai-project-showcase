@@ -1,0 +1,11 @@
+{
+  "runtime": "Python 3.11.18",
+  "execution": "Local Ubuntu 24.04.5 LTS",
+  "device": "Intel Core i7-13650HX CPU",
+  "direct_dependencies": [
+    "torch==2.11.0",
+    "transformers==5.26.0",
+    "scikit-learn==1.9.1",
+    "numpy==2.4.6"
+  ]
+}

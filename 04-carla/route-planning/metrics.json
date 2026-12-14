@@ -1,0 +1,63 @@
+{
+  "selectedRun": "runs/route-astar-02/metrics.json",
+  "algorithm": "A* over a directed CARLA driving-waypoint graph with 2 m edge spacing",
+  "map": "Town10HD_Opt",
+  "result": {
+    "routeReached": true,
+    "plannedRouteLengthM": 67.18473688624492,
+    "actualTravelDistanceM": 58.81975854109317,
+    "finalGoalDistanceM": 3.797570945306624,
+    "goalToleranceM": 4.0,
+    "collisionEvents": 0,
+    "meanSpeedMps": 4.79528203838679,
+    "frames": 246,
+    "sampleRateHz": 20,
+    "simulationSeconds": 12.3,
+    "expandedWaypointNodes": 60,
+    "plannedWaypoints": 34,
+    "meanDistanceToLaneCenterM": 0.6373951954037289,
+    "maximumDistanceToLaneCenterM": 2.570195978281573,
+    "coordinateConvention": {
+      "position": "CARLA map world coordinates, x/y/z metres",
+      "yaw": "degrees",
+      "time": "seconds",
+      "speed": "metres per second",
+      "controls": "normalized throttle/brake/steering commands"
+    },
+    "routeData": {
+      "plannedWaypoints": "runs/route-astar-02/planned-waypoints.csv",
+      "vehicleTrajectory": "runs/route-astar-02/trajectory.csv",
+      "cameraVideo": "media/demo.mp4"
+    }
+  },
+  "iterationHistory": [
+    {
+      "run": "runs/route-astar-01/metrics.json",
+      "routeReached": false,
+      "plannedRouteLengthM": 1080.0015361664211,
+      "actualTravelDistanceM": 166.36963849481984,
+      "finalGoalDistanceM": 106.41430678449102,
+      "collisionEvents": 0,
+      "lesson": "The first geometrically distant spawn pair produced a 1.08 km map route; a maximum of 45 s was not enough to finish. The run was retained and the candidate-pair selection was changed."
+    },
+    {
+      "run": "runs/route-astar-02/metrics.json",
+      "routeReached": true,
+      "plannedRouteLengthM": 67.18473688624492,
+      "actualTravelDistanceM": 58.81975854109317,
+      "finalGoalDistanceM": 3.797570945306624,
+      "collisionEvents": 0,
+      "lesson": "A shorter directed route completed within the 4 m goal tolerance without a collision event."
+    }
+  ],
+  "sourceFiles": [
+    "runs/route-astar-02/metrics.json",
+    "runs/route-astar-02/trajectory.csv",
+    "runs/route-astar-02/planned-waypoints.csv"
+  ],
+  "limitations": [
+    "Single Town10HD_Opt run with no dynamic traffic participants.",
+    "The waypoint graph comes from the CARLA map API; this run does not build a map from sensors.",
+    "Simulation-only result; no real vehicle validation."
+  ]
+}

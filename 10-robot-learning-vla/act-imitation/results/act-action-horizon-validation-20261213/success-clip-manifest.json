@@ -1,0 +1,177 @@
+{
+  "project": "ACT PushT action horizon validation",
+  "clips": [
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1011-episode-02.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1011",
+      "seed_argument": 1011,
+      "episode_index": 2,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1011-episode-04.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1011",
+      "seed_argument": 1011,
+      "episode_index": 4,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1012-episode-01.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1012",
+      "seed_argument": 1012,
+      "episode_index": 1,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1012-episode-03.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1012",
+      "seed_argument": 1012,
+      "episode_index": 3,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1013-episode-00.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1013",
+      "seed_argument": 1013,
+      "episode_index": 0,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1013-episode-02.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1013",
+      "seed_argument": 1013,
+      "episode_index": 2,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1014-episode-01.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1014",
+      "seed_argument": 1014,
+      "episode_index": 1,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1015-episode-00.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1015-validation2",
+      "seed_argument": 1015,
+      "episode_index": 0,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1018-episode-04.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1018-validation2",
+      "seed_argument": 1018,
+      "episode_index": 4,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1019-episode-03.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1019-validation3",
+      "seed_argument": 1019,
+      "episode_index": 3,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1020-episode-02.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1020-validation3",
+      "seed_argument": 1020,
+      "episode_index": 2,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1021-episode-01.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1021-validation3",
+      "seed_argument": 1021,
+      "episode_index": 1,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    },
+    {
+      "path": "media/success-clips/action-horizon-25/seed-1022-episode-00.mp4",
+      "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1022-validation3",
+      "seed_argument": 1022,
+      "episode_index": 0,
+      "success": true,
+      "source": "Actual LeRobot PushT-v0 CPU evaluation video",
+      "codec": "H.264",
+      "frame_rate_fps": 10,
+      "resolution": "384x384",
+      "speed_changed": false
+    }
+  ],
+  "demo": {
+    "path": "media/demo-action-horizon-25-successes.mp4",
+    "description": "Five actual successful episodes from independent held-out seed groups concatenated in seed order. No speed change or synthetic actions.",
+    "sourceClips": [
+      "media/success-clips/action-horizon-25/seed-1011-episode-04.mp4",
+      "media/success-clips/action-horizon-25/seed-1012-episode-03.mp4",
+      "media/success-clips/action-horizon-25/seed-1013-episode-02.mp4",
+      "media/success-clips/action-horizon-25/seed-1014-episode-01.mp4",
+      "media/success-clips/action-horizon-25/seed-1015-episode-00.mp4"
+    ],
+    "codec": "h264",
+    "frameRateFps": 10.0,
+    "frameCount": 480,
+    "durationSeconds": 48.0,
+    "verifiedDecoded": true
+  }
+}

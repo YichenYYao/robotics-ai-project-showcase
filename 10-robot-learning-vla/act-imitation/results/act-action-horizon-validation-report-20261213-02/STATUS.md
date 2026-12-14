@@ -1,0 +1,1 @@
+Empty intermediate aggregate directory from the second assembly attempt. Complete aggregate evidence is in `../act-action-horizon-validation-report-20261213-03/`. Preserved; not indexed as a deliverable.

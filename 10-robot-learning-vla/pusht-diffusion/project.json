@@ -1,0 +1,124 @@
+{
+  "id": "pusht-diffusion",
+  "category": "10-robot-learning-vla",
+  "title": "LeRobot PushT Diffusion Policy",
+  "subtitle": "Pretrained Model Inference / Simulation",
+  "shortDescription": "The released checkpoint succeeded on 5 of 8 rollout seeds. Mean cumulative reward was 104.52 and mean maximum reward was 0.9920.",
+  "description": "The released pixel-based Diffusion Policy was evaluated in gym-pusht using LeRobot. Image observations and agent state condition the model, which predicts a sequence of actions. The 1080p demo combines two successful simulator recordings in order at the original 10 fps.",
+  "technicalObjectives": [
+    "The released checkpoint succeeded on 5 of 8 rollout seeds. Mean cumulative reward was 104.52 and mean maximum reward was 0.9920."
+  ],
+  "techStack": [
+    "LeRobot 0.4.4",
+    "gym-pusht 0.1.8",
+    "PyTorch 2.10.0 (CUDA 12.8)",
+    "Transformers 4.57.6"
+  ],
+  "implementation": "The released pixel-based Diffusion Policy was evaluated in gym-pusht using LeRobot. Image observations and agent state condition the model, which predicts a sequence of actions. The 1080p demo combines two successful simulator recordings in order at the original 10 fps.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "LeRobot 0.4.4",
+      "gym-pusht 0.1.8",
+      "PyTorch 2.10.0 (CUDA 12.8)",
+      "Transformers 4.57.6"
+    ]
+  },
+  "results": "The released checkpoint succeeded on 5 of 8 rollout seeds. Mean cumulative reward was 104.52 and mean maximum reward was 0.9920.",
+  "metrics": {
+    "avg_sum_reward": 104.52189894462705,
+    "avg_max_reward": 0.9920215291648149,
+    "pc_success": 62.5,
+    "n_episodes": 8,
+    "eval_s": 82.58970856666565,
+    "eval_ep_s": 10.323713630437851,
+    "successes": 5
+  },
+  "metricsPath": "metrics.json",
+  "rawResult": "runs/gmu-02/eval/eval_info.json",
+  "coverImage": "media/screenshots/episode-2-frame-006.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/episode-2-frame-006.png",
+      "webp": "media/screenshots/episode-2-frame-006.webp",
+      "thumbnail": "media/thumbnails/episode-2-frame-006.webp",
+      "caption": "Successful rollout 2 at its early stage."
+    },
+    {
+      "png": "media/screenshots/episode-2-frame-052.png",
+      "webp": "media/screenshots/episode-2-frame-052.webp",
+      "thumbnail": "media/thumbnails/episode-2-frame-052.webp",
+      "caption": "Successful rollout 2 at its middle stage."
+    },
+    {
+      "png": "media/screenshots/episode-2-frame-098.png",
+      "webp": "media/screenshots/episode-2-frame-098.webp",
+      "thumbnail": "media/thumbnails/episode-2-frame-098.webp",
+      "caption": "Successful rollout 2 at its late stage."
+    },
+    {
+      "png": "media/screenshots/episode-3-frame-008.png",
+      "webp": "media/screenshots/episode-3-frame-008.webp",
+      "thumbnail": "media/thumbnails/episode-3-frame-008.webp",
+      "caption": "Successful rollout 3 at its early stage."
+    },
+    {
+      "png": "media/screenshots/episode-3-frame-064.png",
+      "webp": "media/screenshots/episode-3-frame-064.webp",
+      "thumbnail": "media/thumbnails/episode-3-frame-064.webp",
+      "caption": "Successful rollout 3 at its middle stage."
+    },
+    {
+      "png": "media/screenshots/episode-3-frame-121.png",
+      "webp": "media/screenshots/episode-3-frame-121.webp",
+      "thumbnail": "media/thumbnails/episode-3-frame-121.webp",
+      "caption": "Successful rollout 3 at its late stage."
+    },
+    {
+      "png": "media/screenshots/public-demo-trajectory.png",
+      "webp": "media/screenshots/public-demo-trajectory.webp",
+      "thumbnail": "media/thumbnails/public-demo-trajectory.webp",
+      "caption": "Public dataset episode 0 shows the recorded agent state and action targets."
+    }
+  ],
+  "screenshotCaptions": [
+    "Successful rollout 2 at its early stage.",
+    "Successful rollout 2 at its middle stage.",
+    "Successful rollout 2 at its late stage.",
+    "Successful rollout 3 at its early stage.",
+    "Successful rollout 3 at its middle stage.",
+    "Successful rollout 3 at its late stage.",
+    "Public dataset episode 0 shows the recorded agent state and action targets."
+  ],
+  "charts": [
+    "media/charts/public-demo-trajectory.png"
+  ],
+  "sourceCodePath": "src/run.sh",
+  "documentationPath": "README.md",
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md",
+  "status": "Completed",
+  "executionMode": "Pretrained Model Inference / Simulation",
+  "attribution": "See sources.md",
+  "originalRepository": "https://github.com/huggingface/lerobot",
+  "license": "Apache-2.0",
+  "environment": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "LeRobot 0.4.4",
+      "gym-pusht 0.1.8",
+      "PyTorch 2.10.0 (CUDA 12.8)",
+      "Transformers 4.57.6"
+    ]
+  },
+  "limitations": "Eight simulator episodes with one released checkpoint. The edited demo shows two successes while the original videos and metrics retain all outcomes. We evaluated the public checkpoint.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

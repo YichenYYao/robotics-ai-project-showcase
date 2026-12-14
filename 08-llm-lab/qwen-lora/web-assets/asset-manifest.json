@@ -1,0 +1,160 @@
+{
+  "projectName": "Qwen LoRA for Robot Command Labels",
+  "projectId": "qwen-lora",
+  "category": "08-llm-lab",
+  "status": "Completed",
+  "executionMode": "Fine-tuning",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0",
+      "peft==0.22.0",
+      "accelerate==1.16.0",
+      "safetensors==0.8.0"
+    ]
+  },
+  "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Qwen checkpoint and PEFT Apache-2.0",
+  "verified": true,
+  "coordinateFrame": null,
+  "units": {
+    "optimizer_step": "step",
+    "loss": "cross entropy as logged"
+  },
+  "samplingRateHz": null,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": null,
+  "knownLimitations": "The exported fine-tuning sample contains prompts, outputs, training loss and held-out evaluation; no logits or full token traces were recorded.",
+  "files": [
+    {
+      "path": "screenshots/01-exact-match.webp",
+      "type": "webp",
+      "purpose": "Exact matches rise from four to six on the same held-out set.",
+      "size_bytes": 24528,
+      "sha256": "3649f775d18fe4a8a5cdf6d064a3fdaab66022b73109a58dc2169d323bbb719f"
+    },
+    {
+      "path": "screenshots/thumbnails/01-exact-match.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4022,
+      "sha256": "3d70fcaee8e43e70046b5a649c6dcecabfaf4dfb69ade658d23b11a89ad3b01e"
+    },
+    {
+      "path": "screenshots/02-training-loss.webp",
+      "type": "webp",
+      "purpose": "The logarithmic plot shows all 24 training losses.",
+      "size_bytes": 36084,
+      "sha256": "a98c6010cc7a5584dc82d6ced6a6b1cac08531bc76602569568a7077edc071de"
+    },
+    {
+      "path": "screenshots/thumbnails/02-training-loss.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5252,
+      "sha256": "aadd092583baa1f356220d5e72d5a8322d6d3d2613a47a0b55369d151bb3a9d8"
+    },
+    {
+      "path": "screenshots/03-navigate.webp",
+      "type": "webp",
+      "purpose": "Both navigation labels change to the expected label.",
+      "size_bytes": 31984,
+      "sha256": "d1e04d4cd879a29caec593c25f9be0babd2e89b40fa3d40918c99c7fba940633"
+    },
+    {
+      "path": "screenshots/thumbnails/03-navigate.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4624,
+      "sha256": "c22115b39e3e69cbb2f08643b6304ec1718600a146cc4841cdcc990cb7ea79aa"
+    },
+    {
+      "path": "screenshots/04-inspect.webp",
+      "type": "webp",
+      "purpose": "The two inspection predictions match in both model configurations.",
+      "size_bytes": 32124,
+      "sha256": "c18966db515ce6647e417fa7fd798966d3083a066a01050a0b14b773988cccd8"
+    },
+    {
+      "path": "screenshots/thumbnails/04-inspect.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4664,
+      "sha256": "245573ba8256823e7eada733ad88b838c5d5506335ee31b34c061b585e526a9f"
+    },
+    {
+      "path": "screenshots/05-stop.webp",
+      "type": "webp",
+      "purpose": "The two stop predictions match in both model configurations.",
+      "size_bytes": 31350,
+      "sha256": "7ef0184e2837a1f726a8ebd0f56b761580cb03edc8edcaf9209c65bd3d23aa56"
+    },
+    {
+      "path": "screenshots/thumbnails/05-stop.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4394,
+      "sha256": "4d684dae6afecd66cd17c1a7f0d5384bb7bba1a3f760ca3c6b9230fcc6f61adc"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 558972,
+      "sha256": "d21846104f5ac5b7ae50717e59aba83845c0c451fbaf3a9b449c4bb0a58cb82c"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 164,
+      "sha256": "e054578ca4d7dda84cd1c810b4de4ff13a70fb0fc7d9679da82b8b8b5aef67e8"
+    },
+    {
+      "path": "trajectories/results/experiment.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 4336,
+      "sha256": "2402b5c5d94b457ee7bd799fb72d38a8bd7d9fa2f97c5532bc67b208a76613c4"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 7041,
+      "sha256": "37aa1f9c8e28334b44eb5cb6a3380356c05ce46d02bd3381f91f978a457f6fa4"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 1511,
+      "sha256": "15212a9812e21e67d8fb1e99a9db7c58cdcf161f539098cb6f8be69751a92e6f"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 359,
+      "sha256": "c3e1f51dc154843820eef599d0195bda8217647fd60411942c9dc1d80793513c"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 4037,
+      "sha256": "c868b443162c388d5b89393223871d60823649fa8e09eaad13984afb0cc03c3c"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 331,
+      "sha256": "e9a32b704cc6f454d64a5b1e80f6b1f51442292dc6e3bf4937ee26636618ba4c"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "experiment": "ACT full-data 5,000-step fine-tune seed58 evaluated on the previously used five-seed block",
+  "dataset": {
+    "repo": "lerobot/pusht",
+    "revision": "v3.0",
+    "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9"
+  },
+  "training": {
+    "checkpoint": "100,000-step base checkpoint",
+    "steps": 5000,
+    "training_seed": 58,
+    "device": "local NVIDIA GeForce RTX 4060 Laptop GPU",
+    "batch_size": 2,
+    "augmentations": "ColorJitter: brightness, contrast, saturation, hue",
+    "final_logged_loss": null
+  },
+  "evaluation": {
+    "environment": "Gym-PushT PushT-v0",
+    "device": "local NVIDIA GeForce RTX 4060 Laptop GPU",
+    "action_horizon": 25,
+    "environment_seeds": [
+      20261224,
+      20261225,
+      20261226,
+      20261227,
+      20261228
+    ],
+    "episodes_per_seed": 5,
+    "same_seed_arguments": true,
+    "initial_states_proven_paired": false,
+    "success_definition": "Gym-PushT environment-reported terminal success"
+  },
+  "models": {
+    "seed53": {
+      "episodes": 25,
+      "successes": 2,
+      "success_rate": 0.08,
+      "mean_return": 122.11003430192208,
+      "mean_maximum_normalized_coverage": 0.780671430681991,
+      "by_environment_seed": [
+        {
+          "environment_seed": 20261224,
+          "episodes": 5,
+          "successes": 1,
+          "mean_return": 78.27076941019352,
+          "mean_maximum_normalized_coverage": 0.6655204077181197
+        },
+        {
+          "environment_seed": 20261225,
+          "episodes": 5,
+          "successes": 0,
+          "mean_return": 110.99030965790237,
+          "mean_maximum_normalized_coverage": 0.6651771633453798
+        },
+        {
+          "environment_seed": 20261226,
+          "episodes": 5,
+          "successes": 0,
+          "mean_return": 127.40286998456172,
+          "mean_maximum_normalized_coverage": 0.8285410909407145
+        },
+        {
+          "environment_seed": 20261227,
+          "episodes": 5,
+          "successes": 0,
+          "mean_return": 146.76751048917396,
+          "mean_maximum_normalized_coverage": 0.8639318274919426
+        },
+        {
+          "environment_seed": 20261228,
+          "episodes": 5,
+          "successes": 1,
+          "mean_return": 147.11871196777884,
+          "mean_maximum_normalized_coverage": 0.880186663913798
+        }
+      ]
+    },
+    "seed57": {
+      "episodes": 25,
+      "successes": 9,
+      "success_rate": 0.36,
+      "mean_return": 82.85967395795197,
+      "mean_maximum_normalized_coverage": 0.7171243979730798,
+      "by_environment_seed": [
+        {
+          "environment_seed": 20261224,
+          "episodes": 5,
+          "successes": 1,
+          "mean_return": 79.81778121165505,
+          "mean_maximum_normalized_coverage": 0.6941639512177434
+        },
+        {
+          "environment_seed": 20261225,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 78.20312922835484,
+          "mean_maximum_normalized_coverage": 0.7017392619740532
+        },
+        {
+          "environment_seed": 20261226,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 86.3859654778961,
+          "mean_maximum_normalized_coverage": 0.777569466917736
+        },
+        {
+          "environment_seed": 20261227,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 69.63415197232511,
+          "mean_maximum_normalized_coverage": 0.664978546803758
+        },
+        {
+          "environment_seed": 20261228,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 100.25734189952875,
+          "mean_maximum_normalized_coverage": 0.7471707629521085
+        }
+      ]
+    },
+    "seed58": {
+      "episodes": 25,
+      "successes": 8,
+      "success_rate": 0.32,
+      "mean_return": 70.52929878343232,
+      "mean_maximum_normalized_coverage": 0.8226910883661334,
+      "by_environment_seed": [
+        {
+          "environment_seed": 20261224,
+          "episodes": 5,
+          "successes": 0,
+          "mean_return": 85.2947514184279,
+          "mean_maximum_normalized_coverage": 0.7375131143026228
+        },
+        {
+          "environment_seed": 20261225,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 63.29427069753908,
+          "mean_maximum_normalized_coverage": 0.8190734680146644
+        },
+        {
+          "environment_seed": 20261226,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 72.0828827564447,
+          "mean_maximum_normalized_coverage": 0.8703345876791163
+        },
+        {
+          "environment_seed": 20261227,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 61.563400289552725,
+          "mean_maximum_normalized_coverage": 0.8400457679261348
+        },
+        {
+          "environment_seed": 20261228,
+          "episodes": 5,
+          "successes": 2,
+          "mean_return": 70.4111887551972,
+          "mean_maximum_normalized_coverage": 0.8464885039081287
+        }
+      ]
+    }
+  },
+  "interpretation": "Seed58 is a fresh 5,000-step fine-tune from the same 100k base as seed53, evaluated on the same environment seed arguments as seed53 and seed57. The seed arguments were held fixed; exact episode initial-state equivalence has not been asserted. The outcome is descriptive across 25 episodes and does not establish a causal effect of the training seed."
+}

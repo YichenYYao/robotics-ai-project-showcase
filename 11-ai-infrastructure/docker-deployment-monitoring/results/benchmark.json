@@ -1,0 +1,74 @@
+{
+  "condition": "CPU-only; batch size 1 per request; max_new_tokens=16; fixed prompt; first 3 sequential after warmup, next 2 in parallel",
+  "sequential": [
+    {
+      "model": "Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cpu",
+      "prompt_tokens": 13,
+      "generated_tokens": 16,
+      "latency_s": 1.5898,
+      "tokens_per_second": 10.064,
+      "text": " Collision count can be a useful metric in robotics navigation for several reasons:\n\n1.",
+      "request_id": 1,
+      "client_latency_s": 1.6087
+    },
+    {
+      "model": "Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cpu",
+      "prompt_tokens": 13,
+      "generated_tokens": 16,
+      "latency_s": 1.5444,
+      "tokens_per_second": 10.36,
+      "text": " Collision count can be a useful metric in robotics navigation for several reasons:\n\n1.",
+      "request_id": 2,
+      "client_latency_s": 1.5459
+    },
+    {
+      "model": "Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cpu",
+      "prompt_tokens": 13,
+      "generated_tokens": 16,
+      "latency_s": 1.6361,
+      "tokens_per_second": 9.779,
+      "text": " Collision count can be a useful metric in robotics navigation for several reasons:\n\n1.",
+      "request_id": 3,
+      "client_latency_s": 1.6374
+    }
+  ],
+  "concurrent_two": [
+    {
+      "model": "Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cpu",
+      "prompt_tokens": 13,
+      "generated_tokens": 16,
+      "latency_s": 3.3909,
+      "tokens_per_second": 4.718,
+      "text": " Collision count can be a useful metric in robotics navigation for several reasons:\n\n1.",
+      "request_id": 4,
+      "client_latency_s": 3.3934
+    },
+    {
+      "model": "Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "device": "cpu",
+      "prompt_tokens": 13,
+      "generated_tokens": 16,
+      "latency_s": 3.4207,
+      "tokens_per_second": 4.677,
+      "text": " Collision count can be a useful metric in robotics navigation for several reasons:\n\n1.",
+      "request_id": 5,
+      "client_latency_s": 3.4222
+    }
+  ],
+  "summary": {
+    "sequential_mean_tokens_per_second": 10.067666666666666,
+    "sequential_mean_latency_s": 1.5973333333333333,
+    "concurrent_mean_latency_s": 3.4078,
+    "total_requests": 5,
+    "concurrency": 2
+  }
+}

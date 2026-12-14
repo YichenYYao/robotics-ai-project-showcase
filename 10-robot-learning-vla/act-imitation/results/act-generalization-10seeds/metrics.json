@@ -1,0 +1,200 @@
+{
+  "projectId": "act-imitation",
+  "evaluation": "Ten simulator seeds, eight episodes per seed for each of two independently trained ACT checkpoints",
+  "dataset": "Gymnasium PushT-v0",
+  "evaluationSeeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009
+  ],
+  "trainingSeeds": {
+    "43": {
+      "trainingSeed": 43,
+      "episodes": 80,
+      "successes": 4,
+      "successRatePercent": 5.0,
+      "meanCumulativeReward": 30.389031049174882,
+      "meanMaximumCoverageReward": 0.3839820264625017,
+      "perEvaluationSeed": [
+        {
+          "seed": 1000,
+          "episodes": 8,
+          "successes": 1,
+          "meanCumulativeReward": 49.470902285396306,
+          "meanMaximumCoverageReward": 0.5297608941454113,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1001,
+          "episodes": 8,
+          "successes": 1,
+          "meanCumulativeReward": 39.89133002191066,
+          "meanMaximumCoverageReward": 0.5047554757540277,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1002,
+          "episodes": 8,
+          "successes": 1,
+          "meanCumulativeReward": 39.93108518254918,
+          "meanMaximumCoverageReward": 0.48243870021308666,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1003,
+          "episodes": 8,
+          "successes": 1,
+          "meanCumulativeReward": 24.87448238930943,
+          "meanMaximumCoverageReward": 0.39085085136908815,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1004,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 21.785254204749798,
+          "meanMaximumCoverageReward": 0.3154356955024501,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1005,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 25.22744965432899,
+          "meanMaximumCoverageReward": 0.3145100791883169,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1006,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 20.439856688689026,
+          "meanMaximumCoverageReward": 0.2901019431944492,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1007,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 19.528350813760063,
+          "meanMaximumCoverageReward": 0.3041015299491417,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1008,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 30.388519494159112,
+          "meanMaximumCoverageReward": 0.36236799599721276,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1009,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 32.35307975689633,
+          "meanMaximumCoverageReward": 0.34549709931183187,
+          "source": "new held-out simulator seed"
+        }
+      ]
+    },
+    "44": {
+      "trainingSeed": 44,
+      "episodes": 80,
+      "successes": 0,
+      "successRatePercent": 0.0,
+      "meanCumulativeReward": 50.68809251169024,
+      "meanMaximumCoverageReward": 0.5424054722551552,
+      "perEvaluationSeed": [
+        {
+          "seed": 1000,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 58.37581120729713,
+          "meanMaximumCoverageReward": 0.6572360784315031,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1001,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 52.29089884911787,
+          "meanMaximumCoverageReward": 0.6192698363384652,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1002,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 53.82954530994616,
+          "meanMaximumCoverageReward": 0.6103336295073719,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1003,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 55.5945713839907,
+          "meanMaximumCoverageReward": 0.5505859646191648,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1004,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 50.72884619306229,
+          "meanMaximumCoverageReward": 0.4642354860071637,
+          "source": "fixed-seed evaluation"
+        },
+        {
+          "seed": 1005,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 54.7950202257378,
+          "meanMaximumCoverageReward": 0.4978925402068817,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1006,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 48.7876874505971,
+          "meanMaximumCoverageReward": 0.5562102559321905,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1007,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 40.111938095891155,
+          "meanMaximumCoverageReward": 0.4885298252209235,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1008,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 47.7113641958245,
+          "meanMaximumCoverageReward": 0.4897661307372184,
+          "source": "new held-out simulator seed"
+        },
+        {
+          "seed": 1009,
+          "episodes": 8,
+          "successes": 0,
+          "meanCumulativeReward": 44.655242205437645,
+          "meanMaximumCoverageReward": 0.48999497555066784,
+          "source": "new held-out simulator seed"
+        }
+      ]
+    }
+  },
+  "interpretation": "The five new evaluation seeds (1005\u20131009) are held out from the preceding comparison. Results are reported separately and pooled only with the five earlier evaluation seeds for an 80-episode view. Neither partial reward nor coverage is equivalent to the environment success flag."
+}

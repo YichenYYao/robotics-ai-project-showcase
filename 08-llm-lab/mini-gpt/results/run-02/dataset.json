@@ -1,0 +1,11 @@
+{
+  "dataset": "Tiny Shakespeare",
+  "characters": 1115394,
+  "vocabulary_size": 65,
+  "split_sizes": {
+    "train": 892315,
+    "validation": 111539,
+    "test": 111540
+  },
+  "split_policy": "ordered contiguous 80/10/10; no shuffling before split"
+}

@@ -1,0 +1,190 @@
+{
+  "id": "synthetic-data",
+  "category": "03-isaac-sim-lab",
+  "title": "Isaac Sim Synthetic Data Generation",
+  "summary": "Generated 12 randomized Isaac Sim Replicator samples with RGB, depth, colorized semantic masks and tight 2D boxes for three object classes.",
+  "shortDescription": "Generated 12 randomized Isaac Sim Replicator samples with RGB, depth, colorized semantic masks and tight 2D boxes for three object classes.",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "versions": [
+      "Isaac Sim 6.2.0.0",
+      "Isaac Lab 2.3.2",
+      "Python 3.12",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NVIDIA Isaac Sim 6.2.0.0",
+      "Isaac Replicator",
+      "NumPy",
+      "Pillow",
+      "FFmpeg"
+    ]
+  },
+  "status": "Completed",
+  "source": "src/run-pathtrace.py",
+  "readme": "README.md",
+  "raw_result": "results/runs/gmu-04-pathtrace/dataset/manifest.json",
+  "metrics": {
+    "run_id": "gmu-04-pathtrace",
+    "seed": 117,
+    "frames": 12,
+    "resolution_px": [
+      1280,
+      720
+    ],
+    "rgb_nonconstant_frames": 12,
+    "frames_with_finite_positive_depth": 12,
+    "semantic_classes": [
+      "cube",
+      "sphere",
+      "cylinder"
+    ],
+    "annotated_instances": 36,
+    "frames_with_tight_2d_boxes": 12,
+    "trained_model": false
+  },
+  "reproduction": "reproduction.md",
+  "technical_notes": "technical-notes.md",
+  "requirements": "requirements.txt",
+  "sources": "sources.md",
+  "media": {
+    "cover": "media/screenshots/01-rgb-scene.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-rgb-scene.png",
+        "webp": "media/screenshots/01-rgb-scene.webp",
+        "thumbnail": "media/thumbnails/01-rgb-scene.webp",
+        "caption": "Actual Replicator RGB render of the randomized cube, sphere and cylinder scene."
+      },
+      {
+        "png": "media/screenshots/02-randomized-layout.png",
+        "webp": "media/screenshots/02-randomized-layout.webp",
+        "thumbnail": "media/thumbnails/02-randomized-layout.webp",
+        "caption": "A second actual capture shows different object poses, backdrop and lighting values."
+      },
+      {
+        "png": "media/screenshots/03-semantic-segmentation.png",
+        "webp": "media/screenshots/03-semantic-segmentation.webp",
+        "thumbnail": "media/thumbnails/03-semantic-segmentation.webp",
+        "caption": "Colorized semantic segmentation emitted by the Replicator annotator."
+      },
+      {
+        "png": "media/screenshots/04-depth-map.png",
+        "webp": "media/screenshots/04-depth-map.webp",
+        "thumbnail": "media/thumbnails/04-depth-map.webp",
+        "caption": "Display color map derived from the saved float32 distance-to-camera depth array."
+      },
+      {
+        "png": "media/screenshots/05-bounding-boxes.png",
+        "webp": "media/screenshots/05-bounding-boxes.webp",
+        "thumbnail": "media/thumbnails/05-bounding-boxes.webp",
+        "caption": "Tight 2D boxes from the saved annotation array overlaid on the matching RGB frame."
+      }
+    ]
+  },
+  "subtitle": "Custom Implementation / Simulation",
+  "description": "A seeded scene generator varies three object poses, backdrop color and dome illumination. Replicator captures the synchronized RGB and annotation modalities into a fresh run directory.\n\n## Algorithm Explanation\n\nThe script uses a seeded Python random generator. Each capture samples backdrop RGB, dome light color and intensity, each object's planar position and yaw, then calls `rep.orchestrator.step`. The `BasicWriter` writes the render product and annotators. The output is a procedural randomized dataset, not learned data and not a camera-domain validation study.\n\n## Implementation Details\n\n- Scene: meter-scale Z-up stage, ground/backdrop, dome and sphere lights, fixed camera.\n- Objects and labels: `cube`, `sphere`, `cylinder` with USD geometry and Replicator semantic tags.\n- Randomization seed: 117; captures: 12; three objects per frame.\n- Runtime output: 1280×720 RGB captures, confirmed from generated PNG dimensions.\n- Annotations: RGB, colorized semantic segmentation, float32 distance-to-camera arrays and tight 2D boxes.\n- Demo: 12-second sequential replay, one captured sample per second, encoded on the workstation as H.264 at 12 fps and 1920×1080.\n\n## Experimental Setup\n\nExecuted on the GMU Ubuntu 24.04 workstation with Isaac Sim 6.2.0.0 and NVIDIA RTX 3090. The preserved raw run is `results/runs/gmu-04-pathtrace/`; the workstation capture log remains with that run. The earlier `gmu-01` through `gmu-03` trials are retained separately and are not used for the website evidence.\n\n## Results\n\n12/12 frames have nonconstant RGB. All 12 have depth arrays with finite positive pixels, semantic masks with object classes, and tight 2D box annotations. There are 36 labeled object instances across the dataset. Samples vary in object position, yaw, backdrop and light values. The output is suitable for a small visualization or pipeline smoke test.",
+  "technicalObjectives": [
+    "Generated 12 randomized Isaac Sim Replicator samples with RGB, depth, colorized semantic masks and tight 2D boxes for three object classes."
+  ],
+  "techStack": [
+    "NVIDIA Isaac Sim 6.2.0.0",
+    "Isaac Replicator",
+    "NumPy",
+    "Pillow",
+    "FFmpeg"
+  ],
+  "implementation": "A seeded scene generator varies three object poses, backdrop color and dome illumination. Replicator captures the synchronized RGB and annotation modalities into a fresh run directory.\n\n## Algorithm Explanation\n\nThe script uses a seeded Python random generator. Each capture samples backdrop RGB, dome light color and intensity, each object's planar position and yaw, then calls `rep.orchestrator.step`. The `BasicWriter` writes the render product and annotators. The output is a procedural randomized dataset, not learned data and not a camera-domain validation study.\n\n## Implementation Details\n\n- Scene: meter-scale Z-up stage, ground/backdrop, dome and sphere lights, fixed camera.\n- Objects and labels: `cube`, `sphere`, `cylinder` with USD geometry and Replicator semantic tags.\n- Randomization seed: 117; captures: 12; three objects per frame.\n- Runtime output: 1280×720 RGB captures, confirmed from generated PNG dimensions.\n- Annotations: RGB, colorized semantic segmentation, float32 distance-to-camera arrays and tight 2D boxes.\n- Demo: 12-second sequential replay, one captured sample per second, encoded on the workstation as H.264 at 12 fps and 1920×1080.\n\n## Experimental Setup\n\nExecuted on the GMU Ubuntu 24.04 workstation with Isaac Sim 6.2.0.0 and NVIDIA RTX 3090. The preserved raw run is `results/runs/gmu-04-pathtrace/`; the workstation capture log remains with that run. The earlier `gmu-01` through `gmu-03` trials are retained separately and are not used for the website evidence.\n\n## Results\n\n12/12 frames have nonconstant RGB. All 12 have depth arrays with finite positive pixels, semantic masks with object classes, and tight 2D box annotations. There are 36 labeled object instances across the dataset. Samples vary in object position, yaw, backdrop and light values. The output is suitable for a small visualization or pipeline smoke test.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "versions": [
+      "Isaac Sim 6.2.0.0",
+      "Isaac Lab 2.3.2",
+      "Python 3.12",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NVIDIA Isaac Sim 6.2.0.0",
+      "Isaac Replicator",
+      "NumPy",
+      "Pillow",
+      "FFmpeg"
+    ]
+  },
+  "results": "Generated 12 randomized Isaac Sim Replicator samples with RGB, depth, colorized semantic masks and tight 2D boxes for three object classes.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/01-rgb-scene.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-rgb-scene.png",
+      "webp": "media/screenshots/01-rgb-scene.webp",
+      "thumbnail": "media/thumbnails/01-rgb-scene.webp",
+      "caption": "Actual Replicator RGB render of the randomized cube, sphere and cylinder scene."
+    },
+    {
+      "png": "media/screenshots/02-randomized-layout.png",
+      "webp": "media/screenshots/02-randomized-layout.webp",
+      "thumbnail": "media/thumbnails/02-randomized-layout.webp",
+      "caption": "A second actual capture shows different object poses, backdrop and lighting values."
+    },
+    {
+      "png": "media/screenshots/03-semantic-segmentation.png",
+      "webp": "media/screenshots/03-semantic-segmentation.webp",
+      "thumbnail": "media/thumbnails/03-semantic-segmentation.webp",
+      "caption": "Colorized semantic segmentation emitted by the Replicator annotator."
+    },
+    {
+      "png": "media/screenshots/04-depth-map.png",
+      "webp": "media/screenshots/04-depth-map.webp",
+      "thumbnail": "media/thumbnails/04-depth-map.webp",
+      "caption": "Display color map derived from the saved float32 distance-to-camera depth array."
+    },
+    {
+      "png": "media/screenshots/05-bounding-boxes.png",
+      "webp": "media/screenshots/05-bounding-boxes.webp",
+      "thumbnail": "media/thumbnails/05-bounding-boxes.webp",
+      "caption": "Tight 2D boxes from the saved annotation array overlaid on the matching RGB frame."
+    }
+  ],
+  "screenshotCaptions": [
+    "Actual Replicator RGB render of the randomized cube, sphere and cylinder scene.",
+    "A second actual capture shows different object poses, backdrop and lighting values.",
+    "Colorized semantic segmentation emitted by the Replicator annotator.",
+    "Display color map derived from the saved float32 distance-to-camera depth array.",
+    "Tight 2D boxes from the saved annotation array overlaid on the matching RGB frame."
+  ],
+  "charts": [],
+  "sourceCodePath": "src/run-pathtrace.py",
+  "documentationPath": "README.md",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/replicator_tutorials/tutorial_replicator_getting_started.html",
+  "license": "NVIDIA Isaac Sim applicable license terms; original scene code",
+  "environment": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "versions": [
+      "Isaac Sim 6.2.0.0",
+      "Isaac Lab 2.3.2",
+      "Python 3.12",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NVIDIA Isaac Sim 6.2.0.0",
+      "Isaac Replicator",
+      "NumPy",
+      "Pillow",
+      "FFmpeg"
+    ]
+  },
+  "limitations": "Only three simple geometric primitives and one camera/viewpoint are used. There are 12 samples, no train/validation split, no occlusion or material/domain randomization study, and no downstream detector training. Treat the depth visualization palette as a display transform; use the original float32 arrays for measurement. RGB is verified in the accepted `gmu-04-pathtrace` run; earlier runs with zero-valued RGB are preserved but excluded from metrics.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

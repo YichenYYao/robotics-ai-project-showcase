@@ -1,0 +1,108 @@
+{
+  "id": "lerobot-dataset",
+  "category": "10-robot-learning-vla",
+  "title": "LeRobot PushT Dataset Replay and Analysis",
+  "subtitle": "Version-pinned public simulation demonstration inspection",
+  "shortDescription": "Analyzed one public PushT expert episode: 161 frames at 10 Hz; the recorded terminal success flag is false.",
+  "description": "This project exports and inspects one expert demonstration from the public LeRobot PushT dataset. It visualizes source observation frames, state and action paths, time series and per-frame rewards. The sample is planar simulator data, not physical robot teleoperation.",
+  "technicalObjectives": [
+    "Preserve source observations and state/action samples with versioned provenance.",
+    "Visualize actual dataset values without converting native units.",
+    "Expose episode outcome and missing hardware/joint fields honestly."
+  ],
+  "techStack": [
+    "LeRobot 0.4.4 dataset API",
+    "Python 3.12",
+    "NumPy",
+    "Matplotlib",
+    "Pillow"
+  ],
+  "implementation": "Public episode 0 is exported through LeRobotDataset; a CPU analysis script parses the included CSV and creates plots and image cards. No model inference or training is performed.",
+  "experimentalSetup": {
+    "location": "local workstation",
+    "mode": "CPU data parsing and visualization",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "numpy": "1.26.4",
+    "matplotlib": "3.6.3"
+  },
+  "results": "One public episode contains 161 frames across 16.0 seconds at 10 Hz. Mean next.reward is 0.316857; terminal success is false.",
+  "metrics": {
+    "episodeCount": 1,
+    "frameCount": 161,
+    "samplingRateHz": 10,
+    "durationSeconds": 16.0,
+    "terminalSuccess": false,
+    "meanReward": 0.3168572031933328,
+    "agentPathLengthNativeUnits": 1247.7414358630538
+  },
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-observation-sequence.png",
+      "webp": "media/screenshots/01-observation-sequence.webp",
+      "thumbnail": "media/thumbnails/01-observation-sequence.webp",
+      "caption": "Three source observations from public PushT expert episode 0."
+    },
+    {
+      "png": "media/screenshots/02-state-action-trajectory.png",
+      "webp": "media/screenshots/02-state-action-trajectory.webp",
+      "thumbnail": "media/thumbnails/02-state-action-trajectory.webp",
+      "caption": "Observed agent point and demonstrated control-point path in native PushT units."
+    },
+    {
+      "png": "media/screenshots/03-state-action-timeseries.png",
+      "webp": "media/screenshots/03-state-action-timeseries.webp",
+      "thumbnail": "media/thumbnails/03-state-action-timeseries.webp",
+      "caption": "State and action x/y signals over the recorded 10 Hz episode."
+    },
+    {
+      "png": "media/screenshots/04-reward-and-outcome.png",
+      "webp": "media/screenshots/04-reward-and-outcome.webp",
+      "thumbnail": "media/thumbnails/04-reward-and-outcome.webp",
+      "caption": "Per-frame dataset reward and the actual unsuccessful terminal flag."
+    },
+    {
+      "png": "media/screenshots/05-schema-and-provenance.png",
+      "webp": "media/screenshots/05-schema-and-provenance.webp",
+      "thumbnail": "media/thumbnails/05-schema-and-provenance.webp",
+      "caption": "Dataset revision, field meanings, units, license and data limitations."
+    }
+  ],
+  "screenshotCaptions": [
+    "Three source observations from public PushT expert episode 0.",
+    "Observed agent point and demonstrated control-point path in native PushT units.",
+    "State and action x/y signals over the recorded 10 Hz episode.",
+    "Per-frame dataset reward and the actual unsuccessful terminal flag.",
+    "Dataset revision, field meanings, units, license and data limitations."
+  ],
+  "charts": [
+    "media/charts/state-action-trajectory.png",
+    "media/charts/state-action-timeseries.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "status": "Completed",
+  "executionMode": [
+    "Public Dataset Replay",
+    "Custom Implementation"
+  ],
+  "attribution": "Public LeRobot PushT episode; not collected by this project.",
+  "originalRepository": "https://github.com/huggingface/lerobot",
+  "license": "Project analysis code: MIT; source dataset: MIT per dataset card; LeRobot: Apache-2.0.",
+  "environment": {
+    "location": "local workstation",
+    "mode": "CPU data parsing and visualization",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "numpy": "1.26.4",
+    "matplotlib": "3.6.3"
+  },
+  "limitations": [
+    "Single public demonstration episode",
+    "PushT state/action sample has no robot joint states",
+    "No hardware teleoperation or robot deployment was performed",
+    "Video is a 15-second H.264 montage of evidence cards, not a continuous simulation recording."
+  ]
+}

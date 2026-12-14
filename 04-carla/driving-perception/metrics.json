@@ -1,0 +1,55 @@
+{
+  "run_id": "carla-perception-01",
+  "execution_location": "GMU workstation",
+  "capture": {
+    "carla_version": "0.9.15",
+    "map": "Town10HD_Opt",
+    "capture_seconds": 12,
+    "sample_rate_hz": 20,
+    "camera_width": 1280,
+    "camera_height": 720,
+    "ego_frames": 240,
+    "nearby_traffic_spawned": 10,
+    "traffic_actor_observations": 2400,
+    "video": "camera.mp4",
+    "frame_samples": 6,
+    "coordinate_frame": "CARLA world coordinates (x,y,z in meters; yaw degrees)",
+    "limitations": "Traffic participants are CARLA Traffic Manager actors; this is a short simulated camera recording, not a real vehicle or real-world dataset."
+  },
+  "perception": {
+    "source_video": "camera.mp4",
+    "model": "Ultralytics YOLO11n pretrained COCO checkpoint",
+    "model_file": "yolo11n.pt",
+    "device": "NVIDIA GeForce RTX 3090",
+    "cuda_device_index": 0,
+    "input_frames": 240,
+    "processed_frames": 240,
+    "input_fps": 20.0,
+    "frame_width": 1280,
+    "frame_height": 720,
+    "inference_elapsed_s": 5.0933091579936445,
+    "processing_fps": 47.120642504752404,
+    "detection_rows": 225,
+    "unique_track_ids": 19,
+    "class_detection_counts": {
+      "traffic light": 71,
+      "person": 81,
+      "car": 25,
+      "motorcycle": 48
+    },
+    "sampled_annotated_frames": 6,
+    "video": "detection-tracking.mp4",
+    "tracker": "ByteTrack",
+    "confidence_threshold": 0.18,
+    "imgsz": 640,
+    "limitations": "Short replay of a CARLA camera recording; pretrained COCO model, no custom training. Accuracy was not ground-truth evaluated. Track IDs are local to this clip."
+  },
+  "capture_exit_note": "All videos, CSVs and metrics were written before CARLA Python native actor-cleanup abort; see logs/capture-carla-01.log. The captured outputs were retained and not rerun.",
+  "verification": {
+    "capture_video_decoded": true,
+    "annotated_video_decoded": true,
+    "processed_frames_match_input_frames": true,
+    "class_rows_sum_to_detection_rows": true,
+    "gpu_used": "NVIDIA GeForce RTX 3090"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "parameters": {
+    "L1_m": 0.45,
+    "L2_m": 0.36,
+    "m1_kg": 1.2,
+    "m2_kg": 0.8,
+    "g_mps2": 9.81,
+    "viscous_friction_Nms_per_rad": [
+      0.05,
+      0.03
+    ],
+    "torque_limit_Nm": 8.0,
+    "kp_Nm_per_rad": [
+      45.0,
+      32.0
+    ],
+    "kd_Nms_per_rad": [
+      12.0,
+      8.0
+    ],
+    "disturbance_start_s": 4.5,
+    "disturbance_end_s": 4.7,
+    "disturbance_torque_Nm": [
+      0.8,
+      -0.5
+    ],
+    "r1_m": 0.225,
+    "r2_m": 0.18,
+    "I1_kgm2": 0.02025,
+    "I2_kgm2": 0.00864
+  },
+  "state_order": [
+    "q1_rad",
+    "q2_rad",
+    "qd1_radps",
+    "qd2_radps"
+  ],
+  "input_order": [
+    "tau1_Nm",
+    "tau2_Nm"
+  ],
+  "dynamics": "M(q) qdd + C(q,qd) + G(q) + B qd = tau + tau_disturbance"
+}

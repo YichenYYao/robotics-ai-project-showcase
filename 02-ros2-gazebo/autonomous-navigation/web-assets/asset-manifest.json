@@ -1,0 +1,430 @@
+{
+  "projectName": "TurtleBot3 Autonomous Navigation",
+  "projectId": "autonomous-navigation",
+  "category": "02-ros2-gazebo",
+  "status": "Completed",
+  "executionMode": "Open-source Reproduction / Simulation",
+  "execution": {
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "renderDevice": "Intel Raptor Lake integrated graphics (Gazebo), software Xvfb OpenGL (RViz2)",
+    "runtime": [
+      "ROS 2 Jazzy",
+      "Gazebo Harmonic",
+      "Nav2 1.3.14",
+      "TurtleBot3 Burger"
+    ],
+    "independentReproduction": "GMU workstation, NVIDIA RTX 3090 Docker container"
+  },
+  "source": "https://github.com/ROBOTIS-GIT/turtlebot3_simulations",
+  "license": "TurtleBot3, Gazebo and Nav2 Apache-2.0; RViz BSD-3-Clause",
+  "verified": true,
+  "coordinateFrame": "ROS map frame",
+  "units": {
+    "time_s": "s",
+    "robot[0]": "m",
+    "robot[1]": "m",
+    "yaw": "rad",
+    "scan angle": "rad",
+    "scan range": "m",
+    "map resolution": "m/cell"
+  },
+  "samplingRateHz": null,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": "Planar yaw in radians; LaserScan entries are angle/range pairs.",
+  "knownLimitations": "One known static map and goal. Error measured via AMCL localization.",
+  "files": [
+    {
+      "path": "screenshots/01-scene-and-map.webp",
+      "type": "webp",
+      "purpose": "The overhead camera and map show the simulated indoor obstacle layout.",
+      "size_bytes": 77718,
+      "sha256": "f3cae99d7265e6239a695fe8949eaf770f8ad0b1424b0fed518d0e068cdcb1f6"
+    },
+    {
+      "path": "screenshots/thumbnails/01-scene-and-map.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 11376,
+      "sha256": "0bbec66bc656302dc332ccfbb266c2dedcfe64b579fa1bb12da561eca99f756d"
+    },
+    {
+      "path": "screenshots/02-planned-path.webp",
+      "type": "webp",
+      "purpose": "The planned route is drawn from recorded ROS Path messages.",
+      "size_bytes": 77646,
+      "sha256": "48331fc0ccfc5434cb0b3bbe408b5941f3dccaf61b532d6ca91c1db21023d677"
+    },
+    {
+      "path": "screenshots/thumbnails/02-planned-path.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 11376,
+      "sha256": "b758e7c9f02b3f915ee0eba1457f4021bb417bd84cc05272cf358e617e4293e5"
+    },
+    {
+      "path": "screenshots/03-midcourse-lidar.webp",
+      "type": "webp",
+      "purpose": "Live lidar returns during motion are reconstructed from the saved scan, yaw and pose.",
+      "size_bytes": 77712,
+      "sha256": "5b64ab8a5bd1d5f9a849dee88fcac9bd37052a9ec923e3e481be5b00b209533d"
+    },
+    {
+      "path": "screenshots/thumbnails/03-midcourse-lidar.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 11308,
+      "sha256": "133c443dd62b29331bd8583e7955632d173965e4d65b52b81ed5136c32920135"
+    },
+    {
+      "path": "screenshots/04-costmap-and-approach.webp",
+      "type": "webp",
+      "purpose": "The navigation replay shows the approach and both final costmap snapshots.",
+      "size_bytes": 77862,
+      "sha256": "f403b5ac02f80b6eef84c4fbed9d6410f541e9c00792a69ce56e9b6496d2c39e"
+    },
+    {
+      "path": "screenshots/thumbnails/04-costmap-and-approach.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 11310,
+      "sha256": "3641efab773b33cc08b9ae0f1f7847f7708668740bdb29a621c878b0dbfc17eb"
+    },
+    {
+      "path": "screenshots/05-goal-result.webp",
+      "type": "webp",
+      "purpose": "The final pose and goal marker correspond to the recorded successful action.",
+      "size_bytes": 81982,
+      "sha256": "02bdc3de3660e72c51a80801c4fea810cec02f36b1e2816004dc228fd8a341c5"
+    },
+    {
+      "path": "screenshots/thumbnails/05-goal-result.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 11650,
+      "sha256": "3ea6d6e322b7c55f176439805e41f4dd295a9e1dc2b19396ed92d92da3920db2"
+    },
+    {
+      "path": "screenshots/06-rviz-live-map.webp",
+      "type": "webp",
+      "purpose": "The native RViz2 map and Gazebo RGB buffer are shown side by side.",
+      "size_bytes": 113986,
+      "sha256": "734441d924e82cb762a76660a4983bb3defef38bcb45a1ec22cb587ea6ea93d7"
+    },
+    {
+      "path": "screenshots/thumbnails/06-rviz-live-map.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 13808,
+      "sha256": "0e66143fbd7a1e89775ba5f410a7b09e616de7d4cfc5e2063d004658e11584e3"
+    },
+    {
+      "path": "screenshots/07-native-planner-view.webp",
+      "type": "webp",
+      "purpose": "Native RViz2 displays the navigation planning state near goal start.",
+      "size_bytes": 111882,
+      "sha256": "dd0594fd150f43b7e00c56c081b4b0e785ddd0f4e44716e848467d51b0ff5713"
+    },
+    {
+      "path": "screenshots/thumbnails/07-native-planner-view.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 13260,
+      "sha256": "c1e343e99e9d9c39af2c3298244b2fb80f49d73057185908e01f26b5040032b5"
+    },
+    {
+      "path": "screenshots/08-native-navigation.webp",
+      "type": "webp",
+      "purpose": "The native views show the moving robot and active navigation overlays.",
+      "size_bytes": 112520,
+      "sha256": "30cb845251b1e8a7ca739d7e523bf76fa66f53b579bf43ae2d7da6932086ecaf"
+    },
+    {
+      "path": "screenshots/thumbnails/08-native-navigation.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 13246,
+      "sha256": "f3e990e1ca27c001b03c2df5456f25e76de7a0cc5478f6319ca28dadea57444b"
+    },
+    {
+      "path": "screenshots/09-native-goal-approach.webp",
+      "type": "webp",
+      "purpose": "Gazebo and RViz2 show the late approach to the goal.",
+      "size_bytes": 111472,
+      "sha256": "15da43933ac181b177c6c246accbdbae61a99653fa712265032e364f49c81427"
+    },
+    {
+      "path": "screenshots/thumbnails/09-native-goal-approach.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 13118,
+      "sha256": "3202d7b8cb4b2fee09adcb4920a39ae98d75feed42cfcb89974aa0cdd7c7edf0"
+    },
+    {
+      "path": "videos/demo-native.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 4425112,
+      "sha256": "46e9157818ecdf1f758bdb2ee26020738247b66a7b92327a1b3d6d6ec5868ec1"
+    },
+    {
+      "path": "videos/demo-media.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 1595755,
+      "sha256": "a6b73f2ebe01bbd6df2aa7be63094926d3abc37edda19f4cce8731bbceadff8f"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 349,
+      "sha256": "6d1341f4ee94c58722fa9585a1423fffc2f19eda2025b849f92cda848570b7db"
+    },
+    {
+      "path": "metadata/data/runs/gmu-container01/results/global_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 589957,
+      "sha256": "9c28bcaa030b17469e89b61363a894beec480efcfc383477c14b81948a5cf00b"
+    },
+    {
+      "path": "metadata/data/runs/gmu-container01/results/local_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 13878,
+      "sha256": "71a26c55926d29c996481ac041886504e5f2c61acdba2673769a4e028975abd9"
+    },
+    {
+      "path": "metadata/data/runs/gmu-container01/results/map.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 582796,
+      "sha256": "6bc4f9b1cef1734d6232fcfec1dbf7657df14c0d37911d622aa8cc8fb7a34922"
+    },
+    {
+      "path": "metadata/data/runs/gmu-container01/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 335,
+      "sha256": "71ef33759cfa09db8c2e7225b106f338e28c1ed296580e7ae49bd3e9609f53e5"
+    },
+    {
+      "path": "trajectories/runs/gmu-container01/results/telemetry.jsonl",
+      "type": "jsonl",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 391924,
+      "sha256": "2b503d846770754e2270ea6c2ced9b08a332b7f1f904f73df87b0ba8bf59ad49"
+    },
+    {
+      "path": "metadata/data/runs/local-media95/results/global_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 589926,
+      "sha256": "c910b2c4bfa4f21b71f603cae7e85de28f5db5dc0b35f3c6932a48aa48907312"
+    },
+    {
+      "path": "metadata/data/runs/local-media95/results/local_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 13668,
+      "sha256": "40a85d7d71068e13cfc67f4e61d4c81aee6b619b26def6d9ad5adbda9f12b87b"
+    },
+    {
+      "path": "metadata/data/runs/local-media95/results/map.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 582796,
+      "sha256": "6bc4f9b1cef1734d6232fcfec1dbf7657df14c0d37911d622aa8cc8fb7a34922"
+    },
+    {
+      "path": "metadata/data/runs/local-media95/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 349,
+      "sha256": "a7f75496b807a7d9cad20622ea0d147424dff728c78bd197bc8cbd478e135f69"
+    },
+    {
+      "path": "trajectories/runs/local-media95/results/telemetry.jsonl",
+      "type": "jsonl",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 513038,
+      "sha256": "256459965cbbc0dcc30acc4a1c6f3b5b2c0c568a353cee4ba1c087135065fa38"
+    },
+    {
+      "path": "metadata/data/runs/local-media96/results/global_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 589977,
+      "sha256": "ede2d672575cbe896b24bb296d6cd20352780342671c7fdc883a06e00cad2690"
+    },
+    {
+      "path": "metadata/data/runs/local-media96/results/local_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 13839,
+      "sha256": "4b081144a173c035e2d18c3e84e3248b1b1faa0383ccc5e5eaa51c13c2e0d1ce"
+    },
+    {
+      "path": "metadata/data/runs/local-media96/results/map.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 582796,
+      "sha256": "6bc4f9b1cef1734d6232fcfec1dbf7657df14c0d37911d622aa8cc8fb7a34922"
+    },
+    {
+      "path": "metadata/data/runs/local-media96/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 349,
+      "sha256": "6d1341f4ee94c58722fa9585a1423fffc2f19eda2025b849f92cda848570b7db"
+    },
+    {
+      "path": "trajectories/runs/local-media96/results/telemetry.jsonl",
+      "type": "jsonl",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 546059,
+      "sha256": "c55ba42ce8150e239035c987b6364d2ef6133290d7386ca72c7367969df8d1a9"
+    },
+    {
+      "path": "metadata/data/runs/local-native94/results/global_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 589777,
+      "sha256": "1a71d31b54c735a30651801a41e2c216cbf66e84dba40964e555315db6aaebde"
+    },
+    {
+      "path": "metadata/data/runs/local-native94/results/local_costmap.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 13500,
+      "sha256": "f9170de71ab48509146b0798b4dc860f441642c899c8392acf05ea82d9912913"
+    },
+    {
+      "path": "metadata/data/runs/local-native94/results/map.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 582796,
+      "sha256": "6bc4f9b1cef1734d6232fcfec1dbf7657df14c0d37911d622aa8cc8fb7a34922"
+    },
+    {
+      "path": "metadata/data/runs/local-native94/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 335,
+      "sha256": "0f9e54aa90e8ec9fe2a938a5d3fb751fb530b4321aa46eb07f5cfd28d81d0ce8"
+    },
+    {
+      "path": "trajectories/runs/local-native94/results/telemetry.jsonl",
+      "type": "jsonl",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 476522,
+      "sha256": "2309e6ecc897afa7e850919f86723bc1863ed0fac76a19057e2a074658d6e787"
+    },
+    {
+      "path": "models/gmu-container01/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 1773,
+      "sha256": "7d26d8290785fd2a08205203da3ac209f6d592fc1b5077a8f640bed03036d3a2"
+    },
+    {
+      "path": "models/local-egl89/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 1773,
+      "sha256": "7d26d8290785fd2a08205203da3ac209f6d592fc1b5077a8f640bed03036d3a2"
+    },
+    {
+      "path": "models/local-media95/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 2426,
+      "sha256": "5ef0df6367a43f3c52273d2d374679e0492c60e0a819c2c6bfb7540321414fff"
+    },
+    {
+      "path": "models/local-media96/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 2426,
+      "sha256": "5ef0df6367a43f3c52273d2d374679e0492c60e0a819c2c6bfb7540321414fff"
+    },
+    {
+      "path": "models/local-native94/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 1773,
+      "sha256": "7d26d8290785fd2a08205203da3ac209f6d592fc1b5077a8f640bed03036d3a2"
+    },
+    {
+      "path": "models/local-nav91/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 1773,
+      "sha256": "7d26d8290785fd2a08205203da3ac209f6d592fc1b5077a8f640bed03036d3a2"
+    },
+    {
+      "path": "models/local-offline88/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 1772,
+      "sha256": "ddfd90b710e923960313a194c616d27807f99dacd23d06dd2b494853f98288ba"
+    },
+    {
+      "path": "models/local-xvfb90/world.sdf",
+      "type": "sdf",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 1772,
+      "sha256": "ddfd90b710e923960313a194c616d27807f99dacd23d06dd2b494853f98288ba"
+    },
+    {
+      "path": "models/occupancy-grid.png",
+      "type": "png",
+      "purpose": "Converted accepted ROS occupancy grid from source PGM",
+      "size_bytes": 1749,
+      "sha256": "f5ecbfe8f84cfbc6faa04082b73fb7a9d92a948ff11cc2163045fb1b838e2c28"
+    },
+    {
+      "path": "metadata/map-info.json",
+      "type": "json",
+      "purpose": "ROS map resolution, origin, and occupancy thresholds copied from map.yaml",
+      "size_bytes": 220,
+      "sha256": "83769938c68325ecd2643e00caafd4f47d9568261c27699a1ea70b2811c45b94"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 6453,
+      "sha256": "683842ec59737dce3a2ffb4248bb25c5f4a39c98ff6e7918393102c3cc8a713a"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 1882,
+      "sha256": "d9d9765d92f718d3464f98573fde5c76ad9b9acc904783684b05e6cb713e1433"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 540,
+      "sha256": "409d47a454391013aa3a7606f059cdd9a0ca2fbc4096511fdb70ec014f7fdfa2"
+    },
+    {
+      "path": "metadata/source_code/capture.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 6217,
+      "sha256": "09f9d1ef0323d87cc31af4a19b28d8840ce42e4cb39235d42d5dd95cb2f8d5bb"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 378,
+      "sha256": "7d2fb04ad1a5b547c5aa22259b5c83dcf014e2b00b4f10a4fd293ed68bf2eee8"
+    }
+  ]
+}

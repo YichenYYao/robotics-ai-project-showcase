@@ -1,0 +1,4 @@
+# Run inside NVIDIA Isaac Sim's supported Python environment.
+isaacsim==6.2.0.0
+numpy
+Pillow

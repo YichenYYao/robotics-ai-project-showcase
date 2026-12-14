@@ -1,0 +1,4 @@
+numpy==1.26.4
+matplotlib==3.6.3
+Pillow==10.2.0
+lerobot==0.4.4  # Required only to re-export from the full cached dataset; analysis runs from included CSV.

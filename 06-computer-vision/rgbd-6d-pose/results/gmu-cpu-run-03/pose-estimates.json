@@ -1,0 +1,695 @@
+[
+  {
+    "frame": 1,
+    "object": "cube",
+    "valid_depth_pixels": 30430,
+    "point_count": 30430,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.7198471646248648,
+      -0.3235790360318874,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.8480625564366102,
+      -0.2472955403824435,
+      0.275
+    ],
+    "position_error_m": 0.14919235371136866,
+    "horizontal_error_m": 0.14919235371136866,
+    "source_yaw_deg": 57.96696718624861,
+    "estimated_yaw_rad": -0.5597386705390012,
+    "ground_truth_yaw_rad": 1.0117144347955513,
+    "yaw_error_mod_90_deg": 0.037630638397058186
+  },
+  {
+    "frame": 1,
+    "object": "sphere",
+    "valid_depth_pixels": 20074,
+    "point_count": 20074,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.5490788011055833,
+      -0.6350277334753508,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.5483409580885847,
+      -0.631401675372107,
+      0.27031033644330993
+    ],
+    "position_error_m": 0.005973747062002259,
+    "horizontal_error_m": 0.0037003661556437146,
+    "source_yaw_deg": 60.54085725484816
+  },
+  {
+    "frame": 1,
+    "object": "cylinder",
+    "valid_depth_pixels": 22849,
+    "point_count": 22849,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.04901165849389119,
+      0.44866179479303403,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.00980160095401672,
+      0.5527042140636889,
+      0.275
+    ],
+    "position_error_m": 0.11951495510846187,
+    "horizontal_error_m": 0.11951495510846187,
+    "source_yaw_deg": -43.49414719908995
+  },
+  {
+    "frame": 2,
+    "object": "cube",
+    "valid_depth_pixels": 34024,
+    "point_count": 34024,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.564522252771811,
+      -0.6972519121532752,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.7036549604600486,
+      -0.6272108330134305,
+      0.275
+    ],
+    "position_error_m": 0.15576797846712448,
+    "horizontal_error_m": 0.15576797846712448,
+    "source_yaw_deg": -32.142921671733724,
+    "estimated_yaw_rad": -0.5631968517934963,
+    "ground_truth_yaw_rad": -0.5609998143823934,
+    "yaw_error_mod_90_deg": 0.1258809710885442
+  },
+  {
+    "frame": 2,
+    "object": "sphere",
+    "valid_depth_pixels": 20233,
+    "point_count": 20233,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.8370729972257891,
+      -0.4434881095302182,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.8422294204114845,
+      -0.43631790270535487,
+      0.2705631852035523
+    ],
+    "position_error_m": 0.009883617329665877,
+    "horizontal_error_m": 0.008831792908650792,
+    "source_yaw_deg": -25.89353843139422
+  },
+  {
+    "frame": 2,
+    "object": "cylinder",
+    "valid_depth_pixels": 20624,
+    "point_count": 20624,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.09662195610510259,
+      0.7793320144421938,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.15081366151953057,
+      0.8802727383055498,
+      0.275
+    ],
+    "position_error_m": 0.11456775580320329,
+    "horizontal_error_m": 0.11456775580320329,
+    "source_yaw_deg": 74.394302354192
+  },
+  {
+    "frame": 3,
+    "object": "cube",
+    "valid_depth_pixels": 31468,
+    "point_count": 31468,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.572391549425123,
+      -0.3407088348494873,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.698298873349342,
+      -0.2593723673955486,
+      0.275
+    ],
+    "position_error_m": 0.14989421321600055,
+    "horizontal_error_m": 0.14989421321600055,
+    "source_yaw_deg": -32.40334023015823,
+    "estimated_yaw_rad": -0.5694018173962991,
+    "ground_truth_yaw_rad": -0.5655449756601982,
+    "yaw_error_mod_90_deg": 0.22098075372849094
+  },
+  {
+    "frame": 3,
+    "object": "sphere",
+    "valid_depth_pixels": 20014,
+    "point_count": 20014,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.6816683356082934,
+      -0.5240933345902895,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.6837508279212248,
+      -0.5184757915040472,
+      0.2704944026945405
+    ],
+    "position_error_m": 0.0074962638452879165,
+    "horizontal_error_m": 0.005991123814377959,
+    "source_yaw_deg": -57.679785150091995
+  },
+  {
+    "frame": 3,
+    "object": "cylinder",
+    "valid_depth_pixels": 20130,
+    "point_count": 20130,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.08240947364588572,
+      0.8310163390278994,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.13539748425106324,
+      0.9327888388512044,
+      0.275
+    ],
+    "position_error_m": 0.11474045053153238,
+    "horizontal_error_m": 0.11474045053153238,
+    "source_yaw_deg": -18.158609473644837
+  },
+  {
+    "frame": 4,
+    "object": "cube",
+    "valid_depth_pixels": 30367,
+    "point_count": 30367,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.5469287428134628,
+      -0.5202327542925489,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.6797095217332942,
+      -0.4327021348536664,
+      0.275
+    ],
+    "position_error_m": 0.15903567080976402,
+    "horizontal_error_m": 0.15903567080976402,
+    "source_yaw_deg": 45.385883039740165,
+    "estimated_yaw_rad": -0.7750009827646972,
+    "ground_truth_yaw_rad": 0.7921330929685183,
+    "yaw_error_mod_90_deg": 0.20983152935162935
+  },
+  {
+    "frame": 4,
+    "object": "sphere",
+    "valid_depth_pixels": 19989,
+    "point_count": 19989,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.8437986383721527,
+      -0.3961203685713909,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.8494519179705968,
+      -0.38853100453372635,
+      0.2709970639000065
+    ],
+    "position_error_m": 0.010275286571916672,
+    "horizontal_error_m": 0.009463509746092075,
+    "source_yaw_deg": -5.508531931317961
+  },
+  {
+    "frame": 4,
+    "object": "cylinder",
+    "valid_depth_pixels": 21880,
+    "point_count": 21880,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.07878319014290591,
+      0.6662044179659625,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.028043243720916156,
+      0.7698764673579097,
+      0.275
+    ],
+    "position_error_m": 0.11542285730319073,
+    "horizontal_error_m": 0.11542285730319073,
+    "source_yaw_deg": 28.637333986999067
+  },
+  {
+    "frame": 5,
+    "object": "cube",
+    "valid_depth_pixels": 28632,
+    "point_count": 28632,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.7333794697571766,
+      -0.3005317193021195,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.8609271216731162,
+      -0.2181904390938758,
+      0.275
+    ],
+    "position_error_m": 0.151817291293193,
+    "horizontal_error_m": 0.151817291293193,
+    "source_yaw_deg": -38.648629479008015,
+    "estimated_yaw_rad": -0.6744121233908866,
+    "ground_truth_yaw_rad": -0.6745458357920305,
+    "yaw_error_mod_90_deg": 0.007661156254105936
+  },
+  {
+    "frame": 5,
+    "object": "sphere",
+    "valid_depth_pixels": 20087,
+    "point_count": 20087,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.5235626842758141,
+      -0.6584083434290926,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.5222502740707725,
+      -0.6551691284247566,
+      0.2702714007432523
+    ],
+    "position_error_m": 0.005880015758612211,
+    "horizontal_error_m": 0.0034949870372596114,
+    "source_yaw_deg": 36.00391920690619
+  },
+  {
+    "frame": 5,
+    "object": "cylinder",
+    "valid_depth_pixels": 21251,
+    "point_count": 21251,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.17036830153916763,
+      0.5817186466534899,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.23407963717651747,
+      0.6809421445300137,
+      0.275
+    ],
+    "position_error_m": 0.1179170760303509,
+    "horizontal_error_m": 0.1179170760303509,
+    "source_yaw_deg": 26.013435149166767
+  },
+  {
+    "frame": 6,
+    "object": "cube",
+    "valid_depth_pixels": 33061,
+    "point_count": 33061,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.7585358814894778,
+      -0.4891832736078153,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.8810444539732023,
+      -0.4003854317835527,
+      0.275
+    ],
+    "position_error_m": 0.1513056741984475,
+    "horizontal_error_m": 0.1513056741984475,
+    "source_yaw_deg": -64.31603036116758,
+    "estimated_yaw_rad": -1.116704457751012,
+    "ground_truth_yaw_rad": -1.122526491615012,
+    "yaw_error_mod_90_deg": 0.33357796858944516
+  },
+  {
+    "frame": 6,
+    "object": "sphere",
+    "valid_depth_pixels": 20600,
+    "point_count": 20600,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.6423642405026089,
+      -0.6562374417979758,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.642974433422492,
+      -0.6523566798480332,
+      0.26983195062133636
+    ],
+    "position_error_m": 0.0064916394764268585,
+    "horizontal_error_m": 0.003928441002687668,
+    "source_yaw_deg": 9.813237106658377
+  },
+  {
+    "frame": 6,
+    "object": "cylinder",
+    "valid_depth_pixels": 20690,
+    "point_count": 20690,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.1409225797071097,
+      0.7447206969371307,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.1976023740397308,
+      0.8444818267345746,
+      0.275
+    ],
+    "position_error_m": 0.11473832012039689,
+    "horizontal_error_m": 0.11473832012039689,
+    "source_yaw_deg": -44.19361608643372
+  },
+  {
+    "frame": 7,
+    "object": "cube",
+    "valid_depth_pixels": 32890,
+    "point_count": 32890,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.6378216669889433,
+      -0.6441939704476324,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.7675829989911134,
+      -0.5623602681871416,
+      0.275
+    ],
+    "position_error_m": 0.15341042372875474,
+    "horizontal_error_m": 0.15341042372875474,
+    "source_yaw_deg": 36.19485744945919,
+    "estimated_yaw_rad": -0.9144815814335889,
+    "ground_truth_yaw_rad": 0.63171943478306,
+    "yaw_error_mod_90_deg": 1.409207491947062
+  },
+  {
+    "frame": 7,
+    "object": "sphere",
+    "valid_depth_pixels": 19628,
+    "point_count": 19628,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.6945515779980369,
+      -0.44337724304292675,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.697419450013299,
+      -0.4369084122451025,
+      0.27105835298536796
+    ],
+    "position_error_m": 0.008099817465521087,
+    "horizontal_error_m": 0.007076048458483208,
+    "source_yaw_deg": 62.73412100998294
+  },
+  {
+    "frame": 7,
+    "object": "cylinder",
+    "valid_depth_pixels": 21757,
+    "point_count": 21757,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.022836727308387317,
+      0.600223974772703,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.03266411026824856,
+      0.704617101248854,
+      0.275
+    ],
+    "position_error_m": 0.11822972480376409,
+    "horizontal_error_m": 0.11822972480376409,
+    "source_yaw_deg": -30.310655855766605
+  },
+  {
+    "frame": 8,
+    "object": "cube",
+    "valid_depth_pixels": 34876,
+    "point_count": 34876,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.6961053068345778,
+      -0.6769656389680234,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.8385458030748343,
+      -0.6157048642708423,
+      0.275
+    ],
+    "position_error_m": 0.15505540134309834,
+    "horizontal_error_m": 0.15505540134309834,
+    "source_yaw_deg": -23.303980225309203,
+    "estimated_yaw_rad": -0.408036359574545,
+    "ground_truth_yaw_rad": -0.4067311837512956,
+    "yaw_error_mod_90_deg": 0.07478106619470361
+  },
+  {
+    "frame": 8,
+    "object": "sphere",
+    "valid_depth_pixels": 20039,
+    "point_count": 20039,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.7059376291076092,
+      -0.5119882635206757,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.7084955787978261,
+      -0.506086552315907,
+      0.2704697360460835
+    ],
+    "position_error_m": 0.007867438798893107,
+    "horizontal_error_m": 0.006432208156004679,
+    "source_yaw_deg": 51.836849723303075
+  },
+  {
+    "frame": 8,
+    "object": "cylinder",
+    "valid_depth_pixels": 21306,
+    "point_count": 21306,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.09496250134574713,
+      0.6389158270534709,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.15357166196280247,
+      0.7405274820125842,
+      0.275
+    ],
+    "position_error_m": 0.11730286497680133,
+    "horizontal_error_m": 0.11730286497680133,
+    "source_yaw_deg": 37.85095971990596
+  },
+  {
+    "frame": 9,
+    "object": "cube",
+    "valid_depth_pixels": 30884,
+    "point_count": 30884,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.7906413609106508,
+      -0.6859252573077037,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.9306480369425953,
+      -0.6144155101373441,
+      0.275
+    ],
+    "position_error_m": 0.15721168300696556,
+    "horizontal_error_m": 0.15721168300696556,
+    "source_yaw_deg": -46.40957916150755,
+    "estimated_yaw_rad": -0.805932400403477,
+    "ground_truth_yaw_rad": -0.809999960833256,
+    "yaw_error_mod_90_deg": 0.23305404554075368
+  },
+  {
+    "frame": 9,
+    "object": "sphere",
+    "valid_depth_pixels": 20084,
+    "point_count": 20084,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.8564866813074541,
+      -0.40068844906749196,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.8623408549972543,
+      -0.3930953867115189,
+      0.27088378643987404
+    ],
+    "position_error_m": 0.010434038508871316,
+    "horizontal_error_m": 0.009587801913475505,
+    "source_yaw_deg": -70.81709110094258
+  },
+  {
+    "frame": 9,
+    "object": "cylinder",
+    "valid_depth_pixels": 21314,
+    "point_count": 21314,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.11302541499857438,
+      0.7968373725285691,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.0684075502244843,
+      0.8993305522293675,
+      0.275
+    ],
+    "position_error_m": 0.11178374542919531,
+    "horizontal_error_m": 0.11178374542919531,
+    "source_yaw_deg": 35.10231187475242
+  },
+  {
+    "frame": 10,
+    "object": "cube",
+    "valid_depth_pixels": 32551,
+    "point_count": 32551,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.6268200619293702,
+      -0.3873364784272751,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.7577464167151122,
+      -0.31288847989499,
+      0.275
+    ],
+    "position_error_m": 0.1506127978059803,
+    "horizontal_error_m": 0.1506127978059803,
+    "source_yaw_deg": 63.26209640591611,
+    "estimated_yaw_rad": -0.470408191515446,
+    "ground_truth_yaw_rad": 1.1041318739973074,
+    "yaw_error_mod_90_deg": 0.21450042813290784
+  },
+  {
+    "frame": 10,
+    "object": "sphere",
+    "valid_depth_pixels": 18525,
+    "point_count": 18525,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.49497844835839955,
+      -0.3785832809720515,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.4948935464787136,
+      -0.37222781408180067,
+      0.27199854101437737
+    ],
+    "position_error_m": 0.007029077020820299,
+    "horizontal_error_m": 0.006356033961697264,
+    "source_yaw_deg": 50.601253368904665
+  },
+  {
+    "frame": 10,
+    "object": "cylinder",
+    "valid_depth_pixels": 20764,
+    "point_count": 20764,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.034377712403127925,
+      0.5884894308241438,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.09495453090054617,
+      0.69514377436002,
+      0.275
+    ],
+    "position_error_m": 0.12265683810671882,
+    "horizontal_error_m": 0.12265683810671882,
+    "source_yaw_deg": -53.663917430507766
+  },
+  {
+    "frame": 11,
+    "object": "cube",
+    "valid_depth_pixels": 35969,
+    "point_count": 35969,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.6784791172816387,
+      -0.6767085478905903,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.8077161461640394,
+      -0.5917441610360694,
+      0.275
+    ],
+    "position_error_m": 0.1546646587553704,
+    "horizontal_error_m": 0.1546646587553704,
+    "source_yaw_deg": 22.249628941128265,
+    "estimated_yaw_rad": -1.175949538835078,
+    "ground_truth_yaw_rad": 0.3883292823697078,
+    "yaw_error_mod_90_deg": 0.3734255632662683
+  },
+  {
+    "frame": 11,
+    "object": "sphere",
+    "valid_depth_pixels": 20382,
+    "point_count": 20382,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      0.595099113886667,
+      -0.6536568414404473,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      0.5949466514441258,
+      -0.6499849682922995,
+      0.2700075231088771
+    ],
+    "position_error_m": 0.006199251787181369,
+    "horizontal_error_m": 0.0036750370355242696,
+    "source_yaw_deg": -60.683393891433255
+  },
+  {
+    "frame": 11,
+    "object": "cylinder",
+    "valid_depth_pixels": 20887,
+    "point_count": 20887,
+    "estimate_valid": true,
+    "ground_truth_xyz_m": [
+      -0.154212313447745,
+      0.6807145993448875,
+      0.275
+    ],
+    "estimated_xyz_m": [
+      -0.21356598252884185,
+      0.7806017465113784,
+      0.275
+    ],
+    "position_error_m": 0.1161907922446893,
+    "horizontal_error_m": 0.1161907922446893,
+    "source_yaw_deg": 26.212970294371274
+  }
+]

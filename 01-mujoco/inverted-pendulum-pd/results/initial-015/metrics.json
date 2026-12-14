@@ -1,0 +1,17 @@
+{
+  "timestep_s": 0.002,
+  "duration_s": 6.0,
+  "initial_angle_rad": 0.15,
+  "kp": 18.0,
+  "kd": 4.2,
+  "torque_limit_nm": 8.0,
+  "disturbance_nm": 1.1,
+  "disturbance_interval_s": [
+    3.0,
+    3.08
+  ],
+  "final_angle_rad": 8.676626486145639e-08,
+  "max_abs_angle_after_disturbance_rad": 0.014565256565568492,
+  "settling_time_2pct_s": 0.6200000000000001,
+  "steady_state_rms_angle_rad": 3.0572777317531437e-06
+}

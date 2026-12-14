@@ -1,0 +1,236 @@
+{
+  "id": "franka-panda-ik",
+  "title": "Franka Panda IK Pick and Place",
+  "status": "Completed",
+  "summary": "The simulated Panda grasped, lifted, transferred and released a free rigid cube at two targets. Final XY errors were 7.32 mm and 4.76 mm. Both runs passed the 35 mm XY threshold, 250 mm minimum lift and 140 mm maximum final height.",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU and MuJoCo offscreen rendering",
+    "direct_dependencies": [
+      "mujoco==3.17.0",
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "metrics": [
+    {
+      "target_xy_m": [
+        0.55,
+        0.2
+      ],
+      "placed_xyz_m": [
+        0.5428490780979635,
+        0.1984517807031318,
+        0.11059597327407193
+      ],
+      "horizontal_error_m": 0.007316602151287283,
+      "peak_cube_height_m": 0.29834630661075007,
+      "success": true
+    },
+    {
+      "target_xy_m": [
+        0.68,
+        0.08
+      ],
+      "placed_xyz_m": [
+        0.675291123464622,
+        0.07928994041838086,
+        0.11059597327407195
+      ],
+      "horizontal_error_m": 0.004762111174141532,
+      "peak_cube_height_m": 0.2983741518917058,
+      "success": true
+    }
+  ],
+  "raw_result": "results/trajectory.csv",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "technical_notes": "technical-notes.md",
+  "reproduction": "reproduction.md",
+  "sources": "sources.md",
+  "requirements": "requirements.txt",
+  "config": "configs/environment.json",
+  "media": {
+    "cover": "media/cover.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-approach.png",
+        "webp": "media/screenshots/01-approach.webp",
+        "thumbnail": "media/thumbnails/01-approach.webp",
+        "caption": "The open gripper approaches the cube."
+      },
+      {
+        "png": "media/screenshots/02-descent.png",
+        "webp": "media/screenshots/02-descent.webp",
+        "thumbnail": "media/thumbnails/02-descent.webp",
+        "caption": "The arm descends toward grasp height."
+      },
+      {
+        "png": "media/screenshots/03-grasp.png",
+        "webp": "media/screenshots/03-grasp.webp",
+        "thumbnail": "media/thumbnails/03-grasp.webp",
+        "caption": "The gripper closes on the free cube."
+      },
+      {
+        "png": "media/screenshots/04-lift.png",
+        "webp": "media/screenshots/04-lift.webp",
+        "thumbnail": "media/thumbnails/04-lift.webp",
+        "caption": "The gripper lifts the cube from the table."
+      },
+      {
+        "png": "media/screenshots/05-transfer.png",
+        "webp": "media/screenshots/05-transfer.webp",
+        "thumbnail": "media/thumbnails/05-transfer.webp",
+        "caption": "The arm transfers the cube toward the target."
+      },
+      {
+        "png": "media/screenshots/06-placement.png",
+        "webp": "media/screenshots/06-placement.webp",
+        "thumbnail": "media/thumbnails/06-placement.webp",
+        "caption": "The arm lowers the cube to the placement height."
+      },
+      {
+        "png": "media/screenshots/07-release.png",
+        "webp": "media/screenshots/07-release.webp",
+        "thumbnail": "media/thumbnails/07-release.webp",
+        "caption": "The fingers open to release the cube."
+      },
+      {
+        "png": "media/screenshots/08-retreat.png",
+        "webp": "media/screenshots/08-retreat.webp",
+        "thumbnail": "media/thumbnails/08-retreat.webp",
+        "caption": "The arm retreats after release."
+      },
+      {
+        "png": "media/screenshots/09-trajectory.png",
+        "webp": "media/screenshots/09-trajectory.webp",
+        "thumbnail": "media/thumbnails/09-trajectory.webp",
+        "caption": "Both trials show the recorded XY paths for the gripper and cube."
+      }
+    ]
+  },
+  "category": "01-mujoco",
+  "subtitle": "Custom Implementation / Simulation",
+  "shortDescription": "The simulated Panda grasped, lifted, transferred and released a free rigid cube at two targets. Final XY errors were 7.32 mm and 4.76 mm. Both runs passed the 35 mm XY threshold, 250 mm minimum lift and 140 mm maximum final height.",
+  "description": "Six-dimensional damped least-squares IK combines Cartesian position and rotation-vector residuals. Joint targets drive MuJoCo actuators; the gripper carries the cube through modeled contact. The rendered demonstration shows the simulated scene. The XY chart is derived from the trajectory CSV; crosses indicate commanded targets and rings mark measured placements.",
+  "technicalObjectives": [
+    "The simulated Panda grasped, lifted, transferred and released a free rigid cube at two targets. Final XY errors were 7.32 mm and 4.76 mm. Both runs passed the 35 mm XY threshold, 250 mm minimum lift and 140 mm maximum final height."
+  ],
+  "techStack": [
+    "mujoco==3.17.0",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "Pillow==12.3.0",
+    "matplotlib==3.11.2"
+  ],
+  "implementation": "Six-dimensional damped least-squares IK combines Cartesian position and rotation-vector residuals. Joint targets drive MuJoCo actuators; the gripper carries the cube through modeled contact. The rendered demonstration shows the simulated scene. The XY chart is derived from the trajectory CSV; crosses indicate commanded targets and rings mark measured placements.",
+  "experimentalSetup": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU and MuJoCo offscreen rendering",
+    "direct_dependencies": [
+      "mujoco==3.17.0",
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "results": "The simulated Panda grasped, lifted, transferred and released a free rigid cube at two targets. Final XY errors were 7.32 mm and 4.76 mm. Both runs passed the 35 mm XY threshold, 250 mm minimum lift and 140 mm maximum final height.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-approach.png",
+      "webp": "media/screenshots/01-approach.webp",
+      "thumbnail": "media/thumbnails/01-approach.webp",
+      "caption": "The open gripper approaches the cube."
+    },
+    {
+      "png": "media/screenshots/02-descent.png",
+      "webp": "media/screenshots/02-descent.webp",
+      "thumbnail": "media/thumbnails/02-descent.webp",
+      "caption": "The arm descends toward grasp height."
+    },
+    {
+      "png": "media/screenshots/03-grasp.png",
+      "webp": "media/screenshots/03-grasp.webp",
+      "thumbnail": "media/thumbnails/03-grasp.webp",
+      "caption": "The gripper closes on the free cube."
+    },
+    {
+      "png": "media/screenshots/04-lift.png",
+      "webp": "media/screenshots/04-lift.webp",
+      "thumbnail": "media/thumbnails/04-lift.webp",
+      "caption": "The gripper lifts the cube from the table."
+    },
+    {
+      "png": "media/screenshots/05-transfer.png",
+      "webp": "media/screenshots/05-transfer.webp",
+      "thumbnail": "media/thumbnails/05-transfer.webp",
+      "caption": "The arm transfers the cube toward the target."
+    },
+    {
+      "png": "media/screenshots/06-placement.png",
+      "webp": "media/screenshots/06-placement.webp",
+      "thumbnail": "media/thumbnails/06-placement.webp",
+      "caption": "The arm lowers the cube to the placement height."
+    },
+    {
+      "png": "media/screenshots/07-release.png",
+      "webp": "media/screenshots/07-release.webp",
+      "thumbnail": "media/thumbnails/07-release.webp",
+      "caption": "The fingers open to release the cube."
+    },
+    {
+      "png": "media/screenshots/08-retreat.png",
+      "webp": "media/screenshots/08-retreat.webp",
+      "thumbnail": "media/thumbnails/08-retreat.webp",
+      "caption": "The arm retreats after release."
+    },
+    {
+      "png": "media/screenshots/09-trajectory.png",
+      "webp": "media/screenshots/09-trajectory.webp",
+      "thumbnail": "media/thumbnails/09-trajectory.webp",
+      "caption": "Both trials show the recorded XY paths for the gripper and cube."
+    }
+  ],
+  "screenshotCaptions": [
+    "The open gripper approaches the cube.",
+    "The arm descends toward grasp height.",
+    "The gripper closes on the free cube.",
+    "The gripper lifts the cube from the table.",
+    "The arm transfers the cube toward the target.",
+    "The arm lowers the cube to the placement height.",
+    "The fingers open to release the cube.",
+    "The arm retreats after release.",
+    "Both trials show the recorded XY paths for the gripper and cube."
+  ],
+  "charts": [],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://github.com/google-deepmind/mujoco",
+  "license": "MuJoCo and Panda assets Apache-2.0",
+  "environment": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU and MuJoCo offscreen rendering",
+    "direct_dependencies": [
+      "mujoco==3.17.0",
+      "numpy==2.4.6",
+      "scipy==1.17.1",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "limitations": "Two fixed targets in one simulated scene. Contact friction, calibration and real-hardware performance remain untested.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

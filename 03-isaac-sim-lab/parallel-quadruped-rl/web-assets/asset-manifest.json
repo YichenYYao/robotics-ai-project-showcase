@@ -1,0 +1,636 @@
+{
+  "projectName": "Isaac Lab Unitree Go2 Parallel PPO Locomotion",
+  "projectId": "parallel-quadruped-rl",
+  "category": "03-isaac-sim-lab",
+  "status": "In Progress",
+  "executionMode": "Open-source Reproduction / Training from Scratch / Simulation",
+  "execution": {
+    "execution": "GMU workstation",
+    "device": "RTX 5090 via cuda:0",
+    "versions": [
+      "Ubuntu 24.04.5",
+      "Python 3.12.16",
+      "Isaac Sim 6.2.0.0",
+      "Isaac Lab 28.0.0",
+      "Isaac Lab Tasks 25.2.0",
+      "RSL-RL 5.5.1",
+      "PyTorch 2.11.0+cu130"
+    ]
+  },
+  "source": "https://github.com/isaac-sim/IsaacLab",
+  "license": "Isaac Lab source BSD-3-Clause; Isaac Sim and Go2 asset terms apply. Go2 USD/meshes omitted because redistribution terms were not verified.",
+  "verified": false,
+  "coordinateFrame": "Isaac Lab environment-local world frame; +Z up, XY ground plane",
+  "units": {
+    "time_s": "s",
+    "root_position_m": "m",
+    "root_quaternion": "unitless",
+    "root_linear_velocity_mps": "m/s",
+    "root_angular_velocity_radps": "rad/s",
+    "joint_position_rad": "rad",
+    "joint_velocity_radps": "rad/s",
+    "reward": "task reward",
+    "command_velocity_mps": "m/s",
+    "command_yaw_rate_radps": "rad/s"
+  },
+  "samplingRateHz": 50,
+  "jointNames": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "jointOrder": [
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint"
+  ],
+  "rotationRepresentation": "Root orientation quaternion WXYZ as Isaac Lab root_quat_w; leg/joint grouping is encoded in joint names. Rigid-body hierarchy and geometry were not exported because the remotely served USD redistribution terms were not verified.",
+  "knownLimitations": "One training seed (500 iterations) and one short 120-step evaluation do not establish successful locomotion; logged final success_rate is 0.0. Go2 USD geometry is not redistributed.",
+  "files": [
+    {
+      "path": "screenshots/01-go2-sim-step-000.webp",
+      "type": "webp",
+      "purpose": "Isaac Lab Kit render at the start of the checkpoint 499 evaluation rollout.",
+      "size_bytes": 19090,
+      "sha256": "a43ae0d2a8c87a1a738171899b4e56f7460d7d034c73b35bc459383fba16820d"
+    },
+    {
+      "path": "screenshots/thumbnails/01-go2-sim-step-000.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 2630,
+      "sha256": "6f529f7271a46f3f0d25a44210b63c3be983c58879c705f0bbf71a496a15df75"
+    },
+    {
+      "path": "screenshots/02-go2-sim-step-029.webp",
+      "type": "webp",
+      "purpose": "Go2 articulation during the early phase of the independently evaluated rollout.",
+      "size_bytes": 25904,
+      "sha256": "e9b9b5ecc8edc1a53bca0c3f8ca687b0779eec15c4911a92609cdff519aa7674"
+    },
+    {
+      "path": "screenshots/thumbnails/02-go2-sim-step-029.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 3886,
+      "sha256": "e85c296d901b8799ccfba7beec335af34ab77e00bb048b2a681fba15d0694c3f"
+    },
+    {
+      "path": "screenshots/03-go2-sim-step-059.webp",
+      "type": "webp",
+      "purpose": "Mid-rollout Isaac Lab state; the source is a rendered simulation frame.",
+      "size_bytes": 26204,
+      "sha256": "23c821c30e3725d75847cfbc19cb356823c31f92d2a08ac20ccb3a3d408f0af4"
+    },
+    {
+      "path": "screenshots/thumbnails/03-go2-sim-step-059.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 3848,
+      "sha256": "a31cb7b05f0afe4fcc1cd00f0f2ed5d655c2962ddf822dbdc58574b48df8c59b"
+    },
+    {
+      "path": "screenshots/04-go2-sim-step-089.webp",
+      "type": "webp",
+      "purpose": "Later policy rollout frame recorded by the headless Kit visualizer.",
+      "size_bytes": 26210,
+      "sha256": "6667125af0aa4c2f03506baf72a791aa20d61a4f13cfa890ee2a1b9b93c0b4fe"
+    },
+    {
+      "path": "screenshots/thumbnails/04-go2-sim-step-089.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 3872,
+      "sha256": "4e70f108a787a8d570dcb6792d25684aec73dcc171080ad116c0807e6db12274"
+    },
+    {
+      "path": "screenshots/05-go2-sim-step-119.webp",
+      "type": "webp",
+      "purpose": "Final captured simulation state after 120 policy steps.",
+      "size_bytes": 26414,
+      "sha256": "1911b3d8f3d7ae6432a37bcae0447b441e580a1ac34a60b6731ab5c5a6636b7e"
+    },
+    {
+      "path": "screenshots/thumbnails/05-go2-sim-step-119.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 3858,
+      "sha256": "8a22250a67202e28744ed041f08419e0dccbe3b2c1febbc20c788ff31f87db3d"
+    },
+    {
+      "path": "metrics/ppo-success-rate.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 97785,
+      "sha256": "f51c0d7448edb675d080c212b0f57ba5e6bf4354a1ef24e783d4a97b29075bc4"
+    },
+    {
+      "path": "metrics/ppo-training-loss.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 141322,
+      "sha256": "910db1ff250559eb4e9a54b5e670ca1a4900cf3fc0cc92c25e41f252441a0ad5"
+    },
+    {
+      "path": "metrics/ppo-training-reward.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 92900,
+      "sha256": "231c6783d60e79f2b9def05e7977a3db4afc1ccea984110de4ab8918f25a4da4"
+    },
+    {
+      "path": "metrics/rollout-joint-positions.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 91947,
+      "sha256": "f4ebfe8ed7ea862a46a9a1015f1bdaf6306e564b05341b4d4fe5bdd9920a44f2"
+    },
+    {
+      "path": "metrics/rollout-root-trajectory.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 91671,
+      "sha256": "2d7cbeefb0c3fd7bd2c87f06ba98f23e71a7a495194379f41e478cfecdaa9ecf"
+    },
+    {
+      "path": "metrics/rollout-velocity-tracking.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 114185,
+      "sha256": "ad80bb62d8fd78f3de8c3279e0e93880c7ddd53368c0ef2fddca14efd356a502"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 1376944,
+      "sha256": "14f1ffd24f85a7a4c95ec8e23902c4bf8e28069b057621d76e1f480640a86a19"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 1480,
+      "sha256": "fe0d140f9d60b134661c7031fb254f88afea2ea29739eff589c47cc2893be2e0"
+    },
+    {
+      "path": "metadata/data/results/robot-description.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 1757,
+      "sha256": "1f54cc6ee78a01acf2d76b92713a62bdbeb4ec898057566e78044684e8e75f70"
+    },
+    {
+      "path": "trajectories/results/training-scalars.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 944015,
+      "sha256": "d539e6e00c18b5d00c226620a237465f848c506a14c03eff21a8715e5176786c"
+    },
+    {
+      "path": "metadata/data/runs/eval-01/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 784,
+      "sha256": "06aeb0854b11b5c1db333dbe09cd1f6ddd1229c3e1f24e32524c350a0aed215b"
+    },
+    {
+      "path": "trajectories/runs/eval-01/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 102245,
+      "sha256": "cf69fa22e273343a02c5b61e34731b762ba1436f72ae1392f7e603dad877728e"
+    },
+    {
+      "path": "models/robot-description.json",
+      "type": "json",
+      "purpose": "Extracted Go2 joint order, name grouping and motor configuration; full body hierarchy/geometry not redistributed.",
+      "size_bytes": 1757,
+      "sha256": "1f54cc6ee78a01acf2d76b92713a62bdbeb4ec898057566e78044684e8e75f70"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Current Go2 project metadata",
+      "size_bytes": 18895,
+      "sha256": "661a6c186321c5de34dafddd19beb06063ee2d42b9f817b934eb339515798f96"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 5420,
+      "sha256": "b4a6c404769ee1702dd98bb5d53520e6f536c9c21fcfa41398f293c6828a40d3"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 866,
+      "sha256": "0312971264add6a7d60f51683f9256c7b30980b01b078f6b4af80e5b2e602b7d"
+    },
+    {
+      "path": "metadata/source_code/evaluate_policy.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 4128,
+      "sha256": "14f18a44d86f051d9603660f376a70e1fac15c446a4e83cbf0bba59698fc59d7"
+    },
+    {
+      "path": "metadata/source_code/export_tensorboard.py",
+      "type": "py",
+      "purpose": "TensorBoard scalar export script; raw event file retained in the project only",
+      "size_bytes": 552,
+      "sha256": "85bc46dfe3f5fb6af4249cd1c1acf7a3366b0a66cde12c8aa8ef7ce84ef98149"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 1517,
+      "sha256": "4e556433df24ef033ba0b240af12fe953cc39dfed4f534371983f3381bf29e68"
+    },
+    {
+      "path": "trajectories/runs/guarded-go2-20261214-seed43-easy-curriculum/eval-seed-501/metrics.json",
+      "type": "json",
+      "purpose": "Raw diagnostic evaluation for held-out seed 501; policy did not meet acceptance criteria.",
+      "size_bytes": 5425,
+      "sha256": "cbb65b277882be3bb2e4f4e2bb8c3f8ead66c7869fb3b584cca5a09bafb595a9",
+      "coordinate_frame": "environment-local world frame (+Z up), base-frame velocity error",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "trajectories/runs/guarded-go2-20261214-seed43-easy-curriculum/eval-seed-501/trajectory-env0.csv",
+      "type": "csv",
+      "purpose": "Raw diagnostic evaluation for held-out seed 501; policy did not meet acceptance criteria.",
+      "size_bytes": 83419,
+      "sha256": "49473f883860c194a34822a57b7cd716a1cf0747317e6569b57af18a8616adec",
+      "coordinate_frame": "environment-local world frame (+Z up), base-frame velocity error",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "trajectories/runs/guarded-go2-20261214-seed43-easy-curriculum/eval-seed-502/metrics.json",
+      "type": "json",
+      "purpose": "Raw diagnostic evaluation for held-out seed 502; policy did not meet acceptance criteria.",
+      "size_bytes": 5422,
+      "sha256": "cbc27ca185ceb56663c580628300b96898d8365b3207f72af1d500c4fcf4fb35",
+      "coordinate_frame": "environment-local world frame (+Z up), base-frame velocity error",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "trajectories/runs/guarded-go2-20261214-seed43-easy-curriculum/eval-seed-502/trajectory-env0.csv",
+      "type": "csv",
+      "purpose": "Raw diagnostic evaluation for held-out seed 502; policy did not meet acceptance criteria.",
+      "size_bytes": 83449,
+      "sha256": "ccae17f5f29d85cb37ea1d84acc9c264b867d8178d4382a4f1541371fe9ed4fe",
+      "coordinate_frame": "environment-local world frame (+Z up), base-frame velocity error",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "metadata/data/guarded-go2-20261214-seed43-summary.json",
+      "type": "json",
+      "purpose": "Structured run summary.",
+      "size_bytes": 1634,
+      "sha256": "21e7214ce081dfda6a76217b6cf05734db9261bf092b6d78fbb0371c991a1a2d",
+      "verified": true
+    },
+    {
+      "path": "screenshots/guarded-go2-seed43-heldout-20261214.png",
+      "type": "png",
+      "purpose": "Three held-out tracking/posture metrics against measured acceptance thresholds.",
+      "size_bytes": 99347,
+      "sha256": "77a238a651850410ac2a3eca5d30079f6b926894ccd79cc743a5030f361d8a77",
+      "verified": true
+    },
+    {
+      "path": "screenshots/guarded-go2-seed43-heldout-20261214.webp",
+      "type": "webp",
+      "purpose": "WebP chart of measured held-out Go2 evaluation.",
+      "size_bytes": 47704,
+      "sha256": "c824210aedc378aa1bc0f07d801fd91ecff3944c5382299244b839d75d70c051",
+      "verified": true
+    },
+    {
+      "path": "runs/guarded-go2-low-speed-20261214-seed44-2000it/eval-seed-503/trajectory-env0.csv",
+      "type": "csv",
+      "purpose": "Raw low-speed PPO evaluation seed 503; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 84164,
+      "sha256": "f14012a55ea3d2f04cb0a320f933aac4bf9038b6df111e6c93c3c065ab48184d",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "runs/guarded-go2-low-speed-20261214-seed44-2000it/eval-seed-503/metrics.json",
+      "type": "json",
+      "purpose": "Raw low-speed PPO evaluation seed 503; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 5441,
+      "sha256": "2880e0cb151709ff89d1e12d164b7467b5576ecfc7e54c0fe33644427b6f8649",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "runs/guarded-go2-low-speed-20261214-seed44-2000it/eval-seed-504/trajectory-env0.csv",
+      "type": "csv",
+      "purpose": "Raw low-speed PPO evaluation seed 504; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 84712,
+      "sha256": "04c83fcf5d360d101d0f081499bca25bc21a02d6e197a28009491b86d844d303",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "runs/guarded-go2-low-speed-20261214-seed44-2000it/eval-seed-504/metrics.json",
+      "type": "json",
+      "purpose": "Raw low-speed PPO evaluation seed 504; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 5444,
+      "sha256": "61827113746897f72a5174fcbec8dc2f36d9f34116993429c4074d880728c9d2",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "runs/eval-go2-low-speed-seeds505-506-20261214/eval-seed-505/trajectory-all-envs.csv",
+      "type": "csv",
+      "purpose": "Raw low-speed PPO evaluation seed 505; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 1372034,
+      "sha256": "0c75b4cdc3332a357e316f24f6fb1f3738547fff6a7dd7b3339cf8ba645c3965",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "runs/eval-go2-low-speed-seeds505-506-20261214/eval-seed-505/metrics.json",
+      "type": "json",
+      "purpose": "Raw low-speed PPO evaluation seed 505; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 5444,
+      "sha256": "7bb19eca7385d84a0c32ff3cca69c9440e0eff95eb69ec85261dee5f68fa8af8",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "runs/eval-go2-low-speed-seeds505-506-20261214/eval-seed-506/trajectory-all-envs.csv",
+      "type": "csv",
+      "purpose": "Raw low-speed PPO evaluation seed 506; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 1373416,
+      "sha256": "58880308e679dcc2995af8a8cfc789f69925a618778346f75752f20f0d2c45dd",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "runs/eval-go2-low-speed-seeds505-506-20261214/eval-seed-506/metrics.json",
+      "type": "json",
+      "purpose": "Raw low-speed PPO evaluation seed 506; includes telemetry/metrics; pass/fail is recorded without filtering.",
+      "size_bytes": 5431,
+      "sha256": "b8af762efc3c1c7094294a3bc6bd8b74ccd160cf8263812ef943125cd178cf12",
+      "coordinate_frame": "environment-local world frame (+Z up); velocity error in robot base frame",
+      "units": "m, m/s, rad/s, s",
+      "sampling_rate_hz": 50,
+      "rotation_representation": "WXYZ",
+      "joint_order": "Isaac Lab articulation order",
+      "verified": true
+    },
+    {
+      "path": "metadata/data/guarded-go2-low-speed-20261214-summary.json",
+      "type": "json",
+      "purpose": "Aggregate 54/64 held-out metrics across seeds503-506.",
+      "size_bytes": 2488,
+      "sha256": "098eb425170dcb74da29395396e428c3347d52764f8c7b3eb6473f62cc2f0aeb",
+      "verified": true
+    },
+    {
+      "path": "metadata/data/guarded-go2-low-speed-config.json",
+      "type": "json",
+      "purpose": "Guarded training and evaluation configuration.",
+      "size_bytes": 817,
+      "sha256": "d3d92b7ea61097e1c57dc88dc6a38e4a6683093c8a96ad30f62c3ded262ee594",
+      "verified": true
+    },
+    {
+      "path": "screenshots/go2-ppo-heldout-success-seeds501-506.png",
+      "type": "png",
+      "purpose": "Measured per-seed success rates from held-out outcomes.",
+      "size_bytes": 75120,
+      "sha256": "e7aa171726d3ad62b0b9c00d5f00c7c729741d6c74e460e0571dd1e4c8a41ec0",
+      "verified": true
+    },
+    {
+      "path": "screenshots/go2-ppo-heldout-success-seeds501-506.webp",
+      "type": "webp",
+      "purpose": "WebP chart of measured held-out outcomes.",
+      "size_bytes": 34254,
+      "sha256": "d934a7644f2f7ca4500d927ee5f649404858ba3b829148b9c27f96bd7e39aee6",
+      "verified": true
+    },
+    {
+      "path": "screenshots/06-go2-seed507-native-kit-step-000.png",
+      "type": "png",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 2759,
+      "sha256": "b904f7b454f83c1a1304031467b1d12a62aa859ccc811d1a84b1c261efa59985"
+    },
+    {
+      "path": "screenshots/06-go2-seed507-native-kit-step-000.webp",
+      "type": "webp",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 1700,
+      "sha256": "098804881b7dbb060cb1badc142cea87f2d8cc561dcaa66a3262c4f1e558c086"
+    },
+    {
+      "path": "screenshots/06-go2-seed507-native-kit-step-010.png",
+      "type": "png",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 164445,
+      "sha256": "43756fa3b125a9b8dd354899ee007709146d1c307b9cd10d9eaff702b4196d84"
+    },
+    {
+      "path": "screenshots/06-go2-seed507-native-kit-step-010.webp",
+      "type": "webp",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 18208,
+      "sha256": "5c22455ed4b745f40c4bb0acae1152a77d25b9a1235414bdf00ce1ceb59693da"
+    },
+    {
+      "path": "screenshots/07-go2-seed507-native-kit-step-125.png",
+      "type": "png",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 173503,
+      "sha256": "6ccfa387d8b8d48405c8a338d10a7a81fdf205a6f8c9915b76e214e07976004b"
+    },
+    {
+      "path": "screenshots/07-go2-seed507-native-kit-step-125.webp",
+      "type": "webp",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 18522,
+      "sha256": "515fe3fe5d16bf67717f773b882e4dfeedb5f5094f6bf6718a69c72081851732"
+    },
+    {
+      "path": "screenshots/08-go2-seed507-native-kit-step-250.png",
+      "type": "png",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 160359,
+      "sha256": "eb6a6f955ec1ec37b7da08ad93b031479fc91beca44385650e15f92a235d6b5e"
+    },
+    {
+      "path": "screenshots/08-go2-seed507-native-kit-step-250.webp",
+      "type": "webp",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 19484,
+      "sha256": "b9ce32753611afebefa7dbc9cd72f94aeaba911b1522d8c4f77ccd0a2f385706"
+    },
+    {
+      "path": "screenshots/09-go2-seed507-native-kit-step-375.png",
+      "type": "png",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 166570,
+      "sha256": "2d20931ae732cb4d95399115742c147a2cb23e113688b73ead1ae0c93dfbe6c5"
+    },
+    {
+      "path": "screenshots/09-go2-seed507-native-kit-step-375.webp",
+      "type": "webp",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 19176,
+      "sha256": "c1f98ab129a1c9c741e0a199a91a1549ab296031e886c6c27452df876a04309c"
+    },
+    {
+      "path": "screenshots/10-go2-seed507-native-kit-step-499.png",
+      "type": "png",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 170149,
+      "sha256": "483d4c1d7a88dcdd3b2c968a1ff06aa001078247976fdc08c7d26e70ed82ae06"
+    },
+    {
+      "path": "screenshots/10-go2-seed507-native-kit-step-499.webp",
+      "type": "webp",
+      "purpose": "Real frame captured from the Isaac Lab native Kit seed507 policy playback.",
+      "size_bytes": 19364,
+      "sha256": "8b71d9e8228f97b4e2a04078ba756679c07eda5531bd80a74bcf041f291518d1"
+    },
+    {
+      "path": "screenshots/thumbnails/06-go2-seed507-native-kit-step-000-thumbnail.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview of a real Isaac Lab Kit playback frame.",
+      "size_bytes": 294,
+      "sha256": "502b340f1c0f51f955e97b6989d838e5673f6a5a6fbd064968cc682760d44831"
+    },
+    {
+      "path": "screenshots/thumbnails/06-go2-seed507-native-kit-step-010-thumbnail.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview of a real Isaac Lab Kit playback frame.",
+      "size_bytes": 3632,
+      "sha256": "8b04c2f3994750273701ea571c05c8f79f4a845ce2653b6b5cf64bfccf5c887c"
+    },
+    {
+      "path": "screenshots/thumbnails/07-go2-seed507-native-kit-step-125-thumbnail.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview of a real Isaac Lab Kit playback frame.",
+      "size_bytes": 3650,
+      "sha256": "0e27d1383e6222b7b76e8c67e219f5a4f14ecb64ee9a72745a53bce8f66ad00a"
+    },
+    {
+      "path": "screenshots/thumbnails/08-go2-seed507-native-kit-step-250-thumbnail.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview of a real Isaac Lab Kit playback frame.",
+      "size_bytes": 3630,
+      "sha256": "3c06268e082f8f2eb1008b0a8ea3ea2852d89209b8a35d5db4459794f9294f53"
+    },
+    {
+      "path": "screenshots/thumbnails/09-go2-seed507-native-kit-step-375-thumbnail.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview of a real Isaac Lab Kit playback frame.",
+      "size_bytes": 3664,
+      "sha256": "1ad92c91644b6063cc3fae1a5251fcd7fbecc3dd9f725fe9a15384d9cc6d4ba8"
+    },
+    {
+      "path": "screenshots/thumbnails/10-go2-seed507-native-kit-step-499-thumbnail.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview of a real Isaac Lab Kit playback frame.",
+      "size_bytes": 3794,
+      "sha256": "0d293209532983f1c903550848f50148f73ed74d5b5c17a435f5ce63ff3f826d"
+    },
+    {
+      "path": "videos/go2-seed507-native-kit.mp4",
+      "type": "mp4",
+      "purpose": "Trimmed native Kit playback demo (the black initial startup frame was removed; motion was not sped up).",
+      "size_bytes": 307082,
+      "sha256": "475bcfc65d8bac31dc2e8fc5648a6bf8a26ba2262ee3dc48652f68968b0c75a6"
+    },
+    {
+      "path": "metadata/seed507-native-kit-playback.json",
+      "type": "json",
+      "purpose": "Trimmed native Kit playback demo (the black initial startup frame was removed; motion was not sped up).",
+      "size_bytes": 664,
+      "sha256": "ffd8fbc7370fcba28fb846f63099d93d79a95431e526d473a071a7d2b33eec15"
+    },
+    {
+      "path": "metadata/seed507-transfer-verification.json",
+      "type": "json",
+      "purpose": "SHA-256 verification summary for transferred run assets",
+      "size_bytes": 274,
+      "sha256": "1225693ef823860a779261c799eac5ad20ba76d33d58e2ab504d3d5e21a8a917"
+    }
+  ],
+  "latestExperiment": {
+    "run": "play-go2-low-speed-seed507-video-retry5-20261214",
+    "status": "native Kit playback completed; 500 frames decoded; initial black startup frame excluded from curated demo",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  }
+}

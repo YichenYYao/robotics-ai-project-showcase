@@ -1,0 +1,196 @@
+{
+  "projectName": "Qwen FP32 vs Dynamic INT8 on CPU",
+  "projectId": "llm-quantization",
+  "category": "11-ai-infrastructure",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Pretrained Model Inference",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0"
+    ]
+  },
+  "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Qwen checkpoint Apache-2.0 and PyTorch BSD-3-Clause",
+  "verified": true,
+  "coordinateFrame": null,
+  "units": {
+    "serialized_state_bytes": "bytes",
+    "latency_s": "s",
+    "tokens_per_second": "tokens/s",
+    "prefill_s": "s",
+    "TTFT_ms": "ms",
+    "RSS_MiB": "MiB"
+  },
+  "samplingRateHz": null,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": null,
+  "knownLimitations": "Serialized state size does not measure process RAM. Standalone prefill does not measure end-to-end time to first token. Four keyword checks are a narrow output test.",
+  "files": [
+    {
+      "path": "screenshots/01-serialized-state-mib.webp",
+      "type": "webp",
+      "purpose": "Serialized state size is compared in MiB.",
+      "size_bytes": 25418,
+      "sha256": "9530f9af6b3f1eeb37bb2dde704a112549e6457353b811e7c71caf48ccdf8878"
+    },
+    {
+      "path": "screenshots/thumbnails/01-serialized-state-mib.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 3916,
+      "sha256": "603f0b7b5387fe04b990ddf7f8fed9041f6d5ba8398f99d823b0d9a4dc6111a5"
+    },
+    {
+      "path": "screenshots/02-tokens-per-second.webp",
+      "type": "webp",
+      "purpose": "Throughput uses exactly 16 generated tokens per prompt.",
+      "size_bytes": 29790,
+      "sha256": "e6dccd743d4e396e86036f4dcd824ef720f3a6442eef316f4f1458b03d445a69"
+    },
+    {
+      "path": "screenshots/thumbnails/02-tokens-per-second.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4870,
+      "sha256": "024ec807cc0ecca12b915785e267f5918279e74c92e3b1840ccc60d3dce46766"
+    },
+    {
+      "path": "screenshots/03-mean-latency-s.webp",
+      "type": "webp",
+      "purpose": "Mean generation wall time includes the complete generation call.",
+      "size_bytes": 29764,
+      "sha256": "d1444252e622ab953757326841af83ec4530dcd662eb06dba7933f1a7eb3c87c"
+    },
+    {
+      "path": "screenshots/thumbnails/03-mean-latency-s.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4870,
+      "sha256": "c308dc971f1ffd27c35cdaae8c22dcd8e3108fa188f44502656156bd151ebc82"
+    },
+    {
+      "path": "screenshots/04-mean-prefill-s.webp",
+      "type": "webp",
+      "purpose": "The prefill forward pass is timed independently.",
+      "size_bytes": 31950,
+      "sha256": "7f82fdb520e4932b14aed6d06aeda5bb5cd334d398c2a4a18d79465d40a4e027"
+    },
+    {
+      "path": "screenshots/thumbnails/04-mean-prefill-s.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5006,
+      "sha256": "83520486e358eda534ba5cdc2c14b3199740264ffc278cdd47fdce6db51bf287"
+    },
+    {
+      "path": "screenshots/05-expected-word-hits.webp",
+      "type": "webp",
+      "purpose": "Both modes match three out of four expected keywords.",
+      "size_bytes": 30028,
+      "sha256": "013f5ea731e59c385ed60a6d990decf039544f9cc033c9778ad6c7c511cef85c"
+    },
+    {
+      "path": "screenshots/thumbnails/05-expected-word-hits.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4742,
+      "sha256": "88eb74a383c43ce38e1851edb8bc336c5555ffe9a503f006f3bbbbf1f9a6d8cb"
+    },
+    {
+      "path": "metrics/mean-local-first-token-s.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 69806,
+      "sha256": "76fac2852cf4f27b86c126e2183e046d8bfcd3b20e9cb2d066051e83cce5e298"
+    },
+    {
+      "path": "metrics/peak-sampled-inference-rss-mib.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 75970,
+      "sha256": "cec5483e22224926148796b8d56f9026cbd5eb297e386aafd631b77ed666b6b9"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 501948,
+      "sha256": "f31cf69af27a7a67aa658c217261c879a81293ad6d93ab98c9f9657373424c29"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 487,
+      "sha256": "1dec319fda691b74d35811521e0ea4d8d4a7e1850238a670cf8ebd550c3f0964"
+    },
+    {
+      "path": "metadata/data/results/benchmark.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 2815,
+      "sha256": "6c2b1a7cae464cf34c10d3c843dcdb03960e044875b2259094ff4f35f27c62ac"
+    },
+    {
+      "path": "metadata/data/results/variable-length-benchmark.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 2492,
+      "sha256": "e52f00f1959b8f0dd19409df49b4e9257184033c0bd563dc226c01290a9c86a8"
+    },
+    {
+      "path": "metadata/data/runs/cpu-rss-first-token/results/fp32.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 1303,
+      "sha256": "63b932bbc3186dc3b594bf364e045674d36e8beb0b62983bec5c9fbc7804bff5"
+    },
+    {
+      "path": "metadata/data/runs/cpu-rss-first-token/results/int8.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 1338,
+      "sha256": "db6f72c0dd6f77e76e7290b7d0b2c3c6c631b3f66aedb58d2012d13c2f29d1cc"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 7746,
+      "sha256": "b52afa6693afec081ca9e20b90636d53b71d68073d4f2877ecfe39af4ddcc7af"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 2538,
+      "sha256": "8d6e3f053cd13db334fb9a045201b42baacb9c781ce9c7028eb27ed8088770f5"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 296,
+      "sha256": "092a4336df03035bec5a243272fc14e599e7a56e964e991ee4724f1cb6d01054"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 3533,
+      "sha256": "7cd4e75149307d494a9ff662df1eab8edde9cebb659e7758c393fc421de0b250"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 271,
+      "sha256": "6f1f79dceacff6fe63265a1cad4bec29f329232e0a34ee329f1399885cc33640"
+    }
+  ]
+}

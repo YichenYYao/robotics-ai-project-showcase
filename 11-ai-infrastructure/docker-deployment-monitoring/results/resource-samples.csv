@@ -1,0 +1,21 @@
+timestamp_utc,container,cpu_percent,memory_usage
+2026-12-07T03:50:22Z,portfolio-qwen-inference,175.40%,3.096GiB / 4GiB
+2026-12-07T03:50:22Z,portfolio-prometheus,0.05%,21.47MiB / 512MiB
+2026-12-07T03:50:27Z,portfolio-qwen-inference,0.09%,3.097GiB / 4GiB
+2026-12-07T03:50:27Z,portfolio-prometheus,0.00%,20.7MiB / 512MiB
+2026-12-07T03:50:32Z,portfolio-qwen-inference,0.23%,3.096GiB / 4GiB
+2026-12-07T03:50:32Z,portfolio-prometheus,0.04%,20.93MiB / 512MiB
+2026-12-07T03:50:37Z,portfolio-qwen-inference,0.09%,3.096GiB / 4GiB
+2026-12-07T03:50:37Z,portfolio-prometheus,0.00%,20.72MiB / 512MiB
+2026-12-07T03:50:42Z,portfolio-qwen-inference,0.24%,3.094GiB / 4GiB
+2026-12-07T03:50:42Z,portfolio-prometheus,0.03%,20.23MiB / 512MiB
+2026-12-07T03:50:47Z,portfolio-qwen-inference,0.09%,3.095GiB / 4GiB
+2026-12-07T03:50:47Z,portfolio-prometheus,0.00%,20.24MiB / 512MiB
+2026-12-07T03:50:52Z,portfolio-qwen-inference,0.24%,3.094GiB / 4GiB
+2026-12-07T03:50:52Z,portfolio-prometheus,0.03%,20.23MiB / 512MiB
+2026-12-07T03:50:57Z,portfolio-qwen-inference,0.09%,3.095GiB / 4GiB
+2026-12-07T03:50:57Z,portfolio-prometheus,0.00%,20.47MiB / 512MiB
+2026-12-07T03:51:02Z,portfolio-qwen-inference,0.24%,3.093GiB / 4GiB
+2026-12-07T03:51:02Z,portfolio-prometheus,0.04%,20.01MiB / 512MiB
+2026-12-07T03:51:07Z,portfolio-qwen-inference,0.09%,3.094GiB / 4GiB
+2026-12-07T03:51:07Z,portfolio-prometheus,0.00%,20.01MiB / 512MiB

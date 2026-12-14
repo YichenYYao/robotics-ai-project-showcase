@@ -1,0 +1,263 @@
+{
+  "projectName": "CARLA Autonomous Lane Following",
+  "projectId": "lane-tracking",
+  "category": "04-carla",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "driver": "580.178.04",
+    "versions": [
+      "CARLA 0.9.15",
+      "Python 3.10",
+      "FFmpeg 6.1.1"
+    ]
+  },
+  "source": "https://github.com/carla-simulator/carla/releases/tag/0.9.15",
+  "license": "MIT for CARLA code",
+  "verified": true,
+  "coordinateFrame": "CARLA map/world frame",
+  "units": {
+    "time_s": "s",
+    "x_m": "m",
+    "y_m": "m",
+    "center_x_m": "m",
+    "center_y_m": "m",
+    "lateral_error_m": "m",
+    "speed_m_s": "m/s",
+    "steer": "CARLA normalized steering input"
+  },
+  "samplingRateHz": 20,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": "Yaw is not present in the exported trajectory CSV.",
+  "knownLimitations": "Single non-junction route without other traffic. Lane reference comes from the simulator map. Earlier failed independent trials are retained under runs/.",
+  "files": [
+    {
+      "path": "screenshots/01-frame-0008.webp",
+      "type": "webp",
+      "purpose": "Initial chase-camera view after the vehicle starts controlled motion.",
+      "size_bytes": 341156,
+      "sha256": "e7f0170d847fc54b758c2a9946967c4762e3c2f0211b06135771ac6eb62e99d4"
+    },
+    {
+      "path": "screenshots/thumbnails/01-frame-0008.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 30660,
+      "sha256": "5c57ca06dd5fadf80d8c39e3bb57cbee13f590f40f0448cc39eb6e4f4c5568e3"
+    },
+    {
+      "path": "screenshots/02-frame-0065.webp",
+      "type": "webp",
+      "purpose": "Early closed-loop tracking along the simulator lane.",
+      "size_bytes": 355142,
+      "sha256": "36e5cc4ce100d87ea79a08eef1d26ef5adfe8b38656f61846ed80787a66aa287"
+    },
+    {
+      "path": "screenshots/thumbnails/02-frame-0065.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 32048,
+      "sha256": "d4ae212e1a6636e85867f8c9023af21efe33074dd0325c777310438022320634"
+    },
+    {
+      "path": "screenshots/03-frame-0119.webp",
+      "type": "webp",
+      "purpose": "The vehicle follows the mapped lane mid-run.",
+      "size_bytes": 332844,
+      "sha256": "99f75ad759bf45e025a84976d2158fbdb2110b21570dbf320f4d2e61aa93b7ff"
+    },
+    {
+      "path": "screenshots/thumbnails/03-frame-0119.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 30046,
+      "sha256": "e26d4f61615833edd8b6fb42873e162512351b66e9c8f3c4dd8ee72bdc37fd57"
+    },
+    {
+      "path": "screenshots/04-frame-0173.webp",
+      "type": "webp",
+      "purpose": "The chase camera records continued lane following.",
+      "size_bytes": 346874,
+      "sha256": "140362a823b297dc5ab0feaf3a0241b5b3280bd7fb0ab7d1d4795bb9d6907460"
+    },
+    {
+      "path": "screenshots/thumbnails/04-frame-0173.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 30814,
+      "sha256": "8b636b21fbd1666e281925e5fe8bb00dc56ba26aaca1b9125cc964c342855a9a"
+    },
+    {
+      "path": "screenshots/05-frame-0224.webp",
+      "type": "webp",
+      "purpose": "The vehicle remains centered as the trial progresses.",
+      "size_bytes": 338610,
+      "sha256": "8e61af6909915616558b51cf6b84d463b3c012f58a20cf6c9c028b5447644eb1"
+    },
+    {
+      "path": "screenshots/thumbnails/05-frame-0224.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 30054,
+      "sha256": "54572ad0b19efcefad3dd952fcb418c8ed8ab98cb9765e9308cde58b67e8edd9"
+    },
+    {
+      "path": "screenshots/06-frame-0278.webp",
+      "type": "webp",
+      "purpose": "The camera shows the final segment of the validated run.",
+      "size_bytes": 333266,
+      "sha256": "d75e884682d12bc6eb8ed24206b7a4014907546707305233f2c184baae7db5ea"
+    },
+    {
+      "path": "screenshots/thumbnails/06-frame-0278.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 30376,
+      "sha256": "dc25c694e11dc5d5f9e45ccaeca72712c858e21c1a28843664dc10ccc31bf050"
+    },
+    {
+      "path": "screenshots/07-windshield-view.webp",
+      "type": "webp",
+      "purpose": "An independent validated run captures the same controller from the windshield-mounted RGB camera.",
+      "size_bytes": 428074,
+      "sha256": "9d38b2e981925df8004382d83cef5919f674c28321b5227576b9be10c05bde56"
+    },
+    {
+      "path": "screenshots/thumbnails/07-windshield-view.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 33078,
+      "sha256": "133494eaafe1f5b32960e8a2ceeab74e8dec95f9af84967cbaefef0bf8512cba"
+    },
+    {
+      "path": "metrics/lateral-error.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 88375,
+      "sha256": "8aa9123ea3ae94ce4e3a73f60d22c2be63de78721a8a6010877713278584b275"
+    },
+    {
+      "path": "metrics/route.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 113890,
+      "sha256": "1d55d2654077889512ef1fa9d32f613593ee2c9c0b38ecaeabe9488cc12d7826"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 20508927,
+      "sha256": "6469ca505bdcaa669c7c591bd40480ba3d47244d1145efaf557430a4cc3539e0"
+    },
+    {
+      "path": "videos/demo-gmu-06-first-person.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 28511239,
+      "sha256": "eddc994b7c5ba1d916920e5b2f8cfc077c26cfed0ff78bbe370e8b414ba74939"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 240,
+      "sha256": "88c585f9f2e6bdc81a0dce5df6e08b6aae3390d09b3adf6b1b714ed8ff037656"
+    },
+    {
+      "path": "metadata/data/runs/gmu-01/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 238,
+      "sha256": "e426ec7c11c6f19e814de128c080afb20e7fc29c043b9225bbaeae2c1667f2f6"
+    },
+    {
+      "path": "trajectories/runs/gmu-01/results/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 36495,
+      "sha256": "77eb703776ffb2db81a7c23338206b7b7846acebb16fef34a1166b40effe0505"
+    },
+    {
+      "path": "metadata/data/runs/gmu-02/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 232,
+      "sha256": "96a1383dcf79ad0679fb1af9fdcf1fe47aec64987db05fc29c09aa08ca616d7d"
+    },
+    {
+      "path": "trajectories/runs/gmu-02/results/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 26213,
+      "sha256": "d4e666249706b6d1d51d9bafbbd5577ecf3d8fcece373e0d8e5ed42edc5cc554"
+    },
+    {
+      "path": "metadata/data/runs/gmu-05/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 239,
+      "sha256": "ae3d4ce7ac6f0d699ec961bb07157e12a55b4d253eaa60b87114a4d79e19bc51"
+    },
+    {
+      "path": "trajectories/runs/gmu-05/results/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 46096,
+      "sha256": "2326458e3a2eddbaab409d1a6b150838ec1d6382d56f27c6f4c8178fae282b82"
+    },
+    {
+      "path": "metadata/data/runs/gmu-06-first-person/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 239,
+      "sha256": "5c4664544722fad1cdbfa8c820c52729d195a05cc73ac653aee89f87bbcf730c"
+    },
+    {
+      "path": "trajectories/runs/gmu-06-first-person/results/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 46142,
+      "sha256": "35f0119ffb2cc0de7579ea273c5947d52c2c7862af855190ca047732b0d9f24b"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 5386,
+      "sha256": "c9239df3df2847139cd5895566aa5732d3a75d3035a4642bb68e9c58eb713c5d"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 2437,
+      "sha256": "112c4d97b6c94ccb1136b4e728095220dea8459c84f5e5341ec7b96a992170fd"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 112,
+      "sha256": "b7bdc130d7be35688e080316b48921689d29d7aaf6e03d1a58f2cc90fa31a560"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 5785,
+      "sha256": "06c2ea99478cb43a8e02de77a654e55e9b746c665da5c5001972a945143c6f43"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 401,
+      "sha256": "e9a667284c0a97344d230cf017abd9747cd260098379064c708d96f2a99251e9"
+    }
+  ]
+}

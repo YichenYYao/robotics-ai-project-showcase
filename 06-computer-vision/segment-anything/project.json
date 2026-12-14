@@ -1,0 +1,157 @@
+{
+  "id": "segment-anything",
+  "category": "06-computer-vision",
+  "title": "SAM 2.1 Point-Prompt Image Segmentation",
+  "subtitle": "Foreground vehicle segmentation from positive and negative points",
+  "shortDescription": "Ran official pretrained SAM 2.1 Hiera Base+ on a portfolio-generated CARLA frame; four point prompts yielded a vehicle mask in 84 ms after encoding.",
+  "description": "A project-isolated SAM 2.1 image predictor segments a foreground CARLA vehicle from positive and negative pixel prompts. The real run exports the prompt sequence, selected binary mask, candidate scores, timing, memory measurement, screenshots and a static replay.",
+  "technicalObjectives": [
+    "Run a pretrained promptable segmentation model on the RTX 3090.",
+    "Compare positive-only and positive/negative pixel prompts.",
+    "Export a lossless mask and documented image-coordinate prompts.",
+    "Measure image encoding time, prompt inference time, proposal scores and GPU allocation."
+  ],
+  "techStack": [
+    "Python 3.12.3",
+    "PyTorch 2.7.1+cu128",
+    "torchvision 0.22.1+cu128",
+    "SAM 2.1 Hiera Base+",
+    "CUDA 12.8",
+    "Pillow",
+    "NumPy",
+    "Matplotlib"
+  ],
+  "implementation": "Custom inference and media scripts call the official SAM2ImagePredictor. The image embedding is computed once. Two prompt sets are evaluated; the highest-scoring mask proposal from the positive/negative prompt set is exported as a binary and alpha mask.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "device": "NVIDIA GeForce RTX 3090 (host GPU index 1, visible as CUDA device 0)",
+    "python": "3.12.3",
+    "pytorch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "cuda": "12.8",
+    "sam2_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+    "model": "SAM 2.1 Hiera Base+",
+    "input": "One CARLA 0.9.15 Town10HD_Opt simulator RGB frame at 1920×1080",
+    "aggregateGpuMemoryWatchdogMiB": 30000,
+    "input_source": null
+  },
+  "results": "Actual pretrained inference: image embedding 207.0 ms; positive/negative prompt decode 83.9 ms; selected proposal score 0.878; mask coverage 7.56%; peak allocated VRAM 807 MiB. Proposal score is not a ground-truth accuracy measure.",
+  "metrics": {
+    "model": "SAM 2.1 Hiera Base+",
+    "model_type": "pretrained inference; no fine-tuning",
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "input": "carla-camera-frame.png",
+    "input_source": null,
+    "image_width_px": 1920,
+    "image_height_px": 1080,
+    "coordinate_frame": "image pixel coordinates; origin top-left; x right, y down",
+    "prompt_points_xy_px": [
+      [
+        955.0,
+        745.0
+      ],
+      [
+        1050.0,
+        825.0
+      ],
+      [
+        620.0,
+        760.0
+      ],
+      [
+        1250.0,
+        900.0
+      ]
+    ],
+    "prompt_labels": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "selected_mask_index": 0,
+    "proposal_scores": [
+      0.8784798979759216,
+      0.2554214298725128,
+      0.50372713804245
+    ],
+    "selected_score": 0.8784798979759216,
+    "mask_pixels": 156841,
+    "mask_coverage_fraction": 0.07563705632716049,
+    "image_embedding_seconds": 0.20702765393070877,
+    "prompt_inference_seconds": 0.08389027998782694,
+    "positive_only_inference_seconds": 0.018886545905843377,
+    "peak_allocated_vram_mib": 806.59912109375,
+    "sampling_rate_hz": null,
+    "limitations": [
+      "Single frame and one foreground vehicle; no generalization study.",
+      "User-style points are fixed pixel coordinates in the script, not live GUI input.",
+      "Demo is a replay of saved inference panels, not a live screen recording."
+    ]
+  },
+  "coverImage": "media/screenshots/04-final-vehicle-mask.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-input-point-prompt.png",
+      "webp": "media/screenshots/01-input-point-prompt.webp",
+      "thumbnail": "media/thumbnails/01-input-point-prompt.webp"
+    },
+    {
+      "png": "media/screenshots/02-positive-only-proposal.png",
+      "webp": "media/screenshots/02-positive-only-proposal.webp",
+      "thumbnail": "media/thumbnails/02-positive-only-proposal.webp"
+    },
+    {
+      "png": "media/screenshots/03-positive-negative-prompts.png",
+      "webp": "media/screenshots/03-positive-negative-prompts.webp",
+      "thumbnail": "media/thumbnails/03-positive-negative-prompts.webp"
+    },
+    {
+      "png": "media/screenshots/04-final-vehicle-mask.png",
+      "webp": "media/screenshots/04-final-vehicle-mask.webp",
+      "thumbnail": "media/thumbnails/04-final-vehicle-mask.webp"
+    },
+    {
+      "png": "media/screenshots/05-binary-mask-output.png",
+      "webp": "media/screenshots/05-binary-mask-output.webp",
+      "thumbnail": "media/thumbnails/05-binary-mask-output.webp"
+    },
+    {
+      "png": "media/screenshots/06-inference-metrics.png",
+      "webp": "media/screenshots/06-inference-metrics.webp",
+      "thumbnail": "media/thumbnails/06-inference-metrics.webp"
+    }
+  ],
+  "screenshotCaptions": [
+    "Actual CARLA RGB simulator frame with the positive point prompt placed on the foreground vehicle.",
+    "SAM 2.1 best mask proposal from a single positive point; score and post-encoding inference time are from the run.",
+    "Actual point-prompt result with two positive and two negative image-coordinate prompts.",
+    "Highest-scoring SAM 2.1 foreground vehicle mask overlaid on the simulator image.",
+    "Lossless binary output mask rendered as a standalone result visualization.",
+    "Measured image-encoder time, prompt decoding time, proposal score, mask coverage and peak allocated VRAM."
+  ],
+  "charts": [
+    "media/charts/inference-performance.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "technicalNotesPath": "technical-notes.md",
+  "reproductionPath": "reproduction.md",
+  "metricsPath": "metrics.json",
+  "environment": "environment.json",
+  "status": "Completed",
+  "executionMode": "Pretrained Model Inference / Simulation",
+  "attribution": "SAM 2.1 code and checkpoint are Apache-2.0. Input render comes from this portfolio’s CARLA 0.9.15 simulation; attribute CARLA assets under CC-BY when redistributed. Model weights are not included in the web export.",
+  "originalRepository": "https://github.com/facebookresearch/sam2",
+  "license": "Custom project code: no separate license assigned; SAM 2.1 code and checkpoint: Apache-2.0; CARLA rendered assets: CC-BY with attribution.",
+  "limitations": [
+    "Single frame and one foreground vehicle; no generalization study.",
+    "User-style points are fixed pixel coordinates in the script, not live GUI input.",
+    "Demo is a replay of saved inference panels, not a live screen recording.",
+    "No ground-truth labels were used; no IoU/Dice accuracy claim.",
+    "System-level GPU used memory varies with unrelated processes; only this process allocated 806.6 MiB peak in the measured run."
+  ],
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

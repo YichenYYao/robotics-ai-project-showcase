@@ -1,0 +1,2 @@
+# CARLA Python API is installed from the official CARLA 0.9.15 distribution.
+# Rendering/plotting packages used for portfolio media are specified by each script.

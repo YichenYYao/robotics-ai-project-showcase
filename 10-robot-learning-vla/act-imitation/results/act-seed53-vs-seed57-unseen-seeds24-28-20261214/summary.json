@@ -1,0 +1,368 @@
+{
+  "experiment": "Fresh unseen PushT environment seed block for ACT checkpoint comparison",
+  "dataset": {
+    "repo": "lerobot/pusht",
+    "revision": "v3.0",
+    "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9"
+  },
+  "device": "CPU inference on local workstation",
+  "action_horizon": 25,
+  "environment_seeds": [
+    20261224,
+    20261225,
+    20261226,
+    20261227,
+    20261228
+  ],
+  "episodes_per_seed": 5,
+  "sameSeedArguments": true,
+  "initialStatesProvenPaired": false,
+  "models": {
+    "seed53": {
+      "checkpoint": "runs/act-105k-fresh-coloraug-seed53-4060-20261214/checkpoints/005000/pretrained_model",
+      "episodes": 25,
+      "successes": 2,
+      "successRate": 0.08,
+      "meanReturn": 122.11003430192208,
+      "meanMaximumNormalizedCoverage": 0.780671430681991,
+      "byEnvironmentSeed": [
+        {
+          "environmentSeed": 20261224,
+          "episodes": 5,
+          "successes": 1,
+          "meanReturn": 78.27076941019352,
+          "meanMaximumNormalizedCoverage": 0.6655204077181197
+        },
+        {
+          "environmentSeed": 20261225,
+          "episodes": 5,
+          "successes": 0,
+          "meanReturn": 110.99030965790237,
+          "meanMaximumNormalizedCoverage": 0.6651771633453798
+        },
+        {
+          "environmentSeed": 20261226,
+          "episodes": 5,
+          "successes": 0,
+          "meanReturn": 127.40286998456172,
+          "meanMaximumNormalizedCoverage": 0.8285410909407145
+        },
+        {
+          "environmentSeed": 20261227,
+          "episodes": 5,
+          "successes": 0,
+          "meanReturn": 146.76751048917396,
+          "meanMaximumNormalizedCoverage": 0.8639318274919426
+        },
+        {
+          "environmentSeed": 20261228,
+          "episodes": 5,
+          "successes": 1,
+          "meanReturn": 147.11871196777884,
+          "meanMaximumNormalizedCoverage": 0.880186663913798
+        }
+      ]
+    },
+    "seed57": {
+      "checkpoint": "runs/act-125k-fresh-lowlr-seed57-4060-20261214/checkpoints/020000/pretrained_model",
+      "episodes": 25,
+      "successes": 9,
+      "successRate": 0.36,
+      "meanReturn": 82.85967395795197,
+      "meanMaximumNormalizedCoverage": 0.7171243979730798,
+      "byEnvironmentSeed": [
+        {
+          "environmentSeed": 20261224,
+          "episodes": 5,
+          "successes": 1,
+          "meanReturn": 79.81778121165505,
+          "meanMaximumNormalizedCoverage": 0.6941639512177434
+        },
+        {
+          "environmentSeed": 20261225,
+          "episodes": 5,
+          "successes": 2,
+          "meanReturn": 78.20312922835484,
+          "meanMaximumNormalizedCoverage": 0.7017392619740532
+        },
+        {
+          "environmentSeed": 20261226,
+          "episodes": 5,
+          "successes": 2,
+          "meanReturn": 86.3859654778961,
+          "meanMaximumNormalizedCoverage": 0.777569466917736
+        },
+        {
+          "environmentSeed": 20261227,
+          "episodes": 5,
+          "successes": 2,
+          "meanReturn": 69.63415197232511,
+          "meanMaximumNormalizedCoverage": 0.664978546803758
+        },
+        {
+          "environmentSeed": 20261228,
+          "episodes": 5,
+          "successes": 2,
+          "meanReturn": 100.25734189952875,
+          "meanMaximumNormalizedCoverage": 0.7471707629521085
+        }
+      ]
+    }
+  },
+  "videoValidation": {
+    "expected": 50,
+    "decoded": 50,
+    "clips": [
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261224/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261224/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261224/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261224/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261224/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261225/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261225/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261225/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261225/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261225/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261226/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261226/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261226/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261226/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261226/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261227/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261227/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261227/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261227/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261227/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261228/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261228/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261228/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261228/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed53/seed-20261228/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261224/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261224/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261224/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261224/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261224/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261225/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261225/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261225/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261225/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261225/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261226/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261226/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261226/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261226/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261226/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261227/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261227/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261227/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261227/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261227/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261228/videos/pusht_0/eval_episode_0.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261228/videos/pusht_0/eval_episode_1.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261228/videos/pusht_0/eval_episode_2.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261228/videos/pusht_0/eval_episode_3.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      },
+      {
+        "path": "10-robot-learning-vla/act-imitation/runs/eval-act-seed53-vs-seed57-unseen-seeds24-28-cpu-20261214/seed57/seed-20261228/videos/pusht_0/eval_episode_4.mp4",
+        "decoded": true,
+        "container": "MP4/H.264"
+      }
+    ]
+  }
+}

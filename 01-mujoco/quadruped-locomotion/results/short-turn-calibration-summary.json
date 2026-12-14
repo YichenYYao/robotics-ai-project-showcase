@@ -1,0 +1,44 @@
+{
+  "project": "MuJoCo Go2 short-turn pulse calibration",
+  "coordinateFrame": "MuJoCo world +X forward, +Y left, +Z up",
+  "units": {
+    "time": "s",
+    "length": "m",
+    "angle": "rad"
+  },
+  "quaternionOrder": "WXYZ",
+  "stabilityScreen": {
+    "minimumBaseHeight_m": 0.2,
+    "maximumAbsRoll_rad": 0.8
+  },
+  "trials": [
+    {
+      "label": "long 3.36 s",
+      "run": "yaw-calibration-02",
+      "turn_yaw_change_rad": 0.05104648999999997,
+      "min_base_height_m": 0.05622016,
+      "max_abs_roll_rad": 3.1415926460291805
+    },
+    {
+      "label": "short 0.4 s\nstart 3.6",
+      "run": "yaw-shortturn-p3-start36",
+      "turn_yaw_change_rad": 0.20225927999999999,
+      "min_base_height_m": 0.24956339,
+      "max_abs_roll_rad": 0.231771822694125
+    },
+    {
+      "label": "short 0.4 s\nstart 5.04",
+      "run": "yaw-shortturn-p3-t04",
+      "turn_yaw_change_rad": 0.20271562999999998,
+      "min_base_height_m": 0.24956339,
+      "max_abs_roll_rad": 0.22911937027663545
+    },
+    {
+      "label": "short 0.4 s\nstart 6.6",
+      "run": "yaw-shortturn-p3-start66",
+      "turn_yaw_change_rad": 0.045701990000000026,
+      "min_base_height_m": 0.24956339,
+      "max_abs_roll_rad": 0.2521915229858112
+    }
+  ]
+}

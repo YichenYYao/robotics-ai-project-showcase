@@ -1,0 +1,4 @@
+lerobot[pusht]==0.4.4
+transformers==4.57.6
+gym-pusht==0.1.8
+torch==2.10.0

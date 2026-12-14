@@ -1,0 +1,98 @@
+{
+  "project": "Go2 MuJoCo yaw polarity calibration",
+  "execution_mode": "CPU MuJoCo simulation; custom joint-space PD controller",
+  "coordinate_frame": "MuJoCo world, +X forward, +Y left, +Z up",
+  "angle_unit": "rad",
+  "turn_direction_match_definition": "sign of unwrapped measured yaw change during turn matches mean commanded yaw-rate sign",
+  "stability_screen": {
+    "minimum_base_z_m_gt": 0.2,
+    "maximum_abs_roll_rad_lt": 0.8,
+    "note": "screening thresholds for this short calibration sweep, not a formal safety certification"
+  },
+  "trials": [
+    {
+      "trial": "baseline",
+      "source_run": "results/gmu-cpu-01",
+      "turn_offset_scale": null,
+      "turn_yaw_change_rad": -0.10453656,
+      "requested_yaw_rate_rad_s": 0.38,
+      "turn_direction_match": false,
+      "minimum_root_z_m": 0.24463616,
+      "maximum_abs_roll_rad": 0.25142106,
+      "stability_screen_pass": true,
+      "meets_both_screens": false
+    },
+    {
+      "trial": "offset_scale_-1",
+      "source_run": "results/yaw-calibration-01",
+      "turn_offset_scale": -1.0,
+      "turn_yaw_change_rad": -0.02468706,
+      "requested_yaw_rate_rad_s": 0.38,
+      "turn_direction_match": false,
+      "minimum_root_z_m": 0.24956339,
+      "maximum_abs_roll_rad": 0.37314557,
+      "stability_screen_pass": true,
+      "meets_both_screens": false
+    },
+    {
+      "trial": "offset_scale_-3",
+      "source_run": "results/yaw-calibration-02",
+      "turn_offset_scale": -3.0,
+      "turn_yaw_change_rad": 0.05104649,
+      "requested_yaw_rate_rad_s": 0.38,
+      "turn_direction_match": true,
+      "minimum_root_z_m": 0.05619335,
+      "maximum_abs_roll_rad": 3.14159265,
+      "stability_screen_pass": false,
+      "meets_both_screens": false
+    },
+    {
+      "trial": "offset_scale_-2",
+      "source_run": "results/yaw-calibration-03",
+      "turn_offset_scale": -2.0,
+      "turn_yaw_change_rad": -0.10667326,
+      "requested_yaw_rate_rad_s": 0.38,
+      "turn_direction_match": false,
+      "minimum_root_z_m": 0.0555844,
+      "maximum_abs_roll_rad": 3.14159265,
+      "stability_screen_pass": false,
+      "meets_both_screens": false
+    },
+    {
+      "trial": "offset_scale_-1.2",
+      "source_run": "results/yaw-polarity-sweep-m12",
+      "turn_offset_scale": -1.2,
+      "turn_yaw_change_rad": -0.22402815,
+      "requested_yaw_rate_rad_s": 0.38,
+      "turn_direction_match": false,
+      "minimum_root_z_m": 0.05507348,
+      "maximum_abs_roll_rad": 3.14159265,
+      "stability_screen_pass": false,
+      "meets_both_screens": false
+    },
+    {
+      "trial": "offset_scale_-1.4",
+      "source_run": "results/yaw-polarity-sweep-m14",
+      "turn_offset_scale": -1.4,
+      "turn_yaw_change_rad": -0.38890308,
+      "requested_yaw_rate_rad_s": 0.38,
+      "turn_direction_match": false,
+      "minimum_root_z_m": 0.05529688,
+      "maximum_abs_roll_rad": 3.14159265,
+      "stability_screen_pass": false,
+      "meets_both_screens": false
+    },
+    {
+      "trial": "offset_scale_-1.6",
+      "source_run": "results/yaw-polarity-sweep-m16",
+      "turn_offset_scale": -1.6,
+      "turn_yaw_change_rad": -0.30458247,
+      "requested_yaw_rate_rad_s": 0.38,
+      "turn_direction_match": false,
+      "minimum_root_z_m": 0.05517351,
+      "maximum_abs_roll_rad": 3.14159265,
+      "stability_screen_pass": false,
+      "meets_both_screens": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "projectId": "quadruped-locomotion",
+  "model": "Unitree Go2, MuJoCo Menagerie",
+  "modelRevision": "526cc497b73413ecd990200b926be9357c6e6b26",
+  "modelLicense": "BSD-3-Clause",
+  "executionMode": "Custom Implementation + Simulation",
+  "primaryRun": "results/yaw-shortturn-p3-t04",
+  "executionLocation": "Local Ubuntu 24.04.5 desktop",
+  "device": "CPU, MuJoCo native physics",
+  "python": "3.12.3",
+  "mujoco": "3.17.0",
+  "coordinateFrame": "MuJoCo world: +X forward, +Y left, +Z up",
+  "quaternionOrder": "WXYZ",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "time": "s",
+    "torque": "N\u00b7m"
+  },
+  "sampleRateHz": 50,
+  "physicsDtSeconds": 0.002,
+  "controller": "Diagonal sinusoidal trot targets with joint-space PD and MuJoCo bias-force compensation; a 0.4 s open-loop hip-offset turn pulse at scale -3.0.",
+  "turnTargetYawRateRadPerSecond": 0.38,
+  "turnPulse": {
+    "startTimeSeconds": 5.04,
+    "durationSeconds": 0.4,
+    "measuredYawChangeRad": 0.20271563,
+    "measuredMeanYawRateRadPerSecond": 0.5334621842
+  },
+  "primaryRunResults": {
+    "forwardDisplacementMeters": 2.0509469857924465,
+    "lateralDisplacementMeters": 0.15426932383117545,
+    "minimumBaseHeightMeters": 0.2495633904038805,
+    "maximumAbsoluteRollRadians": 0.2296828652,
+    "finalYawRadians": 0.2659230018,
+    "stabilityScreenPassed": true,
+    "turnDirectionPassed": true
+  },
+  "phaseTimingTrials": [
+    {
+      "label": "long 3.36 s",
+      "run": "yaw-calibration-02",
+      "turn_yaw_change_rad": 0.05104648999999997,
+      "min_base_height_m": 0.05622016,
+      "max_abs_roll_rad": 3.1415926460291805,
+      "executionLocation": "Local Ubuntu 24.04.5 desktop",
+      "executionDevice": "CPU, MuJoCo native physics",
+      "seedParameterUsed": false,
+      "sampleRateHz": 50
+    },
+    {
+      "label": "short 0.4 s\nstart 3.6",
+      "run": "yaw-shortturn-p3-start36",
+      "turn_yaw_change_rad": 0.20225927999999999,
+      "min_base_height_m": 0.24956339,
+      "max_abs_roll_rad": 0.231771822694125,
+      "executionLocation": "Local Ubuntu 24.04.5 desktop",
+      "executionDevice": "CPU, MuJoCo native physics",
+      "seedParameterUsed": false,
+      "sampleRateHz": 50
+    },
+    {
+      "label": "short 0.4 s\nstart 5.04",
+      "run": "yaw-shortturn-p3-t04",
+      "turn_yaw_change_rad": 0.20271562999999998,
+      "min_base_height_m": 0.24956339,
+      "max_abs_roll_rad": 0.22911937027663545,
+      "executionLocation": "Local Ubuntu 24.04.5 desktop",
+      "executionDevice": "CPU, MuJoCo native physics",
+      "seedParameterUsed": false,
+      "sampleRateHz": 50
+    },
+    {
+      "label": "short 0.4 s\nstart 6.6",
+      "run": "yaw-shortturn-p3-start66",
+      "turn_yaw_change_rad": 0.045701990000000026,
+      "min_base_height_m": 0.24956339,
+      "max_abs_roll_rad": 0.2521915229858112,
+      "executionLocation": "Local Ubuntu 24.04.5 desktop",
+      "executionDevice": "CPU, MuJoCo native physics",
+      "seedParameterUsed": false,
+      "sampleRateHz": 50
+    }
+  ],
+  "previousLongTurnFailure": {
+    "run": "results/yaw-calibration-02",
+    "turnDurationSeconds": 3.36,
+    "turnYawChangeRad": 0.05104649,
+    "minimumBaseHeightMeters": 0.05622016,
+    "maximumAbsRollRad": 3.141592646,
+    "stabilityScreenPassed": false
+  },
+  "mediaValidation": {
+    "nativeOffscreenStateReplay": true,
+    "demoCodec": "H.264",
+    "demoResolution": [
+      1920,
+      1080
+    ],
+    "demoFps": 30,
+    "demoDurationSeconds": 20.0,
+    "simulatedDurationSeconds": 12.0,
+    "screenshots": 7,
+    "screenshotsResolution": [
+      1920,
+      1080
+    ],
+    "videoDecodedFrames": 600
+  },
+  "limitations": [
+    "The turn is a calibrated short open-loop pulse; it is not sustained closed-loop heading control.",
+    "Turn response depends on pulse timing relative to gait phase; one phase trial produced weaker yaw and later drift.",
+    "Seed parameter is unused; these are deterministic phase-timing trials, not random-seed robustness tests.",
+    "The longer 3.36-second high-amplitude turn tipped the model.",
+    "No terrain randomization, disturbance recovery, state estimator, or hardware was tested."
+  ]
+}

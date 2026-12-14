@@ -1,0 +1,16 @@
+{
+  "experiment": "ACT PushT independent action-horizon validation4",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "checkpointTrainingSteps": 5000,
+  "trainingLearningRate": 0.000002,
+  "task": "PushT-v0",
+  "device": "cpu",
+  "cudaVisibleDevices": "",
+  "seeds": [1023, 1024, 1025, 1026],
+  "actionHorizons": [100, 25],
+  "episodesPerSeedHorizon": 5,
+  "batchSize": 1,
+  "timeoutPerEvaluationMinutes": 15,
+  "runtimeEnvironment": "Project .venv; LeRobot 0.4.4; PyTorch 2.10.0+cu128 with CUDA disabled; Gymnasium 1.4.0",
+  "outputsPattern": "runs/eval-act-110k-explicit-lr2e6-horizon{horizon}-seed{seed}-validation4"
+}

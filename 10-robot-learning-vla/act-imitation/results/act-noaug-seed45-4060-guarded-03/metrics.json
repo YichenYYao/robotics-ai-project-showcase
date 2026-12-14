@@ -1,0 +1,44 @@
+{
+  "projectId": "act-imitation",
+  "experiment": "Fresh-optimizer 5,000-step ACT fine-tune from the 100,000-step checkpoint with all dataset image transforms disabled",
+  "run": "runs/act-105k-fresh-noaug-seed45-4060-guarded-03",
+  "checkpoint": "runs/act-105k-fresh-noaug-seed45-4060-guarded-03/checkpoints/005000/pretrained_model",
+  "execution": {
+    "trainingSeed": 45,
+    "steps": 5000,
+    "durationSecondsApprox": 198,
+    "batchSize": 2,
+    "optimizer": "fresh AdamW",
+    "learningRate": 5e-06,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU (8 GiB)",
+    "imageAugmentation": "disabled",
+    "config": "configs/train-5000-fresh-noaug-seed45-4060-run03.json"
+  },
+  "training": {
+    "finalLoggedLoss": 0.059,
+    "watchdogLimitMiB": 7000,
+    "watchdogTriggered": false
+  },
+  "evaluation": {
+    "device": "CPU",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009
+    ],
+    "episodes": 80,
+    "successes": 3,
+    "successRatePercent": 3.75,
+    "meanCumulativeReward": 33.74030840544806,
+    "meanMaximumCoverageReward": 0.38090645298445996,
+    "metricsPath": "results/act-noaug-generalization-10seeds/metrics.json"
+  },
+  "interpretation": "No augmentation produced 3/80 successes, compared with color-jitter seed 43 at 4/80 and color-jitter seed 44 at 0/80 on the same ten simulator seeds. Its mean cumulative reward (33.740) exceeded seed 43 (30.389) but was below seed 44 (50.688); maximum coverage (0.3809) was close to seed 43 (0.3840) and below seed 44 (0.5424). Successes occurred only on seeds 1000\u20131002. This is one training seed and does not establish reliability or a general augmentation benefit."
+}

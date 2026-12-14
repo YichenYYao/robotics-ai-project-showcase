@@ -1,0 +1,204 @@
+{
+  "projectName": "SciPy Nonlinear MPC Trajectory Tracking",
+  "projectId": "model-predictive-control",
+  "category": "05-matlab-control",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU nonlinear optimization; workstation RTX GPUs unused",
+    "versions": [
+      "Python 3.12",
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NumPy 1.26.4",
+      "SciPy 1.11.4",
+      "Matplotlib 3.8.4",
+      "Pillow 10.2.0"
+    ]
+  },
+  "source": "https://docs.scipy.org/doc/scipy/reference/optimize.html",
+  "license": "SciPy BSD-3-Clause; original bicycle model and MPC implementation",
+  "verified": true,
+  "coordinateFrame": "Planar world/map frame; x forward, y lateral; yaw about +Z",
+  "units": {
+    "time_s": "s",
+    "x_m,y_m,reference_y_m,lateral_error_m": "m",
+    "yaw_rad,reference_yaw_rad,heading_error_rad,steering_rad": "rad",
+    "reference_curvature_1_m": "1/m"
+  },
+  "samplingRateHz": 20,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": "Planar yaw in radians.",
+  "knownLimitations": "The vehicle is a kinematic bicycle at fixed speed without tire dynamics, actuator lag, sensor noise, collision checking or obstacles. The route is a mathematical curve, not a real road map. There is one disturbance and no baseline controller comparison. This is a custom SciPy implementation, not MATLAB or Simulink.",
+  "files": [
+    {
+      "path": "screenshots/01-route-overview.webp",
+      "type": "webp",
+      "purpose": "Measured bicycle trajectory plotted against the mathematical reference route.",
+      "size_bytes": 40054,
+      "sha256": "1b46b10f2e6272c89802ef2264cf09a0be8ab6dfb841272436655311976e79ba"
+    },
+    {
+      "path": "screenshots/thumbnails/01-route-overview.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5102,
+      "sha256": "37a6291e38582b4e8ce40dc36f9e5598b4fe4f176ca3f3f9ff03b3ac70a3815a"
+    },
+    {
+      "path": "screenshots/02-lateral-error.webp",
+      "type": "webp",
+      "purpose": "Time series of measured lateral tracking error with disturbance time indicated.",
+      "size_bytes": 36732,
+      "sha256": "9620c3746e99046854c3be603291d793215bf571e22b73a27f9f6026d67e4cf3"
+    },
+    {
+      "path": "screenshots/thumbnails/02-lateral-error.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5042,
+      "sha256": "df82a8df2343c0ba2c70a708f6851218593e6a7524ea54a0be0ceb73bfcfddb1"
+    },
+    {
+      "path": "screenshots/03-steering-response.webp",
+      "type": "webp",
+      "purpose": "Bounded steering command selected by the receding-horizon optimizer.",
+      "size_bytes": 43994,
+      "sha256": "f80733e72fb7ba50d186b520916b8c2d4606ba0fd97180a674128c833273a649"
+    },
+    {
+      "path": "screenshots/thumbnails/03-steering-response.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5880,
+      "sha256": "98c3f7bf46db2cb81affbbcd6ee4ede94f7371fa7e12510283ad79e6460f1613"
+    },
+    {
+      "path": "screenshots/04-disturbance-recovery.webp",
+      "type": "webp",
+      "purpose": "Measured lateral error before and after the yaw impulse.",
+      "size_bytes": 46562,
+      "sha256": "5006962b636e8d96a15c0f1fe4f21854723b080dd9e8b8a7e5a97b49a0897011"
+    },
+    {
+      "path": "screenshots/thumbnails/04-disturbance-recovery.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5884,
+      "sha256": "da6d61020cb441ab96604db8647f7a18889fb5f01a99ac4299b38ef4b6b7a209"
+    },
+    {
+      "path": "screenshots/05-controller-configuration.webp",
+      "type": "webp",
+      "purpose": "MPC dynamics, constraints, horizon and disturbance settings used for the run.",
+      "size_bytes": 52224,
+      "sha256": "60a4c675b3c3439d708df6392eb57806f3ce8e3d3d01708f585459a9b1bd8695"
+    },
+    {
+      "path": "screenshots/thumbnails/05-controller-configuration.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6472,
+      "sha256": "9bb011ded3e7ed4f310ff10970014da275100ca69598b03cb03f29bfb5223ed5"
+    },
+    {
+      "path": "metrics/disturbance-recovery.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 69738,
+      "sha256": "4b6f17d3004a5114d97b0aa942eb15d82f4aab33ff34f9eba99916b97555a369"
+    },
+    {
+      "path": "metrics/lateral-error.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 49521,
+      "sha256": "8b6f35626bdd47dca06537b2e97f530e966e8894064c2aed8102aca653574c4c"
+    },
+    {
+      "path": "metrics/route-tracking.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 61831,
+      "sha256": "8022b6cbc57205cf4204fac965e43a26ea9d08c91836de66da362b509b634cf1"
+    },
+    {
+      "path": "metrics/steering-command.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 61935,
+      "sha256": "7f42aa988f91b4e2219d908a0d3cf037072a7491027a2474a04512fafa982dc3"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 216244,
+      "sha256": "0dab4f5d00712b82fde3063c5b68273ec313bc0ad9e759607ebb18c359e2265a"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 674,
+      "sha256": "5b75377728c4508466a4bc0c1b848f906f6537d7cc28ee609da4d93e924d4e3f"
+    },
+    {
+      "path": "metadata/data/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 636,
+      "sha256": "0c515798777f213173976ab625fdeef03c7e1df80cbff0f01b22cdc603536dcc"
+    },
+    {
+      "path": "trajectories/results/trajectory.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 96412,
+      "sha256": "ebc722055899bc2f02a6159e5560a63eef9cc4d29940c3dba1c1012e8aa405aa"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 10249,
+      "sha256": "e2a723c42fa56a51bdcae756e2e71cbc18bfb68e3b60e0ba138d2a231f550000"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 3663,
+      "sha256": "0e0c8c9adfe276c4d2febaf97c70b4fc531403105ce1d4dd152cf2492e2aca07"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 302,
+      "sha256": "c941dc8267cf39f15433eaf0576af42b2408ba41734240e6836d0d0210a46f20"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 3430,
+      "sha256": "3c24b39ffbfe7843e005fa32d73558d16325c0122cdc949b15d6d60e19e853dd"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 402,
+      "sha256": "be237911851c822de8332bc99a0fce1446adb576fab1f2ade2468ddb34f67c1d"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "experiment": "ACT PushT 5 unseen fixed-state episodes at n_action_steps=25",
+  "config": "configs/action-horizon-unseen-fixed-states-20261213.json",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "device": "CPU; local computer",
+  "episodes": 5,
+  "successes": 2,
+  "successRate": 0.4,
+  "meanCumulativeReward": 66.42728502403602,
+  "meanMaximumCoverage": 0.7777755910987898,
+  "resetAssertions": 10,
+  "allStatesAsserted": true,
+  "perEpisode": [
+    {
+      "stateIndex": 0,
+      "sampleSeed": 1028,
+      "horizon": 25,
+      "success": true,
+      "cumulativeReward": 33.7109959834433,
+      "maximumCoverageReward": 1.0,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_0.mp4",
+      "framesDecoded": 115,
+      "codecTag": "h264"
+    },
+    {
+      "stateIndex": 1,
+      "sampleSeed": 1029,
+      "horizon": 25,
+      "success": false,
+      "cumulativeReward": 0.0,
+      "maximumCoverageReward": 0.0,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_1.mp4",
+      "framesDecoded": 300,
+      "codecTag": "h264"
+    },
+    {
+      "stateIndex": 2,
+      "sampleSeed": 1030,
+      "horizon": 25,
+      "success": false,
+      "cumulativeReward": 129.40528799654496,
+      "maximumCoverageReward": 0.9584097482311252,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_2.mp4",
+      "framesDecoded": 300,
+      "codecTag": "h264"
+    },
+    {
+      "stateIndex": 3,
+      "sampleSeed": 1031,
+      "horizon": 25,
+      "success": false,
+      "cumulativeReward": 113.61245375538951,
+      "maximumCoverageReward": 0.9304682072628241,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_3.mp4",
+      "framesDecoded": 300,
+      "codecTag": "h264"
+    },
+    {
+      "stateIndex": 4,
+      "sampleSeed": 1032,
+      "horizon": 25,
+      "success": true,
+      "cumulativeReward": 55.4076873848024,
+      "maximumCoverageReward": 1.0,
+      "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_4.mp4",
+      "framesDecoded": 95,
+      "codecTag": "h264"
+    }
+  ],
+  "videosFullyDecoded": 5
+}

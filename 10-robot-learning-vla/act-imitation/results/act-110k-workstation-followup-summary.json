@@ -1,0 +1,168 @@
+{
+  "projectId": "act-imitation",
+  "task": "LeRobot ACT PushT; 8 evaluation episodes for each seed argument 1000-1004",
+  "baseline105k": {
+    "run": "runs/act-105k-fresh-coloraug-3090-guarded-01",
+    "sourceWorkstationRelativePath": "runs/act-105k-fresh-coloraug-3090-guarded-01",
+    "device": "NVIDIA GeForce RTX 3090 physical GPU 1 for training; CPU for evaluation",
+    "trainingLearningRateEffective": 5e-06,
+    "heldOutSeedArguments": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "episodesPerSeed": 8,
+    "totalEpisodes": 40,
+    "successes": 0,
+    "meanCumulativeReward": 35.19061081678308,
+    "meanMaximumCoverageReward": 0.4446483233968127,
+    "perSeedSummary": [
+      {
+        "seed": 1000,
+        "meanCumulativeReward": 49.470902285396306,
+        "meanMaximumCoverageReward": 0.5297608941454113,
+        "successRatePercent": 1
+      },
+      {
+        "seed": 1001,
+        "meanCumulativeReward": 39.89133002191066,
+        "meanMaximumCoverageReward": 0.5047554757540277,
+        "successRatePercent": 1
+      },
+      {
+        "seed": 1002,
+        "meanCumulativeReward": 39.93108518254918,
+        "meanMaximumCoverageReward": 0.48243870021308666,
+        "successRatePercent": 1
+      },
+      {
+        "seed": 1003,
+        "meanCumulativeReward": 24.87448238930943,
+        "meanMaximumCoverageReward": 0.39085085136908815,
+        "successRatePercent": 1
+      },
+      {
+        "seed": 1004,
+        "meanCumulativeReward": 21.785254204749798,
+        "meanMaximumCoverageReward": 0.3154356955024501,
+        "successRatePercent": 0
+      }
+    ],
+    "notes": "Baseline from the fresh-coloraug run. Reported by seed from workstation evaluation logs.",
+    "successRatePercent": 0.8
+  },
+  "followupPresetOverride": {
+    "run": "runs/act-110k-lowlr-coloraug-3090-guarded-01",
+    "sourceWorkstationRelativePath": "runs/act-110k-lowlr-coloraug-3090-guarded-01",
+    "device": "NVIDIA GeForce RTX 3090 physical GPU 1 for training; CPU for evaluation",
+    "trainingLearningRateEffective": 5e-06,
+    "heldOutSeedArguments": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "episodesPerSeed": 8,
+    "totalEpisodes": 40,
+    "successes": 0,
+    "meanCumulativeReward": 26.8718,
+    "meanMaximumCoverageReward": 0.40831999999999996,
+    "perSeedSummary": [
+      {
+        "seed": 1000,
+        "meanCumulativeReward": 32.647,
+        "meanMaximumCoverageReward": 0.4794,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1001,
+        "meanCumulativeReward": 20.229,
+        "meanMaximumCoverageReward": 0.4128,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1002,
+        "meanCumulativeReward": 27.778,
+        "meanMaximumCoverageReward": 0.441,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1003,
+        "meanCumulativeReward": 28.338,
+        "meanMaximumCoverageReward": 0.393,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1004,
+        "meanCumulativeReward": 25.367,
+        "meanMaximumCoverageReward": 0.3154,
+        "successRatePercent": 0
+      }
+    ],
+    "notes": "Directory name initially said lowlr, but LeRobot training preset overrode the requested 2e-6; checkpoint train_config and training log confirm effective 5e-6. Do not treat this as a 2e-6 run.",
+    "successRatePercent": 0.0
+  },
+  "followupExplicit2e6": {
+    "run": "runs/act-110k-explicit-lr2e6-coloraug-3090-02",
+    "sourceWorkstationRelativePath": "runs/act-110k-explicit-lr2e6-coloraug-3090-02",
+    "device": "NVIDIA GeForce RTX 3090 physical GPU 1 for training; CPU for evaluation",
+    "trainingLearningRateEffective": 2e-06,
+    "heldOutSeedArguments": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "episodesPerSeed": 8,
+    "totalEpisodes": 40,
+    "successes": 0,
+    "meanCumulativeReward": 38.13640657286145,
+    "meanMaximumCoverageReward": 0.4737441025509246,
+    "perSeedSummary": [
+      {
+        "seed": 1000,
+        "meanCumulativeReward": 50.578097101004964,
+        "meanMaximumCoverageReward": 0.5597919035048002,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1001,
+        "meanCumulativeReward": 42.104410697297034,
+        "meanMaximumCoverageReward": 0.5219248987904438,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1002,
+        "meanCumulativeReward": 40.99872242400201,
+        "meanMaximumCoverageReward": 0.48592779284465915,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1003,
+        "meanCumulativeReward": 31.167900523111676,
+        "meanMaximumCoverageReward": 0.4239663089379502,
+        "successRatePercent": 0
+      },
+      {
+        "seed": 1004,
+        "meanCumulativeReward": 25.83290211889159,
+        "meanMaximumCoverageReward": 0.37710960867676946,
+        "successRatePercent": 0
+      }
+    ],
+    "notes": "Training preset disabled and constant scheduler used. Saved checkpoint train_config.json confirms effective 2e-6. No PushT successes in 40 paired-seed episodes.",
+    "successRatePercent": 0.0
+  },
+  "transferStatus": "Complete: both final step-5000 checkpoints, ten 8-episode evaluation folders, logs, launchers and configs were copied through a temporary receive directory; SHA-256 matched for all 146 files. Intermediate checkpoints 001000-004000 were not transferred.",
+  "limitations": [
+    "Seed-group means are descriptive; the held-out evaluation remains 40 episodes per checkpoint.",
+    "No 2e-6 checkpoint completed PushT, despite higher partial reward than the 105k baseline.",
+    "The first follow-up used the LeRobot preset at 5e-6; it is retained and clearly labeled as a configuration override, not low-LR evidence.",
+    "Only final 005000 checkpoints were transferred; intermediate checkpoints remain on the workstation."
+  ],
+  "transferManifest": "results/act-110k-workstation-transfer-verification.json"
+}

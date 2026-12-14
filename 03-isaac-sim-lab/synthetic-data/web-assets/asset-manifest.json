@@ -1,0 +1,924 @@
+{
+  "projectName": "Isaac Sim Synthetic Data Generation",
+  "projectId": "synthetic-data",
+  "category": "03-isaac-sim-lab",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "NVIDIA GeForce RTX 3090",
+    "versions": [
+      "Isaac Sim 6.2.0.0",
+      "Isaac Lab 2.3.2",
+      "Python 3.12",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "NVIDIA Isaac Sim 6.2.0.0",
+      "Isaac Replicator",
+      "NumPy",
+      "Pillow",
+      "FFmpeg"
+    ]
+  },
+  "source": "https://docs.isaacsim.omniverse.nvidia.com/6.2.0/replicator_tutorials/tutorial_replicator_getting_started.html",
+  "license": "NVIDIA Isaac Sim applicable license terms; original scene code",
+  "verified": true,
+  "coordinateFrame": "Isaac Sim stage, Z up, metersPerUnit=1",
+  "units": {
+    "pose.position_m": "m",
+    "pose.yaw_deg": "degrees in manifest",
+    "distance_to_camera_*.npy": "m",
+    "bounding_box_2d_tight_*.npy": "pixel coordinates"
+  },
+  "samplingRateHz": null,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": "Object yaw about stage +Z; annotator boxes are image pixel coordinates.",
+  "knownLimitations": "Only three simple geometric primitives and one camera/viewpoint are used. There are 12 samples, no train/validation split, no occlusion or material/domain randomization study, and no downstream detector training. Treat the depth visualization palette as a display transform; use the original float32 arrays for measurement. RGB is verified in the accepted `gmu-04-pathtrace` run; earlier runs with zero-valued RGB are preserved but excluded from metrics.",
+  "files": [
+    {
+      "path": "screenshots/01-rgb-scene.webp",
+      "type": "webp",
+      "purpose": "Actual Replicator RGB render of the randomized cube, sphere and cylinder scene.",
+      "size_bytes": 29738,
+      "sha256": "1b1729266eb5d4bc5c30f07161adb8c342bb9528bd94afb2e6775b75405eff04"
+    },
+    {
+      "path": "screenshots/thumbnails/01-rgb-scene.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4346,
+      "sha256": "f6d335398262b95f4cb10272e55338e4257dfb059aac88506e8df4437473a93b"
+    },
+    {
+      "path": "screenshots/02-randomized-layout.webp",
+      "type": "webp",
+      "purpose": "A second actual capture shows different object poses, backdrop and lighting values.",
+      "size_bytes": 31898,
+      "sha256": "ef0490542d654c2b7fd2048642dbdec81737c25fd46d6662dc09127b684184bf"
+    },
+    {
+      "path": "screenshots/thumbnails/02-randomized-layout.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4764,
+      "sha256": "5960c0f6f0e99773a2c16e6754968ea657c899ee5112abe57f7cf5ac36e32ce9"
+    },
+    {
+      "path": "screenshots/03-semantic-segmentation.webp",
+      "type": "webp",
+      "purpose": "Colorized semantic segmentation emitted by the Replicator annotator.",
+      "size_bytes": 24360,
+      "sha256": "1ef2ede6daa408249df31b821027cad07eb5af957c53291a42ddffbac4b73c47"
+    },
+    {
+      "path": "screenshots/thumbnails/03-semantic-segmentation.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 3658,
+      "sha256": "acb720edd6d3837883925d03e82b2bcce06ad51f4c4bf1f3e7a506c8e158e15d"
+    },
+    {
+      "path": "screenshots/04-depth-map.webp",
+      "type": "webp",
+      "purpose": "Display color map derived from the saved float32 distance-to-camera depth array.",
+      "size_bytes": 38548,
+      "sha256": "94ee2972a10ff039c1a0e1feb805494bc7fe999bc408bd1484cefd6d3c5238d5"
+    },
+    {
+      "path": "screenshots/thumbnails/04-depth-map.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5544,
+      "sha256": "cdbf46df355e3c3913cf3ecc9be076f139779b92a139bd303fe57eda0e9e88b1"
+    },
+    {
+      "path": "screenshots/05-bounding-boxes.webp",
+      "type": "webp",
+      "purpose": "Tight 2D boxes from the saved annotation array overlaid on the matching RGB frame.",
+      "size_bytes": 35210,
+      "sha256": "dcda69d95287c8bd391b7a520ea52d63bb94b36af0e536557929186abdb7fad1"
+    },
+    {
+      "path": "screenshots/thumbnails/05-bounding-boxes.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5220,
+      "sha256": "3143b3b998e5c261aff440ef1b219c7a014db53a121b4e736c9855f1abc07356"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 377634,
+      "sha256": "abc6d7e90493067ab4aa5de8ccf0a3c5131bc0c52fd42a6461f59941686f7589"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 318,
+      "sha256": "119b522368bd9171197ba5e913e998778a27a4112e4d11184780654d57a864df"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0000.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "e7316ce19f75ffa3dd308b929f7e2db4bdd90e73e2406b471293c13309a4cf5a"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0001.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "e13ef6ce356a5c45f5dc9db3fc78fb8a7595755bbae86114b7f16a6854feb41f"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0002.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "1f7f5208c56b4d5db45a521b993ec1b84145bae576400ab115761779094babf3"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0003.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "45084ce2beea159d69ceb531342f761002ff4c097fcbdbd6b750cd00d22f89fa"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0004.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "f5a02a49fd00fdda49fa0b563e0d5746d941d642bbf4a987a33f9e93015d686e"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0005.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "5bcbbbeac65c80919e873e34a69f1f3bd7309ba717aa2894be651f0a6da542af"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0006.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "70cf0489a7acfd2637b4b2177b1582e46f3b3f05afc82042a53d93b222152bd4"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0007.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "c78d30e8e97967ed4c9705c820bd67edc8a13e7ed1807a391323bcbeb6b4331c"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0008.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "641e206ff7d760fd14839b9ee5620ffcc4c08f08e68255ea952b64544394c998"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0009.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "abd4bbb5adcfd8036ef4879a1c71a93b50f80c789737a1dc967dbfd45f0422b2"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0010.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "be4da8a5dd3a6213c999b56d623ae9aa5ebb737b1f6b4aefcba256aeacb37c31"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_0011.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 328,
+      "sha256": "2c8511c3fdd1039478cf0ac7a294cb596589b2047e37e2c65710a7f801493a4f"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0000.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0001.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0002.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0003.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0004.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0005.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0006.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0007.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0008.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0009.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0010.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_labels_0011.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 78,
+      "sha256": "0b3375720e0fc38630110882839acba015360b58812673e11be62e20cec2e079"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0000.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0001.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0002.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0003.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0004.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0005.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0006.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0007.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0008.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0009.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0010.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/bounding_box_2d_tight_prim_paths_0011.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 51,
+      "sha256": "a4984a8dfa27ba29511101d81080f673280c8035b97292ceb22ce3505a69997a"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0000.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "08b99a1861a3a0108f9358724a48d9f40613f62ba65c1b7160389917060aa9f4"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0001.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "695009edf236b73ea999685ea47a76fb04f74ccb952571093483eaaf233cafb4"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0002.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "ca45c11ea8903a096472492c29a6cb38e206ba198414ac675cf6c77798c4337e"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0003.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "56f0a450f54b00c3241bbbc662cddd955ecec96f9f283fddc59ba837c51490a7"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0004.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "065bc48ddf817b5882c3329c2bac8b57c815c6f51caebbb9a19f2c5c77a736fb"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0005.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "10aa60a93821558d4c0113e3f2098380c30416b3481da76059c77d48a0009dc7"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0006.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "6c6e47f7e7ee1c68306102328f7da55fba15592a8f806364a9641d1a62957e53"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0007.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "0ed78db3a80e4b18e2f819b4fe177b69cfd1990efec143eba7f39db7236c87b9"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0008.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "5970300675e080127316577c0f5857cfc57e7dde9616e5c891c4d05b534ae5ca"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0009.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "b3b710af14da403b3d1175f0e85d1d536bbfd2eb9fb9c523f9c62df471c7adcd"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0010.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "3850803f209b67b7767ad7f00135269e49bc3a9011fa203289734a1b2295f96f"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/distance_to_camera_0011.npy",
+      "type": "npy",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3686528,
+      "sha256": "2bb7022ed92e5b552e751cd3f7ec3979167d19776a98ae3da30a637670a991c4"
+    },
+    {
+      "path": "trajectories/results/runs/gmu-04-pathtrace/dataset/manifest.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 11042,
+      "sha256": "d59918b75df3b4ff62e423d67f61efbe9d87335ce2ad1013a03f88bed00a47b5"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0000.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0001.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0002.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0003.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0004.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0005.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0006.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0007.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0008.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0009.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0010.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "metadata/data/results/runs/gmu-04-pathtrace/dataset/semantic_segmentation_labels_0011.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 213,
+      "sha256": "49955c94010b01e45a0af34da937ca87140436285aecb40e02df1da1886027a3"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0000.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "e7316ce19f75ffa3dd308b929f7e2db4bdd90e73e2406b471293c13309a4cf5a"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0001.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "e13ef6ce356a5c45f5dc9db3fc78fb8a7595755bbae86114b7f16a6854feb41f"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0002.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "1f7f5208c56b4d5db45a521b993ec1b84145bae576400ab115761779094babf3"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0003.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "45084ce2beea159d69ceb531342f761002ff4c097fcbdbd6b750cd00d22f89fa"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0004.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "f5a02a49fd00fdda49fa0b563e0d5746d941d642bbf4a987a33f9e93015d686e"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0005.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "5bcbbbeac65c80919e873e34a69f1f3bd7309ba717aa2894be651f0a6da542af"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0006.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "70cf0489a7acfd2637b4b2177b1582e46f3b3f05afc82042a53d93b222152bd4"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0007.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "c78d30e8e97967ed4c9705c820bd67edc8a13e7ed1807a391323bcbeb6b4331c"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0008.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "641e206ff7d760fd14839b9ee5620ffcc4c08f08e68255ea952b64544394c998"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0009.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "abd4bbb5adcfd8036ef4879a1c71a93b50f80c789737a1dc967dbfd45f0422b2"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0010.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "be4da8a5dd3a6213c999b56d623ae9aa5ebb737b1f6b4aefcba256aeacb37c31"
+    },
+    {
+      "path": "trajectories/synthetic-data/bounding_box_2d_tight_0011.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 328,
+      "sha256": "2c8511c3fdd1039478cf0ac7a294cb596589b2047e37e2c65710a7f801493a4f"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0000.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "08b99a1861a3a0108f9358724a48d9f40613f62ba65c1b7160389917060aa9f4"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0001.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "695009edf236b73ea999685ea47a76fb04f74ccb952571093483eaaf233cafb4"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0002.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "ca45c11ea8903a096472492c29a6cb38e206ba198414ac675cf6c77798c4337e"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0003.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "56f0a450f54b00c3241bbbc662cddd955ecec96f9f283fddc59ba837c51490a7"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0004.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "065bc48ddf817b5882c3329c2bac8b57c815c6f51caebbb9a19f2c5c77a736fb"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0005.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "10aa60a93821558d4c0113e3f2098380c30416b3481da76059c77d48a0009dc7"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0006.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "6c6e47f7e7ee1c68306102328f7da55fba15592a8f806364a9641d1a62957e53"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0007.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "0ed78db3a80e4b18e2f819b4fe177b69cfd1990efec143eba7f39db7236c87b9"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0008.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "5970300675e080127316577c0f5857cfc57e7dde9616e5c891c4d05b534ae5ca"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0009.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "b3b710af14da403b3d1175f0e85d1d536bbfd2eb9fb9c523f9c62df471c7adcd"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0010.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "3850803f209b67b7767ad7f00135269e49bc3a9011fa203289734a1b2295f96f"
+    },
+    {
+      "path": "trajectories/synthetic-data/distance_to_camera_0011.npy",
+      "type": "npy",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 3686528,
+      "sha256": "2bb7022ed92e5b552e751cd3f7ec3979167d19776a98ae3da30a637670a991c4"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0000.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 232410,
+      "sha256": "8516e291817ffbd527ba4c61caef8efcd8a5d3b2d05ed857c113cfdc3d4642e0"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0001.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 242814,
+      "sha256": "6de57e30d908223650a28e712d429d61b64e6c68d5ecaaf32df69ef5bec13a06"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0002.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 247869,
+      "sha256": "f2aa9d7348062e5946cb248ea8abde8174ebfda9227d93fb5d55650753116a35"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0003.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 237803,
+      "sha256": "51941173944b9d747303906b17803039f22a97b14cd073d9941fee3cba1fa68e"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0004.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 239260,
+      "sha256": "ceb13c453ca63016dab6b0c35306fab438b61b6dddd688897221d98a29c59134"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0005.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 233900,
+      "sha256": "88038decc618a4f53ba4b48d392fa8685be24a24f3ea4975967d2bd4cbf9c5ca"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0006.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 242695,
+      "sha256": "809599de5e40441ada53c2924b72b4f4b87cea28238063d4029f5dd1ab909d85"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0007.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 240852,
+      "sha256": "fe44f9fd6317675f4eef9fb7e5bc2ef5ef8a54bbfdf8e8b8beec13763bdc57da"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0008.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 239984,
+      "sha256": "b5e21bd9135f5c5f402efa51b3fdc0b3367086f11298b36558f6fa80ef4a316e"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0009.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 241593,
+      "sha256": "321c61d013047bb498fdb83c7dd4e81864f1015ce89e4f12885bf7bdef2012be"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0010.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 232687,
+      "sha256": "1476804a4ee34c93c2bf1a5f7e4ff96b6a17737e0d703924a50517e7563c7bc5"
+    },
+    {
+      "path": "screenshots/synthetic-data/rgb_0011.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 242557,
+      "sha256": "9359bc6e30713af47c4eba9bfc5a4d14263e9c674b6f17d1a4e148d8dc0c2312"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0000.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 21909,
+      "sha256": "5be1ef71df99b13829a866ef9b18b368d68cd91b85067c93d03a560f8c0c4172"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0001.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22104,
+      "sha256": "1126faaf602084924833c94cd512a8a29829c287c8e6271aba17fca0286853cd"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0002.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22664,
+      "sha256": "691beea3c30b5b5bddb6751eaa5fd69655b693fae5210a347e712943083104fd"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0003.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22570,
+      "sha256": "abd441d5d766e8aa038113ed7b4f29e4ca877ed2a683f0ba962385fe58b01405"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0004.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 21990,
+      "sha256": "0b0925cc1e104545613e81fff291466a628f54c6c355dfc3bb8a9dc4fec7ae9b"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0005.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22163,
+      "sha256": "e26698d5e13186b8ebff7a831e1b1aef003b5ee1122dd859d7b3639a0322a66f"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0006.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22415,
+      "sha256": "53c0eedd40ecfd72a17e97cf9699b3eb360a629e0bb1b8fdefc4a7b2c8419ece"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0007.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 21873,
+      "sha256": "776bedacd5df0d9d68b50d78568b424fbc8238deac77ec34cf23f39eaf13dd38"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0008.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22885,
+      "sha256": "e2fc177105958b41427bf85d61b014b44786f8228bc351003bd51eea3d04d9cc"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0009.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 21893,
+      "sha256": "cb01d2243cb0d5ac2c497c5857746665e1bc60e64d675a9c6754998976ffb15f"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0010.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22607,
+      "sha256": "c367c1bd03865e0d2923f6ec0615043e7c04b47b83749f74ffe2ba7073a7569f"
+    },
+    {
+      "path": "screenshots/synthetic-data/semantic_segmentation_0011.png",
+      "type": "png",
+      "purpose": "Actual synchronized Replicator sample; see project data schema.",
+      "size_bytes": 22635,
+      "sha256": "2311b56afbf091fcd20c142585958775805a501a8f4dc833348c1b3f9fffe1ff"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 11355,
+      "sha256": "4be8d3af2ab477149e40f19a3874a866c985be17639aa48f259ffdfa2459fe96"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 4731,
+      "sha256": "e27b072e53a7e71e8e99bc668c8ab8145ed42aeb2222557670108573582ff26e"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 570,
+      "sha256": "7bd584e4ab3d34ecbee0e73102171e765a2590a632cf435f753bb14fae78181b"
+    },
+    {
+      "path": "metadata/source_code/run-pathtrace.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 4784,
+      "sha256": "cafafe268d5a77bb2d72cbe5d71c36c8239970ce33609ecd0da063de7b18497b"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 478,
+      "sha256": "303135492355c0db5f4aff0ea6265c14d9e1684dd90e92d54035af99559c5e78"
+    }
+  ]
+}

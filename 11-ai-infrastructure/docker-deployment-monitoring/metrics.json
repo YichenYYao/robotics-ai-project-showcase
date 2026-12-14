@@ -1,0 +1,45 @@
+{
+  "run_id": "docker-deploy-run-01",
+  "date_utc": "2026-12-07",
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "execution_device": "CPU only",
+  "gpu_used": false,
+  "benchmark": {
+    "sequential_mean_tokens_per_second": 10.067666666666666,
+    "sequential_mean_latency_s": 1.5973333333333333,
+    "concurrent_mean_latency_s": 3.4078,
+    "total_requests": 5,
+    "concurrency": 2
+  },
+  "conditions": "CPU-only; batch size 1 per request; max_new_tokens=16; fixed prompt; first 3 sequential after warmup, next 2 in parallel",
+  "prometheus": {
+    "target_up": 1.0,
+    "successful_requests": 6.0,
+    "generated_tokens": 144.0,
+    "request_latency_observations": 6.0,
+    "request_latency_sum_s": 17.7555554601131,
+    "sampled_host_cpu_percent": 8.3,
+    "sampled_host_ram_percent": 7.6
+  },
+  "resource_monitoring": {
+    "sampling_rate_hz": 1,
+    "duration_s": 10,
+    "container_observations": 20,
+    "inference_container_cpu_limit_cores": 2,
+    "peak_docker_cpu_percent": 175.4,
+    "inference_container_memory_limit_gib": 4,
+    "peak_inference_container_memory_gib": 3.097,
+    "peak_sample_source": "Docker stats during separate 64-token request",
+    "gpu_vram_mib": null
+  },
+  "deployment": {
+    "docker_engine": "Docker version 29.9.3, build 5457199",
+    "docker_compose": "5.7.0",
+    "prometheus_image": "prom/prometheus:v3.2.1",
+    "inference_image_size_bytes": 1756830734,
+    "ports_bound_to_loopback": true,
+    "model_cache_read_only": true,
+    "container_state_after_capture": "stopped; project-specific compose down"
+  }
+}

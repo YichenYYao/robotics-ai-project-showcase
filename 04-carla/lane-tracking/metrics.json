@@ -1,0 +1,9 @@
+{
+  "server_version": "0.9.15",
+  "map": "Town10HD_Opt",
+  "frames": 300,
+  "distance_m": 47.15974560783621,
+  "rms_lane_center_error_m": 0.014824746586448896,
+  "max_abs_lane_center_error_m": 0.03684498791142521,
+  "collision_events": 0
+}

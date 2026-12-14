@@ -1,0 +1,11 @@
+{
+  "repo_id": "lerobot/pusht",
+  "revision": "v3.0",
+  "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9",
+  "episode_index": 0,
+  "sampling_rate_hz": 10,
+  "coordinate_frame": "PushT simulator image/environment plane",
+  "length_units": "native pixel-like environment units; not meters",
+  "angle_units": "not applicable",
+  "source_type": "public dataset replay"
+}

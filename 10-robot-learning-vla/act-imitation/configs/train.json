@@ -1,0 +1,15 @@
+{
+  "dataset_repo_id": "lerobot/pusht",
+  "dataset_revision": "v3.0",
+  "dataset_commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9",
+  "policy_type": "act",
+  "training_from_scratch": false,
+  "initialization_note": "ACT policy is trained on PushT; the ResNet-18 visual backbone starts from torchvision ImageNet-pretrained weights.",
+  "device": "cuda:0 (host GPU index 1, NVIDIA GeForce RTX 3090)",
+  "batch_size": 16,
+  "steps": 1000,
+  "seed": 42,
+  "push_to_hub": false,
+  "wandb": false,
+  "evaluation_episodes": 8
+}

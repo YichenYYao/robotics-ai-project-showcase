@@ -1,0 +1,17 @@
+{
+  "FP32": {
+    "serialized_state_mib": 1884.6884107589722,
+    "tokens_per_second": 11.598262498450886,
+    "mean_latency_s": 1.379516975248407,
+    "mean_prefill_s": 0.1331384424920543,
+    "expected_word_hits": 3
+  },
+  "Dynamic INT8": {
+    "serialized_state_mib": 861.0620374679565,
+    "tokens_per_second": 21.150874468544284,
+    "mean_latency_s": 0.7564699050053605,
+    "mean_prefill_s": 0.06916305199410999,
+    "expected_word_hits": 3
+  },
+  "quantized_linear_layers": 168
+}

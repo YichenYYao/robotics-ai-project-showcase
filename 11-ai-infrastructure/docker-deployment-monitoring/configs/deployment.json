@@ -1,0 +1,16 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "CPU",
+  "torch_threads": 2,
+  "batch_size": 1,
+  "max_new_tokens": 16,
+  "sequential_requests": 3,
+  "concurrent_requests": 2,
+  "inference_container_cpu_limit": 2.0,
+  "inference_container_memory_limit": "4g",
+  "prometheus_scrape_interval_seconds": 2,
+  "api_bind_address": "127.0.0.1",
+  "api_port": 18080,
+  "prometheus_port": 19090
+}

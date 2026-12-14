@@ -1,0 +1,8 @@
+{
+  "train_examples": 36,
+  "test_examples": 6,
+  "optimizer_steps": 24,
+  "trainable_parameters": 540672,
+  "baseline_exact_match": 4,
+  "adapter_exact_match": 6
+}

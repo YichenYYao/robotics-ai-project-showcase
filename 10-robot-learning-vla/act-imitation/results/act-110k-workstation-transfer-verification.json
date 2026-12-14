@@ -1,0 +1,890 @@
+{
+  "projectId": "act-imitation",
+  "source": "authorized workstation Robotics-AI-Portfolio project tree",
+  "verifiedFileCount": 146,
+  "mismatches": 0,
+  "artifacts": [
+    "Two final step-5000 checkpoints",
+    "Ten held-out evaluation runs (five seed groups per checkpoint)",
+    "Training and evaluation logs",
+    "Launcher scripts and experiment configurations"
+  ],
+  "files": [
+    {
+      "path": "configs/train-act-110k-explicit-lr2e6-coloraug-3090-01.json",
+      "sizeBytes": 3773,
+      "sha256": "2c07d39867c9251ced205c327a8182f418dca554029f5c5a351e54aac072952b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "configs/train-act-110k-explicit-lr2e6-coloraug-3090-02.json",
+      "sizeBytes": 3848,
+      "sha256": "0ed96f19a433cec3a282bca5caffa64b815cb877efca61c159200cff0d28339a",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "configs/train-act-110k-lowlr-coloraug-3090-guarded-01.json",
+      "sizeBytes": 3770,
+      "sha256": "86e7020fc16c343aa66c229fec689c8cb36176aa591bf4d381f8290d3032691b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/act-110k-explicit-lr2e6-coloraug-3090-02.nohup.log",
+      "sizeBytes": 128929,
+      "sha256": "863fb81046cd2cfc3c3a50e1e11ecf846b5a2351c5b557562057ef65475ec5bb",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1001.log",
+      "sizeBytes": 348585,
+      "sha256": "a235a7d5ec84ced3e851a9f63b19fdf2608be63f7d0433fa6a15d5a3a6d46f56",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1002.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1003.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1004.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1002.log",
+      "sizeBytes": 348595,
+      "sha256": "145e917a7d7878c218b4c64d39b0225410fabdd75a9a906ca00a3502dcf19786",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1000.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1001.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1000.log",
+      "sizeBytes": 349245,
+      "sha256": "5dbcccf84989bd323729547b451d04815bb44ab6e550b8bc83f1e0c91036ea80",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1003.log",
+      "sizeBytes": 349649,
+      "sha256": "d409f3bc835564707b577ba7bfbd296da5259fc574c23006c41e144cfc767c4e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1001.log",
+      "sizeBytes": 349131,
+      "sha256": "de0f894d1b80ddd8e9b107431b8026d1ff7419c2b8f13978074aff9c1c0f5d42",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1004.log",
+      "sizeBytes": 348849,
+      "sha256": "5ebf42c6ecc4189336f2c1f09b09cdaf2a0c7d1ca404897db06c57ed79efa1e4",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1002.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1000.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seedpaired-cpu-01.nohup.log",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1004.log",
+      "sizeBytes": 348851,
+      "sha256": "995747817eadbdf01cec0588b9843b6a2d4752d8c87fd8bd35d2e63ba0b64a5e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1000.log",
+      "sizeBytes": 349216,
+      "sha256": "ef010020abda8bc04f54eba5c229e51fc1de61dd78f9045192e8e87ca92f4747",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1004.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1003.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seed-1003.log",
+      "sizeBytes": 348731,
+      "sha256": "e50953f4dc261f04dd6cab880bbe7545a626dde349153331a4fb4bafe485a03e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-explicit-lr2e6-seedpaired-cpu-01.nohup.log",
+      "sizeBytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/act-110k-explicit-lr2e6-coloraug-3090-01.nohup.log",
+      "sizeBytes": 1163,
+      "sha256": "e813ae072d053348613eb9d29d22d4b5fced571662ff0e014efdf26036313c65",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/act-110k-lowlr-coloraug-3090-guarded-01.nohup.log",
+      "sizeBytes": 123647,
+      "sha256": "9560723e1d08129f631e4f81d41b47fec9ad16c1aff1aeb2a14c5b3cd6f0b920",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1002.log",
+      "sizeBytes": 348850,
+      "sha256": "3adb7d6f192b9ad51245eb4b9e22bc8b0bfb3f6fdd206a6a3d4a610da2d00403",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "logs/eval-act-110k-lowlr-coloraug-seed-1001.exit",
+      "sizeBytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "src/train-act-110k-explicit-lr2e6-coloraug-3090-02.sh",
+      "sizeBytes": 1363,
+      "sha256": "fb1294c12c25aed8420fc165f45d50f5462dc85edbe2e692324b8814b393865c",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "src/eval-act-110k-explicit-lr2e6-seedpaired-cpu-01.sh",
+      "sizeBytes": 789,
+      "sha256": "6fb0b80a4de80cbb5e902659ecb1dc1f67297199aa65c19eb86f76179eda5da3",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "src/train-act-110k-explicit-lr2e6-coloraug-3090-01.sh",
+      "sizeBytes": 1280,
+      "sha256": "03aba6b27c31a0a50a8d4027b0281c0d87059acc01e7ae8fd64254cb4aa70490",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "src/train-act-110k-lowlr-coloraug-3090-guarded-01.sh",
+      "sizeBytes": 1199,
+      "sha256": "a9cb31ed730c5f7477732328e212550a99e721755fd6c6a90316e18492235db4",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "src/eval-act-110k-coloraug-seedpaired-cpu-01.sh",
+      "sizeBytes": 792,
+      "sha256": "75d64f98f0ff9233e58e090f775b05c1aecdac0bee7dc611adaae326b9f59aca",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/eval_info.json",
+      "sizeBytes": 5129,
+      "sha256": "b1d9fecbdc229f270497a3e46bc9fbc5cd6297dfae574d7ce5c0542107e63286",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/eval_info.json",
+      "sizeBytes": 5127,
+      "sha256": "00729d847c7ba1ce39ba809c51365642f580f760465b6cdd109b29ea0257499b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/eval_info.json",
+      "sizeBytes": 5129,
+      "sha256": "56823c4a6d88782d7b7546441d59162306e06ac807bd4349735a2fb5664bd6aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/eval_info.json",
+      "sizeBytes": 5126,
+      "sha256": "0f1a65d14513d65fdee5668a06517799edad2140ceba2c78ef296ab636afe0f8",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/eval_info.json",
+      "sizeBytes": 5125,
+      "sha256": "4509e3cc17fb0a88f69299185ae066f5d46f36e88aae63c6419439e35f8877a9",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/eval_info.json",
+      "sizeBytes": 5126,
+      "sha256": "cd41d9d627c7354ec63575d36690d0b4dab6c81d32147fd2669692b90d52bf41",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/eval_info.json",
+      "sizeBytes": 5125,
+      "sha256": "458ead399b245f13640e9dac2cb34b8ad4f4ddd91bb3fc90170bba69d2575c09",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/eval_info.json",
+      "sizeBytes": 5128,
+      "sha256": "9adc8b77c02cfb7ffa0fcadc3b7d0135e51c1457a8d5c21136634ce8f7b387e8",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/eval_info.json",
+      "sizeBytes": 5124,
+      "sha256": "b56b31e379d5b416d232a989181aa10dd1d096eb4cd265c926cd65a8e3a38d62",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/eval_info.json",
+      "sizeBytes": 5127,
+      "sha256": "ec7be210fe870034b4cef7f3e29f9fe14d4177f398153dd1aa499e4d6fcb3d05",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 118807,
+      "sha256": "12e709fddb8c0a245806b0bb84edfb509dcd77e6c8730a683e651f6e1ca82472",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 137192,
+      "sha256": "7463ae2cffeaddd0d3fd3c0625e03165d949cdf9537332b905f7f4247e0b0b92",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 104626,
+      "sha256": "20063cbe9d0113b5825ff75929160fb0094eb850d762ba6c3cb8738535d79085",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 104651,
+      "sha256": "b25bb5df01465409ea3e5944cffe4366433841449f4a80f2165c1427ee7cd369",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 110994,
+      "sha256": "1adee56c19e53a46754cb31aef3461075342333b50c7bbcba11ea8a7fa4ad82b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 113372,
+      "sha256": "5359a6b077b2d903b585fd02189cc2c7735dbcce0994130227f6d21b1fb03ce0",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 86679,
+      "sha256": "1ef3928799299286e5ceea0000ad5787b218f53b104f02067eb9457da383e647",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1004/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 136349,
+      "sha256": "15aefadac9167a0cfa7a6366151a251af14946037e84d13248ba5df869a9fca3",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 102721,
+      "sha256": "8374bbd2d5b85b773e88b52e0df29dd87be9ffef44113cb1d2d454bc59b2c6aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 116289,
+      "sha256": "98eb343af3fb6596bea5f47d37bebb75de5629649668f4e7e4ba02c1e25d00c2",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 99797,
+      "sha256": "5b202eb88efe1e5999e13785efde63b017e7614b988da866001669aa4016e502",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 114409,
+      "sha256": "b2dff9c9c93bfeee2577d49f3e148df5e147b0098a18c8f7eb45d276ded64d95",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 103360,
+      "sha256": "8c8732b041703f14ea654a9e88ce3180402a633b1211d4273c1ba614939459a0",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 91590,
+      "sha256": "cfc1936777381e8554d5946bc8d2db3594d8a82ea17d2bc3738a1aaf6d77ff9e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 109386,
+      "sha256": "0ec6b24cbf7e328a5b5aa2e206e0c84848b7254f1bef73fc681d0d9c38badb1d",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1000/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 104641,
+      "sha256": "b75d92963c0b8c1df4ea20cdf7d110f71c20b06478444a4b7ec33117d0a341fb",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 121673,
+      "sha256": "3ea5173bb8b12de24970eebca8674757ab32b017e16080cad16fa752a6186604",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 91590,
+      "sha256": "cfc1936777381e8554d5946bc8d2db3594d8a82ea17d2bc3738a1aaf6d77ff9e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 116289,
+      "sha256": "98eb343af3fb6596bea5f47d37bebb75de5629649668f4e7e4ba02c1e25d00c2",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 118496,
+      "sha256": "1d0c1305d3fbe89dd28f7b3628745c91bd339f483017b53fa03bce40d2a9015c",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 102721,
+      "sha256": "8374bbd2d5b85b773e88b52e0df29dd87be9ffef44113cb1d2d454bc59b2c6aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 108580,
+      "sha256": "dbd992a4293280d4058c69cc36aa4c889817c72ecb3cf28d4eab69d1a0b3064f",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 114409,
+      "sha256": "b2dff9c9c93bfeee2577d49f3e148df5e147b0098a18c8f7eb45d276ded64d95",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1003/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 109194,
+      "sha256": "77610722ccec53fce25e3d4e247a94c59104ba28c665c76b5f9eb1fd85810a77",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 86679,
+      "sha256": "1ef3928799299286e5ceea0000ad5787b218f53b104f02067eb9457da383e647",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 110994,
+      "sha256": "1adee56c19e53a46754cb31aef3461075342333b50c7bbcba11ea8a7fa4ad82b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 94903,
+      "sha256": "a6a9b86655b90e24831a2f57b31a714492bef79e773e17d0f2a870c56eaaa6a4",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 137192,
+      "sha256": "7463ae2cffeaddd0d3fd3c0625e03165d949cdf9537332b905f7f4247e0b0b92",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 136466,
+      "sha256": "e27790af6ecb6fb845d4b25883fe38c24b8190c2faedf8bb835f5d7469699546",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 118807,
+      "sha256": "12e709fddb8c0a245806b0bb84edfb509dcd77e6c8730a683e651f6e1ca82472",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 104626,
+      "sha256": "20063cbe9d0113b5825ff75929160fb0094eb850d762ba6c3cb8738535d79085",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1002/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 122732,
+      "sha256": "07606da820a782bd4e3fd54fa093ced154e334518e72be4431a5d456d7bab677",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 137192,
+      "sha256": "7463ae2cffeaddd0d3fd3c0625e03165d949cdf9537332b905f7f4247e0b0b92",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 86679,
+      "sha256": "1ef3928799299286e5ceea0000ad5787b218f53b104f02067eb9457da383e647",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 136466,
+      "sha256": "e27790af6ecb6fb845d4b25883fe38c24b8190c2faedf8bb835f5d7469699546",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 118807,
+      "sha256": "12e709fddb8c0a245806b0bb84edfb509dcd77e6c8730a683e651f6e1ca82472",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 104626,
+      "sha256": "20063cbe9d0113b5825ff75929160fb0094eb850d762ba6c3cb8738535d79085",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 104651,
+      "sha256": "b25bb5df01465409ea3e5944cffe4366433841449f4a80f2165c1427ee7cd369",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 110994,
+      "sha256": "1adee56c19e53a46754cb31aef3461075342333b50c7bbcba11ea8a7fa4ad82b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1003/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 94610,
+      "sha256": "b6aeb0fbbc016b1f3c47701283b45c4cf14d8acd851e75a275645b9078a95a17",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/training_state/optimizer_param_groups.json",
+      "sizeBytes": 3263,
+      "sha256": "ab89f65647e4563f45fb650d76ad93fca3a9c40f64b7c59eb44eebc41dd8737f",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/training_state/training_step.json",
+      "sizeBytes": 20,
+      "sha256": "26943212657c128df3bf4b2ac898cdb9c52e4ff4940f1d6b4a7899a672141878",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/training_state/optimizer_state.safetensors",
+      "sizeBytes": 412752084,
+      "sha256": "557ae502b9e3f456f8d9e6e11a084939914c6011dabde3214903c58b392a34ba",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/training_state/rng_state.safetensors",
+      "sizeBytes": 15708,
+      "sha256": "a5257618d194f43c33e1d8a1537146ff55a115f64206645cfca2e97015a216a4",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model/policy_preprocessor.json",
+      "sizeBytes": 1145,
+      "sha256": "39af97ab0d52b54f441fce4925a27b97fd2c20c67f17099d0c63c4746d5169f5",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model/model.safetensors",
+      "sizeBytes": 206666936,
+      "sha256": "a89948682b7a9207f343f80ddcf55c30138ef39fac823bf43c1c41fd35737d53",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model/config.json",
+      "sizeBytes": 1631,
+      "sha256": "d34cb946c84b4dc327155715bbb6afc452c7bc75e2e57474139e939e7d13d471",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "sizeBytes": 4204,
+      "sha256": "bc174a7436ff5075efebe7be7cece5e5d8430658cc9b5314fb8a652eab912d96",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model/train_config.json",
+      "sizeBytes": 4884,
+      "sha256": "bdee0afc712475e14c0588530bf711bdd24e1b24675f6c1ec49147e1852eb0ec",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors",
+      "sizeBytes": 4204,
+      "sha256": "bc174a7436ff5075efebe7be7cece5e5d8430658cc9b5314fb8a652eab912d96",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-lowlr-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model/policy_postprocessor.json",
+      "sizeBytes": 660,
+      "sha256": "9ca3b5a1986e8b6d4f41238446eb7b3637776853102ae7f9e8ba29700e6a2e66",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 114409,
+      "sha256": "b2dff9c9c93bfeee2577d49f3e148df5e147b0098a18c8f7eb45d276ded64d95",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 102721,
+      "sha256": "8374bbd2d5b85b773e88b52e0df29dd87be9ffef44113cb1d2d454bc59b2c6aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 103360,
+      "sha256": "8c8732b041703f14ea654a9e88ce3180402a633b1211d4273c1ba614939459a0",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 91590,
+      "sha256": "cfc1936777381e8554d5946bc8d2db3594d8a82ea17d2bc3738a1aaf6d77ff9e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 109386,
+      "sha256": "0ec6b24cbf7e328a5b5aa2e206e0c84848b7254f1bef73fc681d0d9c38badb1d",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 121673,
+      "sha256": "3ea5173bb8b12de24970eebca8674757ab32b017e16080cad16fa752a6186604",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 116289,
+      "sha256": "98eb343af3fb6596bea5f47d37bebb75de5629649668f4e7e4ba02c1e25d00c2",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1001/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 100019,
+      "sha256": "2753dd3d845ff2c92f995f49aa4b864c13a80353eeb809eedc6cc33b4ea5947b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 110994,
+      "sha256": "1adee56c19e53a46754cb31aef3461075342333b50c7bbcba11ea8a7fa4ad82b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 104626,
+      "sha256": "20063cbe9d0113b5825ff75929160fb0094eb850d762ba6c3cb8738535d79085",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 123382,
+      "sha256": "2b04c7b3db17d4cfc3deee7cab9e88d50c8b473f6f9b30f96ff440ae6ddaabec",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 86679,
+      "sha256": "1ef3928799299286e5ceea0000ad5787b218f53b104f02067eb9457da383e647",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 94903,
+      "sha256": "a6a9b86655b90e24831a2f57b31a714492bef79e773e17d0f2a870c56eaaa6a4",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 137192,
+      "sha256": "7463ae2cffeaddd0d3fd3c0625e03165d949cdf9537332b905f7f4247e0b0b92",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 136466,
+      "sha256": "e27790af6ecb6fb845d4b25883fe38c24b8190c2faedf8bb835f5d7469699546",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1001/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 109669,
+      "sha256": "04b5e57e0f49b93dbdb44ff37a91ed2733ae6633034871f057a135479e0f34a7",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 118496,
+      "sha256": "1d0c1305d3fbe89dd28f7b3628745c91bd339f483017b53fa03bce40d2a9015c",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 121673,
+      "sha256": "3ea5173bb8b12de24970eebca8674757ab32b017e16080cad16fa752a6186604",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 102721,
+      "sha256": "8374bbd2d5b85b773e88b52e0df29dd87be9ffef44113cb1d2d454bc59b2c6aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 108580,
+      "sha256": "dbd992a4293280d4058c69cc36aa4c889817c72ecb3cf28d4eab69d1a0b3064f",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 114409,
+      "sha256": "b2dff9c9c93bfeee2577d49f3e148df5e147b0098a18c8f7eb45d276ded64d95",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 116684,
+      "sha256": "023d149033c8f24e0569860875ba798e5a8dccc84909f9d1fb02881eaff352f1",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 91590,
+      "sha256": "cfc1936777381e8554d5946bc8d2db3594d8a82ea17d2bc3738a1aaf6d77ff9e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1004/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 116645,
+      "sha256": "3924bdd56cf01f6bee37dbfdab23b0206050727a4758322c6d22aad14cc8bd75",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 104626,
+      "sha256": "20063cbe9d0113b5825ff75929160fb0094eb850d762ba6c3cb8738535d79085",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 136466,
+      "sha256": "e27790af6ecb6fb845d4b25883fe38c24b8190c2faedf8bb835f5d7469699546",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 109650,
+      "sha256": "977c3b9d0b99c0e02006227c8008ebf7826f828edea97d72c1fe6318c272c679",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 110994,
+      "sha256": "1adee56c19e53a46754cb31aef3461075342333b50c7bbcba11ea8a7fa4ad82b",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 123382,
+      "sha256": "2b04c7b3db17d4cfc3deee7cab9e88d50c8b473f6f9b30f96ff440ae6ddaabec",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 86679,
+      "sha256": "1ef3928799299286e5ceea0000ad5787b218f53b104f02067eb9457da383e647",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 94903,
+      "sha256": "a6a9b86655b90e24831a2f57b31a714492bef79e773e17d0f2a870c56eaaa6a4",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-lowlr-coloraug-seed-1000/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 107457,
+      "sha256": "e893ecf00b46f74661e68d7f69ff589a2ee430b3fa268163bdd152e6c9dec88e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/training_state/optimizer_param_groups.json",
+      "sizeBytes": 2907,
+      "sha256": "da07bd8f34881e61a9128e3362e7286c751189209f46e719d79b805b9f1639f2",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/training_state/training_step.json",
+      "sizeBytes": 20,
+      "sha256": "26943212657c128df3bf4b2ac898cdb9c52e4ff4940f1d6b4a7899a672141878",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/training_state/scheduler_state.json",
+      "sizeBytes": 236,
+      "sha256": "fd0952900c4fc5ea769dad92bf14a0674d2666dc94d884343f3135f4eee610f4",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/training_state/optimizer_state.safetensors",
+      "sizeBytes": 412752196,
+      "sha256": "274dc57b73ebd82fdb22bf457aeac9b61b515d3d5556d2e00c469febbe59dbb2",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/training_state/rng_state.safetensors",
+      "sizeBytes": 15708,
+      "sha256": "54130f20a95f831d9c198ac4911127456bb5a3f99614004b8b619ded0f4df3e8",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model/policy_preprocessor.json",
+      "sizeBytes": 1145,
+      "sha256": "39af97ab0d52b54f441fce4925a27b97fd2c20c67f17099d0c63c4746d5169f5",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model/model.safetensors",
+      "sizeBytes": 206666936,
+      "sha256": "b8a885e601884fe0e79cd6d89bf31c4a786ce359294687f682f841946863a387",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model/config.json",
+      "sizeBytes": 1631,
+      "sha256": "d34cb946c84b4dc327155715bbb6afc452c7bc75e2e57474139e939e7d13d471",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "sizeBytes": 4204,
+      "sha256": "bc174a7436ff5075efebe7be7cece5e5d8430658cc9b5314fb8a652eab912d96",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model/train_config.json",
+      "sizeBytes": 4976,
+      "sha256": "444e512ba7df696d8cfc984f28747ed83502dcbf65dc9f366a7e5c7139ba6062",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors",
+      "sizeBytes": 4204,
+      "sha256": "bc174a7436ff5075efebe7be7cece5e5d8430658cc9b5314fb8a652eab912d96",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model/policy_postprocessor.json",
+      "sizeBytes": 660,
+      "sha256": "9ca3b5a1986e8b6d4f41238446eb7b3637776853102ae7f9e8ba29700e6a2e66",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_5.mp4",
+      "sizeBytes": 91590,
+      "sha256": "cfc1936777381e8554d5946bc8d2db3594d8a82ea17d2bc3738a1aaf6d77ff9e",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_4.mp4",
+      "sizeBytes": 114409,
+      "sha256": "b2dff9c9c93bfeee2577d49f3e148df5e147b0098a18c8f7eb45d276ded64d95",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_1.mp4",
+      "sizeBytes": 109386,
+      "sha256": "0ec6b24cbf7e328a5b5aa2e206e0c84848b7254f1bef73fc681d0d9c38badb1d",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_6.mp4",
+      "sizeBytes": 121673,
+      "sha256": "3ea5173bb8b12de24970eebca8674757ab32b017e16080cad16fa752a6186604",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_2.mp4",
+      "sizeBytes": 116289,
+      "sha256": "98eb343af3fb6596bea5f47d37bebb75de5629649668f4e7e4ba02c1e25d00c2",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_7.mp4",
+      "sizeBytes": 118496,
+      "sha256": "1d0c1305d3fbe89dd28f7b3628745c91bd339f483017b53fa03bce40d2a9015c",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_3.mp4",
+      "sizeBytes": 102721,
+      "sha256": "8374bbd2d5b85b773e88b52e0df29dd87be9ffef44113cb1d2d454bc59b2c6aa",
+      "verifiedAgainstWorkstation": true
+    },
+    {
+      "path": "runs/eval-act-110k-explicit-lr2e6-seed-1002/videos/pusht_0/eval_episode_0.mp4",
+      "sizeBytes": 103409,
+      "sha256": "81f04a7cece18aff24ed11f39e1d0111bf9aa7f37c77bc2b22ba33482864beab",
+      "verifiedAgainstWorkstation": true
+    }
+  ]
+}

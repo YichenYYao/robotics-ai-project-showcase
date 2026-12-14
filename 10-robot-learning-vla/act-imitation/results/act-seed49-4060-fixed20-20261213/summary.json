@@ -1,0 +1,152 @@
+{
+  "projectId": "act-imitation",
+  "trainingRun": "runs/act-105k-fresh-coloraug-seed49-4060-run06",
+  "evaluationRun": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213",
+  "status": "completed_training_and_evaluation",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU (8 GiB), CUDA physical index 0",
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.10.0+cu128",
+    "lerobot": "0.4.4"
+  },
+  "dataset": "lerobot/pusht v3.0, pinned snapshot b1c3ecbae7f244acc039a3dbc255a00dad1372b9; 206 episodes, 25,650 frames",
+  "initialCheckpoint": "runs/act-100k-cpu-resume-01/checkpoints/100000/pretrained_model",
+  "training": {
+    "steps": 5000,
+    "seed": 49,
+    "batchSize": 2,
+    "optimizer": "AdamW",
+    "learningRate": 5e-06,
+    "augmentation": "ColorJitter, up to three transforms per image",
+    "finalLoss": 0.064,
+    "finalGradientNorm": 8.355,
+    "trainingSeconds": 196,
+    "checkpoint": "runs/act-105k-fresh-coloraug-seed49-4060-run06/checkpoints/005000/pretrained_model"
+  },
+  "evaluation": {
+    "task": "PushT-v0",
+    "episodes": 20,
+    "fixedStatesConfig": "configs/seed49-fixed-unseen20-20261213.json",
+    "stateSet": "Same 20 independently sampled fixed states as seed46 and seed47 evaluations (reset seeds 1043\u20131062)",
+    "actionHorizon": 25,
+    "successes": 7,
+    "successRatePercent": 35.0,
+    "meanCumulativeReward": 78.19245172059975,
+    "meanMaximumCoverage": 0.8036228507433725,
+    "episodeSuccess": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    "episodeCumulativeRewards": [
+      111.54183339152286,
+      0.0,
+      50.51613087070087,
+      153.0997524978493,
+      59.910001124684,
+      0.0,
+      20.325989416141468,
+      25.019904624797572,
+      125.92785905110094,
+      61.20716683391923,
+      87.71607042871051,
+      68.65507973295126,
+      124.58946863026418,
+      90.7723326885525,
+      60.161822517611014,
+      98.65595439378237,
+      64.05348345257377,
+      173.92438237896332,
+      165.20171067783855,
+      22.570091700031405
+    ],
+    "episodeMaximumCoverageRewards": [
+      1.0,
+      0.0,
+      0.5143697235992326,
+      0.9961184280168841,
+      0.8828848413124348,
+      0.0,
+      0.3343427224847971,
+      1.0,
+      0.9990731078243006,
+      1.0,
+      0.9684028733924773,
+      0.9817925501223338,
+      0.9862522235140974,
+      1.0,
+      1.0,
+      0.9819867855992689,
+      0.4587398940248989,
+      1.0,
+      0.9684938649767245,
+      1.0
+    ],
+    "savedVideos": [
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_0.mp4",
+        "frames": 225
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_1.mp4",
+        "frames": 300
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_2.mp4",
+        "frames": 300
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_3.mp4",
+        "frames": 300
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_4.mp4",
+        "frames": 300
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_5.mp4",
+        "frames": 300
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_6.mp4",
+        "frames": 300
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_7.mp4",
+        "frames": 143
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_8.mp4",
+        "frames": 300
+      },
+      {
+        "path": "runs/eval-act-seed49-fixed-unseen20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_9.mp4",
+        "frames": 123
+      }
+    ]
+  },
+  "limitations": "One training seed; 20 fixed evaluation states. Seed49 success was 7/20, matching seed46, while seed47 was 5/20 on the same states. Reward and coverage differ, so this does not establish reliable task completion or a stable improvement.",
+  "media": {
+    "chart": "media/charts/act-seed49-fixed20-comparison-20261213.png",
+    "chartWebp": "media/charts/act-seed49-fixed20-comparison-20261213.webp",
+    "contactSheet": "media/screenshots/20-act-seed49-fixedstate-rollout-frames.png",
+    "contactSheetCaption": "Actual final frames from ten saved seed49 PushT evaluation videos; labels show each clip outcome."
+  }
+}

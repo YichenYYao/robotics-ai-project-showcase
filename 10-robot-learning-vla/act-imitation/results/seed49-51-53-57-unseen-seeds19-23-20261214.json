@@ -1,0 +1,373 @@
+{
+  "experiment": "ACT checkpoint continuation; common unseen randomized PushT seeds",
+  "dataset": {
+    "repo": "lerobot/pusht",
+    "revision": "v3.0",
+    "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9"
+  },
+  "device": "CPU inference",
+  "action_horizon": 25,
+  "environment_seeds": [
+    20261219,
+    20261220,
+    20261221,
+    20261222,
+    20261223
+  ],
+  "episodes_per_seed": 5,
+  "models": {
+    "seed49": {
+      "training_seed": 49,
+      "episodes": 25,
+      "successes": 4,
+      "success_rate_percent": 16.0,
+      "mean_return": 78.89062030567766,
+      "mean_max_normalized_coverage": 0.8185214143309127,
+      "by_environment_seed": {
+        "20261219": {
+          "episodes": 5,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_return": 85.35148628168203,
+          "mean_max_normalized_coverage": 0.7706045852494375,
+          "eval_info": "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261220": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 68.2746694350457,
+          "mean_max_normalized_coverage": 0.7840224218151455,
+          "eval_info": "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261221": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 83.44337098854854,
+          "mean_max_normalized_coverage": 0.8492067840197364,
+          "eval_info": "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261222": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 73.5629125766898,
+          "mean_max_normalized_coverage": 0.7851541427195995,
+          "eval_info": "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261223": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 83.82066224642219,
+          "mean_max_normalized_coverage": 0.9036191378506447,
+          "eval_info": "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        }
+      }
+    },
+    "seed51": {
+      "training_seed": 51,
+      "episodes": 25,
+      "successes": 5,
+      "success_rate_percent": 20.0,
+      "mean_return": 87.05688931270832,
+      "mean_max_normalized_coverage": 0.8033840547294472,
+      "by_environment_seed": {
+        "20261219": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 100.0566488828713,
+          "mean_max_normalized_coverage": 0.8981522437019773,
+          "eval_info": "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261220": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 90.60007345481209,
+          "mean_max_normalized_coverage": 0.8981522437019773,
+          "eval_info": "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261221": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 76.00163284486834,
+          "mean_max_normalized_coverage": 0.7771829018851837,
+          "eval_info": "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261222": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 78.62723520498571,
+          "mean_max_normalized_coverage": 0.7535799309000265,
+          "eval_info": "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261223": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 89.99885617600415,
+          "mean_max_normalized_coverage": 0.6898529534580711,
+          "eval_info": "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        }
+      }
+    },
+    "seed53": {
+      "training_seed": 53,
+      "episodes": 25,
+      "successes": 8,
+      "success_rate_percent": 32.0,
+      "mean_return": 63.54666870681486,
+      "mean_max_normalized_coverage": 0.8304323954832526,
+      "by_environment_seed": {
+        "20261219": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 73.8704644660075,
+          "mean_max_normalized_coverage": 0.914734078328924,
+          "eval_info": "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261220": {
+          "episodes": 5,
+          "successes": 2,
+          "success_rate_percent": 40.0,
+          "mean_return": 65.58258173711121,
+          "mean_max_normalized_coverage": 0.9578850563598063,
+          "eval_info": "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261221": {
+          "episodes": 5,
+          "successes": 2,
+          "success_rate_percent": 40.0,
+          "mean_return": 52.12189357216427,
+          "mean_max_normalized_coverage": 0.7858385794956757,
+          "eval_info": "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261222": {
+          "episodes": 5,
+          "successes": 2,
+          "success_rate_percent": 40.0,
+          "mean_return": 58.72932447948844,
+          "mean_max_normalized_coverage": 0.7549795498268562,
+          "eval_info": "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261223": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 67.42907927930285,
+          "mean_max_normalized_coverage": 0.7387247134050009,
+          "eval_info": "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        }
+      }
+    },
+    "seed57": {
+      "training_seed": 57,
+      "episodes": 25,
+      "successes": 8,
+      "success_rate_percent": 32.0,
+      "mean_return": 62.53778366687435,
+      "mean_max_normalized_coverage": 0.77681545166854,
+      "by_environment_seed": {
+        "20261219": {
+          "episodes": 5,
+          "successes": 2,
+          "success_rate_percent": 40.0,
+          "mean_return": 55.725061704383386,
+          "mean_max_normalized_coverage": 0.788214309336479,
+          "eval_info": "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261220": {
+          "episodes": 5,
+          "successes": 2,
+          "success_rate_percent": 40.0,
+          "mean_return": 69.7645964526704,
+          "mean_max_normalized_coverage": 0.9064612703585794,
+          "eval_info": "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261221": {
+          "episodes": 5,
+          "successes": 2,
+          "success_rate_percent": 40.0,
+          "mean_return": 57.16930883235679,
+          "mean_max_normalized_coverage": 0.7913234036579606,
+          "eval_info": "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261222": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 63.625383646801446,
+          "mean_max_normalized_coverage": 0.7039143237719385,
+          "eval_info": "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        },
+        "20261223": {
+          "episodes": 5,
+          "successes": 1,
+          "success_rate_percent": 20.0,
+          "mean_return": 66.40456769815972,
+          "mean_max_normalized_coverage": 0.6941639512177434,
+          "eval_info": "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+          "videos": [
+            "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+            "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+            "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+            "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+            "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+          ]
+        }
+      }
+    }
+  },
+  "seed57_training": {
+    "initial_checkpoint": "runs/act-105k-fresh-coloraug-seed53-4060-20261214/checkpoints/005000/pretrained_model",
+    "continuation_steps": 20000,
+    "total_updates_nominal": 125000,
+    "training_seed": 57,
+    "batch_size": 2,
+    "learning_rate": 2e-06,
+    "scheduler": "constant",
+    "augmentation": "ColorJitter",
+    "last_logged_loss": 0.055,
+    "device": "local RTX 4060 Laptop GPU"
+  },
+  "interpretation": "The seed57 continuation is compared on the same 25 held-out episodes as seeds49/51/53. Small seed count and variation mean this is exploratory; environment-reported success is distinct from partial coverage reward."
+}

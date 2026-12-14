@@ -1,0 +1,99 @@
+{
+  "projectId": "act-imitation",
+  "experiment": "ACT 5k fresh-optimizer fine-tune with color-only augmentation",
+  "trainingRun": "runs/act-105k-fresh-coloraug-3090-guarded-01",
+  "checkpoint": "runs/act-105k-fresh-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model",
+  "initialWeights": "runs/act-100k-cpu-resume-01/checkpoints/100000/pretrained_model",
+  "training": {
+    "requestedSteps": 5000,
+    "completedSteps": 5000,
+    "trainingSeed": 43,
+    "batchSize": 8,
+    "optimizer": "AdamW fresh optimizer",
+    "learningRate": 5e-06,
+    "augmentation": "brightness/contrast/saturation/hue color jitter only",
+    "executionDevice": "RTX 3090 physical index 1",
+    "durationSeconds": 146,
+    "finalLoggedLoss": 0.057,
+    "watchdogLimitMiB": 20000,
+    "watchdogTriggered": false
+  },
+  "evaluation": {
+    "environment": "Gymnasium PushT-v0",
+    "device": "CPU",
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "episodesPerSeed": 8,
+    "episodes": 40,
+    "successes": 4,
+    "successRatePercent": 10.0,
+    "meanCumulativeReward": 35.19061081678308,
+    "meanMaximumCoverageReward": 0.4446483233968127,
+    "perSeed": [
+      {
+        "seed": 1000,
+        "episodes": 8,
+        "successes": 1,
+        "successRatePercent": 12.5,
+        "meanCumulativeReward": 49.470902285396306,
+        "meanMaximumCoverageReward": 0.5297608941454113
+      },
+      {
+        "seed": 1001,
+        "episodes": 8,
+        "successes": 1,
+        "successRatePercent": 12.5,
+        "meanCumulativeReward": 39.89133002191066,
+        "meanMaximumCoverageReward": 0.5047554757540277
+      },
+      {
+        "seed": 1002,
+        "episodes": 8,
+        "successes": 1,
+        "successRatePercent": 12.5,
+        "meanCumulativeReward": 39.93108518254918,
+        "meanMaximumCoverageReward": 0.48243870021308666
+      },
+      {
+        "seed": 1003,
+        "episodes": 8,
+        "successes": 1,
+        "successRatePercent": 12.5,
+        "meanCumulativeReward": 24.87448238930943,
+        "meanMaximumCoverageReward": 0.39085085136908815
+      },
+      {
+        "seed": 1004,
+        "episodes": 8,
+        "successes": 0,
+        "successRatePercent": 0.0,
+        "meanCumulativeReward": 21.785254204749798,
+        "meanMaximumCoverageReward": 0.3154356955024501
+      }
+    ]
+  },
+  "comparisons": {
+    "baseline100k": {
+      "checkpointStep": 100000,
+      "episodes": 40,
+      "successes": 1,
+      "successRatePercent": 2.5,
+      "meanCumulativeReward": 41.44080087033458,
+      "meanMaximumCoverageReward": 0.4221970121303288
+    },
+    "continuation105kBatch8": {
+      "checkpointStep": 105000,
+      "episodes": 40,
+      "successes": 0,
+      "successRatePercent": 0.0,
+      "meanCumulativeReward": 27.355677666575332,
+      "meanMaximumCoverageReward": 0.37992870744843515
+    }
+  },
+  "interpretation": "Against 100k, success rate and mean maximum coverage reward improved, but mean cumulative reward decreased. Against the 105k batch-8 continuation, all aggregate metrics improved. This is a mixed result from a single training seed and five fixed evaluation seeds; it does not establish broad generalization. The changes (fresh optimizer, lower LR, and color augmentation) were bundled, so their individual causal effects are not isolated."
+}

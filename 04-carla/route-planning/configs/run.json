@@ -1,0 +1,19 @@
+{
+  "simulator": "CARLA 0.9.15",
+  "world_map": "Town10HD_Opt",
+  "fixed_delta_seconds": 0.05,
+  "sample_rate_hz": 20,
+  "waypoint_graph_spacing_m": 2.0,
+  "astar_heuristic": "Euclidean distance to goal",
+  "route_candidate_pair_limit": 60,
+  "route_candidate_straight_distance_m": [55, 100],
+  "early_stop_route_length_m": 95,
+  "target_speed_m_s": 7.0,
+  "lookahead_waypoints": 4,
+  "vehicle_blueprint": "vehicle.lincoln.mkz_2017",
+  "camera_resolution": [960, 540],
+  "camera_pixel_format": "BGRA8",
+  "maximum_ticks": 900,
+  "goal_tolerance_m": 4.0,
+  "execution_device": "RTX 3090 for CARLA rendering; CPU control and route search"
+}

@@ -1,0 +1,152 @@
+{
+  "id": "rgbd-6d-pose",
+  "category": "06-computer-vision",
+  "title": "RGB-D Point Cloud & Planar Pose Estimation",
+  "subtitle": "Custom Implementation / CPU Processing / Synthetic Dataset",
+  "shortDescription": "Processed Isaac Sim RGB-D captures into Open3D point clouds and estimated planar object poses across 33 held-out object instances.",
+  "description": "A CPU pipeline converts radial range images and semantic masks into point clouds, estimates object centers and cube yaw, and evaluates against saved scene poses. Source frames are randomized still captures, not a video sequence.",
+  "technicalObjectives": [
+    "Calibrate approximate camera intrinsics from one known-size object",
+    "Convert radial range to axial depth and unproject semantic masks",
+    "Estimate centers and planar cube yaw",
+    "Evaluate estimates against independent held-out scene labels"
+  ],
+  "techStack": [
+    "Python 3.12.16",
+    "Open3D 0.19.0",
+    "NumPy 2.3.1",
+    "Pillow 12.3.0",
+    "Matplotlib 3.10.8"
+  ],
+  "implementation": "Open3D point-cloud geometry, sphere least-squares fitting, oriented bounding box centers constrained by known object height, and top-face minimum-area rectangle for cube yaw.",
+  "experimentalSetup": {
+    "executionLocation": "GMU workstation",
+    "device": "CPU only",
+    "dataset": "Portfolio generated Isaac Sim Replicator RGB-D dataset; 12 randomized still captures",
+    "calibration": "frame 0",
+    "heldOut": "frames 1-11 (33 objects)",
+    "sourceRun": "gmu-04-pathtrace"
+  },
+  "results": "Run 04 measured 0.06108 m mean position error (median 0.07933 m, p90 0.10330 m) on 33 held-out objects. Mean cube yaw error was 0.2946 degrees modulo 90 degrees. Sphere mean position error was 0.00778 m; cube and cylinder means were 0.08727 m and 0.08820 m.",
+  "metrics": {
+    "source_project": "03-isaac-sim-lab/synthetic-data",
+    "source_run": "gmu-04-pathtrace",
+    "dataset_capture_count": 12,
+    "calibration_frame": 0,
+    "evaluation_frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "evaluated_object_count": 33,
+    "camera": {
+      "position_world_m": [
+        2.8,
+        -3.9,
+        3.25
+      ],
+      "look_at_world_m": [
+        0.0,
+        0.0,
+        0.15
+      ],
+      "frame": "world Z-up; camera x-right y-down z-forward",
+      "intrinsics_estimated": {
+        "fx_px": 1439.5234710783823,
+        "fy_px": 1439.5234710783823,
+        "cx_px": 639.5,
+        "cy_px": 359.5
+      },
+      "calibration": "Frame-0 known 0.55 m sphere diameter, center distance and tight 2D box; principal point assumed centered; square pixels assumed."
+    },
+    "depth": {
+      "source": "distance_to_camera",
+      "representation": "radial distance from camera center",
+      "unit": "m",
+      "converted_to": "axial pinhole depth"
+    },
+    "pose_scope": "Planar tabletop pose; roll and pitch are constrained to zero by the source scene. Cube yaw is evaluated modulo 90 degrees; sphere/cylinder yaw is not observable.",
+    "position_error_m": {
+      "mean": 0.06108300308880046,
+      "median": 0.07932988463558684,
+      "p90": 0.10330450833054325
+    },
+    "cube_yaw_error_mod_90_deg": {
+      "mean": 0.29459378295372446,
+      "median": 0.21450042813290784
+    },
+    "per_object": {
+      "cube": {
+        "count": 11,
+        "mean_position_error_m": 0.08726840248413541
+      },
+      "sphere": {
+        "count": 11,
+        "mean_position_error_m": 0.00778456305683627
+      },
+      "cylinder": {
+        "count": 11,
+        "mean_position_error_m": 0.0881960437254297
+      }
+    },
+    "actual_pointcloud_export": "pointclouds/frame_0001.ply",
+    "coordinate_unit": "m",
+    "time_unit": "not applicable; source frames are randomized still captures, not a temporal sequence.",
+    "execution_device": "CPU; Open3D geometry only",
+    "limitations": [
+      "Approximate camera intrinsics calibrated from one known-size sphere; source capture did not save a calibration matrix.",
+      "Only frames 1-11 are scored; frame 0 is reserved for focal-length calibration.",
+      "Simple primitives and one fixed viewpoint; planar roll/pitch are constrained.",
+      "PCA yaw for a symmetric cube is evaluated modulo 90 degrees."
+    ]
+  },
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    "media/screenshots/01-rgbd-scene-calibration.png",
+    "media/screenshots/02-semantic-instance-masks.png",
+    "media/screenshots/03-radial-depth-point-cloud.png",
+    "media/screenshots/04-heldout-center-errors.png",
+    "media/screenshots/05-cube-yaw-validation.png",
+    "media/screenshots/06-run-summary-and-limitations.png"
+  ],
+  "screenshotCaptions": [
+    "Calibration scene and estimated camera intrinsics.",
+    "Semantic instance masks used to segment the three object classes.",
+    "Axial-depth conversion and Open3D point-cloud result.",
+    "Held-out planar center estimates compared with scene ground truth.",
+    "Cube yaw validation modulo the cube's 90-degree symmetry.",
+    "Measured run summary and constraints of this small synthetic evaluation."
+  ],
+  "charts": [
+    "media/charts/depth-point-cloud.png",
+    "media/charts/position-error-by-class.png",
+    "media/charts/cube-yaw-error.png"
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "status": "Completed",
+  "executionMode": [
+    "Custom Implementation",
+    "Simulation Data Processing",
+    "Synthetic Dataset Evaluation"
+  ],
+  "attribution": "Input data generated by the portfolio Isaac Sim Replicator synthetic-data project; Open3D is MIT licensed. NVIDIA Isaac Sim terms apply to the generated data.",
+  "originalRepository": "https://github.com/isl-org/Open3D",
+  "license": "MIT for project code; generated source data subject to NVIDIA Isaac Sim terms",
+  "environment": "environment.json",
+  "limitations": [
+    "Estimated intrinsics are calibrated from one known-size sphere; principal point and square pixels are assumed.",
+    "This is a small synthetic dataset from one viewpoint, not a generalization benchmark.",
+    "Pose is planar with roll and pitch constrained; yaw of sphere and cylinder is unobservable.",
+    "Source frames are randomized still captures. Demo video is a static montage of result panels, not a live capture."
+  ]
+}

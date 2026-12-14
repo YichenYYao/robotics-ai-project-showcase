@@ -1,0 +1,53 @@
+{
+  "experiment": "ACT seed51 matched unseen-random PushT action-horizon comparison",
+  "date": "2026-12-14",
+  "checkpoint": "runs/act-105k-fresh-coloraug-seed51-4060-run09/checkpoints/005000/pretrained_model",
+  "device": "CPU",
+  "environment_seeds": [
+    20261214,
+    20261215,
+    20261216,
+    20261217,
+    20261218
+  ],
+  "episodes_per_horizon": 25,
+  "matched_seed_and_episode_pairing": true,
+  "success_definition": "gym-pusht PushT-v0 terminates successfully when coverage exceeds 0.95; per-episode evaluator success flag used",
+  "results": {
+    "25": {
+      "episodes": 25,
+      "successes": 4,
+      "success_rate_percent": 16.0,
+      "mean_sum_reward": 99.41787369493952,
+      "mean_max_normalized_coverage_reward": 0.8320185273311889,
+      "successes_by_environment_seed": {
+        "20261214": 0,
+        "20261215": 1,
+        "20261216": 1,
+        "20261217": 1,
+        "20261218": 1
+      }
+    },
+    "100": {
+      "episodes": 25,
+      "successes": 0,
+      "success_rate_percent": 0.0,
+      "mean_sum_reward": 65.77687725430125,
+      "mean_max_normalized_coverage_reward": 0.593063109203239,
+      "successes_by_environment_seed": {
+        "20261214": 0,
+        "20261215": 0,
+        "20261216": 0,
+        "20261217": 0,
+        "20261218": 0
+      }
+    }
+  },
+  "paired_differences": {
+    "mean_sum_reward_delta_h25_minus_h100": 33.640996440638254,
+    "mean_max_coverage_delta_h25_minus_h100": 0.2389554181279498,
+    "episodes_where_h25_reward_higher": 13,
+    "episodes_where_h25_coverage_higher": 17
+  },
+  "interpretation": "On this 25-episode matched seed block, horizon 25 had higher mean return and peak coverage and four successes, while horizon 100 had none. This remains one fine-tuned checkpoint and a small simulated test block; it is not a reliability or generalization claim."
+}

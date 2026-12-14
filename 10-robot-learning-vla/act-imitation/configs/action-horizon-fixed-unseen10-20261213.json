@@ -1,0 +1,99 @@
+{
+  "experiment": "ACT PushT fixed-state validation on 10 additional unseen reset positions",
+  "task": "PushT-v0",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "device": "cpu",
+  "initialStateOrder": [
+    "agent_x",
+    "agent_y",
+    "block_x",
+    "block_y",
+    "block_angle"
+  ],
+  "positionUnits": "PushT environment coordinates (pixels)",
+  "angleUnits": "radians",
+  "states": [
+    [
+      289.0,
+      381.0,
+      243.51476695233748,
+      445.5235980521334,
+      0.0
+    ],
+    [
+      292.0,
+      442.0,
+      323.9241431573928,
+      232.75937950157078,
+      0.0
+    ],
+    [
+      128.0,
+      177.0,
+      388.6283721282701,
+      270.0256585035628,
+      0.0
+    ],
+    [
+      200.0,
+      167.0,
+      99.06247123275563,
+      340.00976728432505,
+      0.0
+    ],
+    [
+      208.0,
+      178.0,
+      416.4723841905059,
+      202.1528575273635,
+      0.0
+    ],
+    [
+      228.0,
+      180.0,
+      187.1359473935714,
+      138.66454227909054,
+      0.0
+    ],
+    [
+      257.0,
+      397.0,
+      143.94872536948515,
+      246.55549965157192,
+      0.0
+    ],
+    [
+      171.0,
+      382.0,
+      172.70080568026796,
+      368.2650299070999,
+      0.0
+    ],
+    [
+      402.0,
+      410.0,
+      227.00106379382913,
+      298.54006814600405,
+      0.0
+    ],
+    [
+      351.0,
+      192.0,
+      122.68201339026365,
+      216.0343357102005,
+      0.0
+    ]
+  ],
+  "stateSampling": "Positions sampled from PushTEnv.reset for seeds 1033 through 1042, independently of prior fixed-state runs; block angles set to zero for exact reset coordinate semantics.",
+  "conditions": [
+    100,
+    25
+  ],
+  "episodesPerCondition": 10,
+  "sameResetStatePerEpisode": true,
+  "expectedResetCallsPerEpisode": 2,
+  "outputs": [
+    "runs/eval-act-110k-fixedreset-horizon100-unseen10",
+    "runs/eval-act-110k-fixedreset-horizon25-unseen10"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "run": "runs/play-go2-low-speed-seed507-video-retry5-20261214",
+  "filesCompared": 3,
+  "mismatches": 0,
+  "sha256Verified": true,
+  "transferMethod": "rsync into .incoming-gmu then copied to project",
+  "sourceImagesExtractedFrom": "output/videos/play/clip_0000.mp4"
+}

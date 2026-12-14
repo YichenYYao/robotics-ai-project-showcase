@@ -1,0 +1,217 @@
+{
+  "id": "inverted-pendulum-pd",
+  "category": "01-mujoco",
+  "title": "MuJoCo Inverted Pendulum PD Control",
+  "summary": "Stabilized a MuJoCo inverted pendulum from 0.15, 0.28 and 0.40 rad initial tilts and recovered from a 1.1 N·m disturbance pulse.",
+  "shortDescription": "Stabilized a MuJoCo inverted pendulum from 0.15, 0.28 and 0.40 rad initial tilts and recovered from a 1.1 N·m disturbance pulse.",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU MuJoCo simulation; NVIDIA GPUs available but unused",
+    "versions": [
+      "Python 3.12.16",
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0"
+    ]
+  },
+  "status": "Completed",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "raw_result": "results/response.csv",
+  "metrics": {
+    "primary_run": {
+      "initial_angle_rad": 0.28,
+      "duration_s": 6.0,
+      "timestep_s": 0.002,
+      "kp": 18.0,
+      "kd": 4.2,
+      "disturbance_torque_nm": 1.1,
+      "disturbance_interval_s": [
+        3.0,
+        3.08
+      ],
+      "max_abs_angle_after_disturbance_rad": 0.014565332369294155,
+      "settling_time_2pct_s": 0.6200000000000001,
+      "final_angle_rad": 8.676641256601514e-08,
+      "steady_state_rms_angle_rad": 3.0572735153949843e-06
+    },
+    "initial_angle_sweep": [
+      {
+        "initial_angle_rad": 0.15,
+        "settling_time_2pct_s": 0.62,
+        "max_abs_angle_after_disturbance_rad": 0.014565256565568492
+      },
+      {
+        "initial_angle_rad": 0.28,
+        "settling_time_2pct_s": 0.62,
+        "max_abs_angle_after_disturbance_rad": 0.014565332369294155
+      },
+      {
+        "initial_angle_rad": 0.4,
+        "settling_time_2pct_s": 0.62,
+        "max_abs_angle_after_disturbance_rad": 0.014565400228332125
+      }
+    ],
+    "units": {
+      "angle": "rad",
+      "time": "s",
+      "torque": "N*m"
+    },
+    "note": "Primary values are measured from MuJoCo response.csv. Each initial angle used a separate output run directory."
+  },
+  "reproduction": "reproduction.md",
+  "technical_notes": "technical-notes.md",
+  "requirements": "requirements.txt",
+  "sources": "sources.md",
+  "media": {
+    "cover": "media/screenshots/01-initial-state.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-initial-state.png",
+        "webp": "media/screenshots/01-initial-state.webp",
+        "thumbnail": "media/thumbnails/01-initial-state.webp",
+        "caption": "Visualization of the measured initial MuJoCo state at 0.28 rad tilt."
+      },
+      {
+        "png": "media/screenshots/02-angle-response.png",
+        "webp": "media/screenshots/02-angle-response.webp",
+        "thumbnail": "media/thumbnails/02-angle-response.webp",
+        "caption": "Measured angle response shows initial stabilization and recovery after the torque pulse."
+      },
+      {
+        "png": "media/screenshots/03-control-effort.png",
+        "webp": "media/screenshots/03-control-effort.webp",
+        "thumbnail": "media/thumbnails/03-control-effort.webp",
+        "caption": "PD actuator torque and the applied disturbance from the simulation log."
+      },
+      {
+        "png": "media/screenshots/04-disturbance-recovery.png",
+        "webp": "media/screenshots/04-disturbance-recovery.webp",
+        "thumbnail": "media/thumbnails/04-disturbance-recovery.webp",
+        "caption": "Measured angle trace in the disturbance and recovery interval."
+      },
+      {
+        "png": "media/screenshots/05-controller-configuration.png",
+        "webp": "media/screenshots/05-controller-configuration.webp",
+        "thumbnail": "media/thumbnails/05-controller-configuration.webp",
+        "caption": "Controller equation, gains, actuator limit and simulation step used in the run."
+      }
+    ]
+  },
+  "subtitle": "Custom Implementation / Simulation",
+  "description": "The controller uses `τ = clip(−Kp θ − Kd θ̇, −8, 8)` with `Kp=18.0` and `Kd=4.2`. The hinge damping is 0.04 N·m·s/rad. The explicit disturbance pulse is applied only from 3.00 through 3.078 seconds at the simulation timestep.\n\n## Experimental Setup\n\nThree six-second runs used identical model and controller parameters, changing only initial angle. Raw primary telemetry is `results/response.csv`; additional runs are stored in `results/initial-015/` and `results/initial-040/`. Values in `metrics.json` are computed from recorded state samples.\n\n## Results\n\nFor the primary 0.28 rad start, the run returned to within the 2% initial-angle band 0.62 seconds after the disturbance began; maximum absolute angle in the 3–4 second disturbance/recovery window was 0.01457 rad. The final sampled angle was approximately zero. All three tested initial angles produced the same 0.62 second settling time under the stated definition. This only describes this small simulated model and these selected conditions.",
+  "technicalObjectives": [
+    "Stabilized a MuJoCo inverted pendulum from 0.15, 0.28 and 0.40 rad initial tilts and recovered from a 1.1 N·m disturbance pulse."
+  ],
+  "techStack": [
+    "MuJoCo 3.17.0",
+    "NumPy 2.4.6",
+    "Matplotlib 3.11.2",
+    "Pillow 12.3.0"
+  ],
+  "implementation": "The controller uses `τ = clip(−Kp θ − Kd θ̇, −8, 8)` with `Kp=18.0` and `Kd=4.2`. The hinge damping is 0.04 N·m·s/rad. The explicit disturbance pulse is applied only from 3.00 through 3.078 seconds at the simulation timestep.\n\n## Experimental Setup\n\nThree six-second runs used identical model and controller parameters, changing only initial angle. Raw primary telemetry is `results/response.csv`; additional runs are stored in `results/initial-015/` and `results/initial-040/`. Values in `metrics.json` are computed from recorded state samples.\n\n## Results\n\nFor the primary 0.28 rad start, the run returned to within the 2% initial-angle band 0.62 seconds after the disturbance began; maximum absolute angle in the 3–4 second disturbance/recovery window was 0.01457 rad. The final sampled angle was approximately zero. All three tested initial angles produced the same 0.62 second settling time under the stated definition. This only describes this small simulated model and these selected conditions.",
+  "experimentalSetup": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU MuJoCo simulation; NVIDIA GPUs available but unused",
+    "versions": [
+      "Python 3.12.16",
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0"
+    ]
+  },
+  "results": "Stabilized a MuJoCo inverted pendulum from 0.15, 0.28 and 0.40 rad initial tilts and recovered from a 1.1 N·m disturbance pulse.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/01-initial-state.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-initial-state.png",
+      "webp": "media/screenshots/01-initial-state.webp",
+      "thumbnail": "media/thumbnails/01-initial-state.webp",
+      "caption": "Visualization of the measured initial MuJoCo state at 0.28 rad tilt."
+    },
+    {
+      "png": "media/screenshots/02-angle-response.png",
+      "webp": "media/screenshots/02-angle-response.webp",
+      "thumbnail": "media/thumbnails/02-angle-response.webp",
+      "caption": "Measured angle response shows initial stabilization and recovery after the torque pulse."
+    },
+    {
+      "png": "media/screenshots/03-control-effort.png",
+      "webp": "media/screenshots/03-control-effort.webp",
+      "thumbnail": "media/thumbnails/03-control-effort.webp",
+      "caption": "PD actuator torque and the applied disturbance from the simulation log."
+    },
+    {
+      "png": "media/screenshots/04-disturbance-recovery.png",
+      "webp": "media/screenshots/04-disturbance-recovery.webp",
+      "thumbnail": "media/thumbnails/04-disturbance-recovery.webp",
+      "caption": "Measured angle trace in the disturbance and recovery interval."
+    },
+    {
+      "png": "media/screenshots/05-controller-configuration.png",
+      "webp": "media/screenshots/05-controller-configuration.webp",
+      "thumbnail": "media/thumbnails/05-controller-configuration.webp",
+      "caption": "Controller equation, gains, actuator limit and simulation step used in the run."
+    }
+  ],
+  "screenshotCaptions": [
+    "Visualization of the measured initial MuJoCo state at 0.28 rad tilt.",
+    "Measured angle response shows initial stabilization and recovery after the torque pulse.",
+    "PD actuator torque and the applied disturbance from the simulation log.",
+    "Measured angle trace in the disturbance and recovery interval.",
+    "Controller equation, gains, actuator limit and simulation step used in the run."
+  ],
+  "charts": [
+    "media/charts/angle-response.png",
+    "media/charts/control-torque.png"
+  ],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "executionMode": "Custom Implementation / Simulation",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://mujoco.readthedocs.io/en/stable/",
+  "license": "MuJoCo Apache-2.0; original model and controller code",
+  "environment": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU MuJoCo simulation; NVIDIA GPUs available but unused",
+    "versions": [
+      "Python 3.12.16",
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0"
+    ]
+  },
+  "limitations": "This is a single rigid link with a fixed pivot, simple damping and no sensor noise, delay or actuator model beyond torque saturation. Gains were selected for a clear demonstration, not optimized or compared across a broad operating envelope. The videos and screenshots are visualizations of measured simulation data, not native application captures.",
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

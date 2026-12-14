@@ -1,0 +1,86 @@
+{
+  "per_task": [
+    {
+      "task_group": "pusht",
+      "task_id": 0,
+      "metrics": {
+        "sum_rewards": [
+          127.9598849507233,
+          77.18730097020729,
+          63.37694362172462,
+          95.41404578950724,
+          177.00786201871546,
+          103.03222133001756,
+          78.36253609842134,
+          113.83439677769962
+        ],
+        "max_rewards": [
+          0.9791519917241005,
+          0.9605436487315009,
+          1.0,
+          1.0,
+          0.9964765928629173,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "successes": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "video_paths": [
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_0.mp4",
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_1.mp4",
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_2.mp4",
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_3.mp4",
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_4.mp4",
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_5.mp4",
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_6.mp4",
+          "runs/gmu-02/eval/videos/pusht_0/eval_episode_7.mp4"
+        ]
+      }
+    }
+  ],
+  "per_group": {
+    "pusht": {
+      "avg_sum_reward": 104.52189894462705,
+      "avg_max_reward": 0.9920215291648149,
+      "pc_success": 62.5,
+      "n_episodes": 8,
+      "video_paths": [
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_0.mp4",
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_1.mp4",
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_2.mp4",
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_3.mp4",
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_4.mp4",
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_5.mp4",
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_6.mp4",
+        "runs/gmu-02/eval/videos/pusht_0/eval_episode_7.mp4"
+      ]
+    }
+  },
+  "overall": {
+    "avg_sum_reward": 104.52189894462705,
+    "avg_max_reward": 0.9920215291648149,
+    "pc_success": 62.5,
+    "n_episodes": 8,
+    "eval_s": 82.58970856666565,
+    "eval_ep_s": 10.323713630437851,
+    "video_paths": [
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_0.mp4",
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_1.mp4",
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_2.mp4",
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_3.mp4",
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_4.mp4",
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_5.mp4",
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_6.mp4",
+      "runs/gmu-02/eval/videos/pusht_0/eval_episode_7.mp4"
+    ]
+  }
+}

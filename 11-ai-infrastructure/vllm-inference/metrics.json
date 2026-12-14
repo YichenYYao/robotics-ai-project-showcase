@@ -1,0 +1,125 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "framework": "Hugging Face Transformers 5.10.4 + FastAPI 0.139.2",
+  "dtype": "float16",
+  "device": "NVIDIA GeForce RTX 3090 (physical GPU index 1)",
+  "model_parameter_bytes": 988065536,
+  "model_weights_decimal_mb": 988.065536,
+  "model_load_seconds": 1.102504399001191,
+  "torch_peak_allocated_mib": 962.01025390625,
+  "torch_peak_reserved_mib": 1016.0,
+  "pytorch_allocator_fraction_cap": 0.15,
+  "pytorch_allocator_cap_mib": 3686.3999999999996,
+  "measured_requests": 12,
+  "warmup_requests": 1,
+  "max_new_tokens": 16,
+  "requests_per_concurrency": 4,
+  "concurrency_groups": [
+    {
+      "concurrency": 1,
+      "requests": 4,
+      "wall_seconds": 1.1928571200041915,
+      "requests_per_second": 3.353293477416595,
+      "aggregate_generated_tokens_per_second": 53.65269563866552,
+      "mean_request_latency_seconds": 0.29781467799875827,
+      "p95_request_latency_seconds": 0.3391481040016515,
+      "mean_time_to_first_byte_with_content_seconds": 0.055998552501478116
+    },
+    {
+      "concurrency": 2,
+      "requests": 4,
+      "wall_seconds": 1.1287838209973415,
+      "requests_per_second": 3.5436368998146905,
+      "aggregate_generated_tokens_per_second": 56.69819039703505,
+      "mean_request_latency_seconds": 0.5009217547521985,
+      "p95_request_latency_seconds": 0.5861822860024404,
+      "mean_time_to_first_byte_with_content_seconds": 0.2716771527520905
+    },
+    {
+      "concurrency": 4,
+      "requests": 4,
+      "wall_seconds": 1.0251662139999098,
+      "requests_per_second": 3.901806307479766,
+      "aggregate_generated_tokens_per_second": 62.42890091967626,
+      "mean_request_latency_seconds": 0.6348053215024265,
+      "p95_request_latency_seconds": 1.0241802800010191,
+      "mean_time_to_first_byte_with_content_seconds": 0.4219840320001822
+    }
+  ],
+  "rtx3090_free_mib_at_launch": 19479,
+  "rtx3090_min_sampled_free_mib": 14430,
+  "rtx3090_free_mib_after_run": 17662,
+  "watchdog_free_floor_mib": 8192,
+  "watchdog_max_runtime_seconds": 600,
+  "watchdog_result": "PASS",
+  "guard_samples": [
+    {
+      "elapsed_s": "0",
+      "stage": "startup",
+      "rtx3090_free_mib": "19479",
+      "torch_peak_allocated_mib": "0",
+      "torch_peak_reserved_mib": "0"
+    },
+    {
+      "elapsed_s": "2",
+      "stage": "startup",
+      "rtx3090_free_mib": "15983",
+      "torch_peak_allocated_mib": "0",
+      "torch_peak_reserved_mib": "0"
+    },
+    {
+      "elapsed_s": "4",
+      "stage": "startup",
+      "rtx3090_free_mib": "15603",
+      "torch_peak_allocated_mib": "0",
+      "torch_peak_reserved_mib": "0"
+    },
+    {
+      "elapsed_s": "6",
+      "stage": "startup",
+      "rtx3090_free_mib": "16750",
+      "torch_peak_allocated_mib": "950",
+      "torch_peak_reserved_mib": "992"
+    },
+    {
+      "elapsed_s": "6",
+      "stage": "benchmark",
+      "rtx3090_free_mib": "16708",
+      "torch_peak_allocated_mib": "950",
+      "torch_peak_reserved_mib": "992"
+    },
+    {
+      "elapsed_s": "8",
+      "stage": "benchmark",
+      "rtx3090_free_mib": "14430",
+      "torch_peak_allocated_mib": "962",
+      "torch_peak_reserved_mib": "1016"
+    },
+    {
+      "elapsed_s": "10",
+      "stage": "benchmark",
+      "rtx3090_free_mib": "18292",
+      "torch_peak_allocated_mib": "962",
+      "torch_peak_reserved_mib": "1016"
+    }
+  ],
+  "run_history": [
+    {
+      "run": "gmu-3090-transformers-run-01",
+      "result": "Failed before model load: Transformers required Accelerate because the first implementation used device_map. No GPU load was started."
+    },
+    {
+      "run": "gmu-3090-transformers-run-02",
+      "result": "Successful first benchmark; source corrected to CPU-load then move the small model to GPU, avoiding a new dependency."
+    },
+    {
+      "run": "gmu-3090-transformers-run-03",
+      "result": "Successful repeat with PyTorch peak allocator counters."
+    },
+    {
+      "run": "gmu-3090-transformers-run-04",
+      "result": "Canonical successful benchmark with per-card memory watchdog samples and PyTorch peak counters."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+carla==0.9.15
+# External: CARLA server 0.9.15, FFmpeg with libx264

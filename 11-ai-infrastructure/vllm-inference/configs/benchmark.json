@@ -1,0 +1,14 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "modelRevision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "framework": "Hugging Face Transformers with a local FastAPI server",
+  "dtype": "float16",
+  "maxNewTokens": 16,
+  "concurrencyLevels": [1, 2, 4],
+  "requestsPerLevel": 4,
+  "device": "RTX 3090 physical index 1",
+  "gpuMemoryFractionCap": 0.15,
+  "watchdogMinimumFreeMiB": 8192,
+  "watchdogMaximumProcessMiB": 4096,
+  "bindAddress": "127.0.0.1"
+}

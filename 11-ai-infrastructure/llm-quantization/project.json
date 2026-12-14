@@ -1,0 +1,172 @@
+{
+  "id": "llm-quantization",
+  "title": "Qwen FP32 vs Dynamic INT8 on CPU",
+  "status": "Completed",
+  "summary": "Qwen serialized state shrank from 1,884.69 to 861.06 MiB. Fixed-length throughput rose from 11.60 to 21.15 generated tokens/s. Both modes matched 3/4 expected keywords.",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0"
+    ]
+  },
+  "metrics": {
+    "FP32": {
+      "serialized_state_mib": 1884.6884107589722,
+      "tokens_per_second": 11.598262498450886,
+      "mean_latency_s": 1.379516975248407,
+      "mean_prefill_s": 0.1331384424920543,
+      "expected_word_hits": 3
+    },
+    "Dynamic INT8": {
+      "serialized_state_mib": 861.0620374679565,
+      "tokens_per_second": 21.150874468544284,
+      "mean_latency_s": 0.7564699050053605,
+      "mean_prefill_s": 0.06916305199410999,
+      "expected_word_hits": 3
+    },
+    "quantized_linear_layers": 168
+  },
+  "raw_result": "results/benchmark.json",
+  "source": "src/run.py",
+  "readme": "README.md",
+  "technical_notes": "technical-notes.md",
+  "reproduction": "reproduction.md",
+  "sources": "sources.md",
+  "requirements": "requirements.txt",
+  "config": "configs/environment.json",
+  "media": {
+    "cover": "media/screenshots/01-serialized-state-mib.webp",
+    "demo": "media/demo.mp4",
+    "screenshots": [
+      {
+        "png": "media/screenshots/01-serialized-state-mib.png",
+        "webp": "media/screenshots/01-serialized-state-mib.webp",
+        "thumbnail": "media/thumbnails/01-serialized-state-mib.webp",
+        "caption": "Serialized state size is compared in MiB."
+      },
+      {
+        "png": "media/screenshots/02-tokens-per-second.png",
+        "webp": "media/screenshots/02-tokens-per-second.webp",
+        "thumbnail": "media/thumbnails/02-tokens-per-second.webp",
+        "caption": "Throughput uses exactly 16 generated tokens per prompt."
+      },
+      {
+        "png": "media/screenshots/03-mean-latency-s.png",
+        "webp": "media/screenshots/03-mean-latency-s.webp",
+        "thumbnail": "media/thumbnails/03-mean-latency-s.webp",
+        "caption": "Mean generation wall time includes the complete generation call."
+      },
+      {
+        "png": "media/screenshots/04-mean-prefill-s.png",
+        "webp": "media/screenshots/04-mean-prefill-s.webp",
+        "thumbnail": "media/thumbnails/04-mean-prefill-s.webp",
+        "caption": "The prefill forward pass is timed independently."
+      },
+      {
+        "png": "media/screenshots/05-expected-word-hits.png",
+        "webp": "media/screenshots/05-expected-word-hits.webp",
+        "thumbnail": "media/thumbnails/05-expected-word-hits.webp",
+        "caption": "Both modes match three out of four expected keywords."
+      }
+    ]
+  },
+  "category": "11-ai-infrastructure",
+  "subtitle": "Custom Implementation / Pretrained Model Inference",
+  "shortDescription": "Qwen serialized state shrank from 1,884.69 to 861.06 MiB. Fixed-length throughput rose from 11.60 to 21.15 generated tokens/s. Both modes matched 3/4 expected keywords.",
+  "description": "The same Qwen model is warmed up, then tested on four prompts with exactly 16 generated tokens per prompt. The INT8 run converts 168 attention and MLP linear layers with the PyTorch x86 dynamic quantization backend. The benchmark times the generation call and independently measures the prefill forward pass. The video is a slideshow of the benchmark outputs.",
+  "technicalObjectives": [
+    "Qwen serialized state shrank from 1,884.69 to 861.06 MiB. Fixed-length throughput rose from 11.60 to 21.15 generated tokens/s. Both modes matched 3/4 expected keywords."
+  ],
+  "techStack": [
+    "torch==2.11.0",
+    "transformers==5.26.0"
+  ],
+  "implementation": "The same Qwen model is warmed up, then tested on four prompts with exactly 16 generated tokens per prompt. The INT8 run converts 168 attention and MLP linear layers with the PyTorch x86 dynamic quantization backend. The benchmark times the generation call and independently measures the prefill forward pass. The video is a slideshow of the benchmark outputs.",
+  "experimentalSetup": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0"
+    ]
+  },
+  "results": "Qwen serialized state shrank from 1,884.69 to 861.06 MiB. Fixed-length throughput rose from 11.60 to 21.15 generated tokens/s. Both modes matched 3/4 expected keywords.",
+  "metricsPath": "metrics.json",
+  "coverImage": "media/screenshots/01-serialized-state-mib.webp",
+  "demoVideo": "media/demo.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-serialized-state-mib.png",
+      "webp": "media/screenshots/01-serialized-state-mib.webp",
+      "thumbnail": "media/thumbnails/01-serialized-state-mib.webp",
+      "caption": "Serialized state size is compared in MiB."
+    },
+    {
+      "png": "media/screenshots/02-tokens-per-second.png",
+      "webp": "media/screenshots/02-tokens-per-second.webp",
+      "thumbnail": "media/thumbnails/02-tokens-per-second.webp",
+      "caption": "Throughput uses exactly 16 generated tokens per prompt."
+    },
+    {
+      "png": "media/screenshots/03-mean-latency-s.png",
+      "webp": "media/screenshots/03-mean-latency-s.webp",
+      "thumbnail": "media/thumbnails/03-mean-latency-s.webp",
+      "caption": "Mean generation wall time includes the complete generation call."
+    },
+    {
+      "png": "media/screenshots/04-mean-prefill-s.png",
+      "webp": "media/screenshots/04-mean-prefill-s.webp",
+      "thumbnail": "media/thumbnails/04-mean-prefill-s.webp",
+      "caption": "The prefill forward pass is timed independently."
+    },
+    {
+      "png": "media/screenshots/05-expected-word-hits.png",
+      "webp": "media/screenshots/05-expected-word-hits.webp",
+      "thumbnail": "media/thumbnails/05-expected-word-hits.webp",
+      "caption": "Both modes match three out of four expected keywords."
+    }
+  ],
+  "screenshotCaptions": [
+    "Serialized state size is compared in MiB.",
+    "Throughput uses exactly 16 generated tokens per prompt.",
+    "Mean generation wall time includes the complete generation call.",
+    "The prefill forward pass is timed independently.",
+    "Both modes match three out of four expected keywords."
+  ],
+  "charts": [
+    "media/charts/mean-local-first-token-s.png",
+    "media/charts/peak-sampled-inference-rss-mib.png"
+  ],
+  "sourceCodePath": "src/run.py",
+  "documentationPath": "README.md",
+  "executionMode": "Custom Implementation / Pretrained Model Inference",
+  "attribution": "See sources.md for dependency and asset licenses.",
+  "originalRepository": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "Qwen checkpoint Apache-2.0 and PyTorch BSD-3-Clause",
+  "environment": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "torch==2.11.0",
+      "transformers==5.26.0"
+    ]
+  },
+  "limitations": "Serialized state size does not measure process RAM. Standalone prefill does not measure end-to-end time to first token. Four keyword checks are a narrow output test.",
+  "additionalMeasurements": {
+    "fp32": {
+      "peak_sampled_inference_rss_mib": 2707.58984375,
+      "mean_local_first_token_s": 0.1353061514964793
+    },
+    "int8": {
+      "peak_sampled_inference_rss_mib": 3181.64453125,
+      "mean_local_first_token_s": 0.07856264874862973
+    }
+  },
+  "webAssetsPath": "web-assets",
+  "webAssetManifest": "web-assets/asset-manifest.json"
+}

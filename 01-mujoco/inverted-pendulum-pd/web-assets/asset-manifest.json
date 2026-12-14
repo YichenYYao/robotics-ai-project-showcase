@@ -1,0 +1,230 @@
+{
+  "projectName": "MuJoCo Inverted Pendulum PD Control",
+  "projectId": "inverted-pendulum-pd",
+  "category": "01-mujoco",
+  "status": "Completed",
+  "executionMode": "Custom Implementation / Simulation",
+  "execution": {
+    "execution": "GMU workstation",
+    "operatingSystem": "Ubuntu 24.04.5 LTS",
+    "device": "CPU MuJoCo simulation; NVIDIA GPUs available but unused",
+    "versions": [
+      "Python 3.12.16",
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0",
+      "FFmpeg 7.1.2"
+    ],
+    "direct_dependencies": [
+      "MuJoCo 3.17.0",
+      "NumPy 2.4.6",
+      "Matplotlib 3.11.2",
+      "Pillow 12.3.0"
+    ]
+  },
+  "source": "https://mujoco.readthedocs.io/en/stable/",
+  "license": "MuJoCo Apache-2.0; original model and controller code",
+  "verified": true,
+  "coordinateFrame": "MuJoCo world; +Z up, hinge axis +Y",
+  "units": {
+    "time_s": "s",
+    "angle_rad": "rad",
+    "angular_velocity_rad_s": "rad/s",
+    "control_torque_nm": "N*m",
+    "disturbance_torque_nm": "N*m"
+  },
+  "samplingRateHz": 50,
+  "jointNames": [
+    "hinge"
+  ],
+  "jointOrder": [
+    "hinge"
+  ],
+  "rotationRepresentation": "Scalar hinge angle about +Y; no quaternion in this one-DOF trajectory.",
+  "knownLimitations": "This is a single rigid link with a fixed pivot, simple damping and no sensor noise, delay or actuator model beyond torque saturation. Gains were selected for a clear demonstration, not optimized or compared across a broad operating envelope. The videos and screenshots are visualizations of measured simulation data, not native application captures.",
+  "files": [
+    {
+      "path": "screenshots/01-initial-state.webp",
+      "type": "webp",
+      "purpose": "Visualization of the measured initial MuJoCo state at 0.28 rad tilt.",
+      "size_bytes": 30362,
+      "sha256": "a0bc654498c3a68c78180fb965f4644d26dba1373ba5eb9d8922f02d8d865bf9"
+    },
+    {
+      "path": "screenshots/thumbnails/01-initial-state.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4424,
+      "sha256": "b650ccde476c6cbda50e974c4c54b62a90dd92dadbb4879e6f35d3905d6f50b0"
+    },
+    {
+      "path": "screenshots/02-angle-response.webp",
+      "type": "webp",
+      "purpose": "Measured angle response shows initial stabilization and recovery after the torque pulse.",
+      "size_bytes": 46890,
+      "sha256": "2abaac73a4c2e63938e4f8ea5e0d6c59ecb7d04a98039582f815e4378b0cbe3c"
+    },
+    {
+      "path": "screenshots/thumbnails/02-angle-response.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6222,
+      "sha256": "16176de7d4754221b1ed7a1bb896518b13d7b92c28b095482d292fc0ffc0de1b"
+    },
+    {
+      "path": "screenshots/03-control-effort.webp",
+      "type": "webp",
+      "purpose": "PD actuator torque and the applied disturbance from the simulation log.",
+      "size_bytes": 41468,
+      "sha256": "44dd23d66ea9dd8ab3a076e16c8e5fb57ba1ad15e28dda5af6f47669b3a772a0"
+    },
+    {
+      "path": "screenshots/thumbnails/03-control-effort.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5614,
+      "sha256": "a34c519001bf5da62fb7b15964d4f42833cb303351cc24c8206e26f7c36ee08a"
+    },
+    {
+      "path": "screenshots/04-disturbance-recovery.webp",
+      "type": "webp",
+      "purpose": "Measured angle trace in the disturbance and recovery interval.",
+      "size_bytes": 33464,
+      "sha256": "88387e71309db73cc32ba4339ac03902afb206a479e8aeaa6c7764f0e6b0d72c"
+    },
+    {
+      "path": "screenshots/thumbnails/04-disturbance-recovery.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 4402,
+      "sha256": "89f799977f61bd2e6f769bd01a1ae1ffd0ac8c4bac57655e542d4547e3fe56e4"
+    },
+    {
+      "path": "screenshots/05-controller-configuration.webp",
+      "type": "webp",
+      "purpose": "Controller equation, gains, actuator limit and simulation step used in the run.",
+      "size_bytes": 39334,
+      "sha256": "6d3376fce61f9d8c13d2b5eeeac49fde3fc7aebe959d471045724ae43a18fa46"
+    },
+    {
+      "path": "screenshots/thumbnails/05-controller-configuration.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5514,
+      "sha256": "a3038e4ba6eda786bf7a15fbd6539e7434df56ddf1a6508d83419f3381b8e25c"
+    },
+    {
+      "path": "metrics/angle-response.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 66302,
+      "sha256": "2a3f751c219fa599ae983a090e8c22e09b1d0568db0b9e5688f9953ee43672c2"
+    },
+    {
+      "path": "metrics/control-torque.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 57906,
+      "sha256": "38ef540191bb0e239e355f28024cb51188cca6b926561bfcd1d2b10aa110c29e"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 172023,
+      "sha256": "3fa5ef333535f9c599bdd817d6318138425bf4bd410add2f6ffbb1be16d25a76"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 1015,
+      "sha256": "543bcff3384b1fc7394e4af5fbcf78e6f0097e03f0e64f41bb51a98a2e71aaa2"
+    },
+    {
+      "path": "metadata/data/results/initial-015/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 416,
+      "sha256": "5712b595bb78a68dd64a72f6d720b2d5eff189702dd69b7bb83807ce9a5606ed"
+    },
+    {
+      "path": "trajectories/results/initial-015/response.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 23418,
+      "sha256": "0ac9ad2f35754558b94bf3843b9ebae2506e30c68bbf7d7be94829f2623280fb"
+    },
+    {
+      "path": "metadata/data/results/initial-040/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 415,
+      "sha256": "6874d3a80d24efa738224689990018c5d6233d1808cd7288de69b26627051fa5"
+    },
+    {
+      "path": "trajectories/results/initial-040/response.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 23256,
+      "sha256": "3268a37d26e6a37b069672904ffd9fa74132692fa88532a83055197872bd43ce"
+    },
+    {
+      "path": "metadata/data/results/metrics.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 416,
+      "sha256": "1b111da0b33589f73c3d2e48a236c5004935e1f85b4d7501d53ce35a7e990ba0"
+    },
+    {
+      "path": "trajectories/results/response.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 23333,
+      "sha256": "73fbfc7f28240137ef1b905e2122abbd88e7dd5487dfa5be71865e0e50a5db72"
+    },
+    {
+      "path": "models/pendulum.xml",
+      "type": "xml",
+      "purpose": "Small project scene/model description; external mesh dependencies are not bundled.",
+      "size_bytes": 737,
+      "sha256": "f61c85958329d32bb35da3c9fcdd323f287940953eda83f7800358115ff67108"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 10451,
+      "sha256": "a2af38beb05e6ed7b4db641beb47cb8bbc78f0cacb9b4549e3703355bf00e107"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 3488,
+      "sha256": "17bc0b246e6a391f905156158f84ca01a679585a0eec70c6db9df069f2609f07"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 341,
+      "sha256": "e53b95a97fc6850c45f16826b40f52966c57bdfd296319f01854f69832efc776"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 2080,
+      "sha256": "8143503f565274f449f515f4d8238cff1e20821c204478ac4b76a5137c481c9d"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 464,
+      "sha256": "57acfeaa59b9d257480c14f22238e8e3a5d18a389ff8746d3861a0acb8d251b0"
+    }
+  ]
+}

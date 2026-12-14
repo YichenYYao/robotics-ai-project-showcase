@@ -1,0 +1,1 @@
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"portfolio_inference_requests_total","instance":"inference:8000","job":"portfolio-inference","route":"/generate","status":"200"},"value":[1796615368.584,"5"]}]}}

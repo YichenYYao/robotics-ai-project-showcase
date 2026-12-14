@@ -1,0 +1,813 @@
+{
+  "experiment": "ACT fixed-state action-horizon validation aggregate",
+  "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+  "checkpointTrainingSteps": 5000,
+  "trainingLearningRate": 2e-06,
+  "task": "PushT-v0",
+  "device": "CPU inference; local computer",
+  "groups": {
+    "h100_paired15": {
+      "episodes": 15,
+      "successes": 0,
+      "successRate": 0.0,
+      "meanCumulativeReward": 58.61422282318984,
+      "meanMaximumCoverage": 0.5204004304703588,
+      "episodesData": [
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 106.31813458109433,
+          "maximumCoverageReward": 0.7862872854274552,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 105.51529931576178,
+          "maximumCoverageReward": 0.9650675431238759,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 89.20381668117093,
+          "maximumCoverageReward": 0.8974798235920658,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 43.69410752449237,
+          "maximumCoverageReward": 0.2956766010294349,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 149.00482300802906,
+          "maximumCoverageReward": 0.7978690352299059,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 1.2637130237389904,
+          "maximumCoverageReward": 0.1258062785808031,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 18.60843079635425,
+          "maximumCoverageReward": 0.49826537907148954,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 31.684710768809257,
+          "maximumCoverageReward": 0.8518347351220429,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 0.1523847368584032,
+          "maximumCoverageReward": 0.01987671059744778,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_5.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 91.99169009449434,
+          "maximumCoverageReward": 0.6794560856579194,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_6.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_7.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 114.93416492567682,
+          "maximumCoverageReward": 0.8948960827285453,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_8.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 100,
+          "success": false,
+          "cumulativeReward": 126.8420668913671,
+          "maximumCoverageReward": 0.9934908968943966,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_9.mp4"
+        }
+      ]
+    },
+    "h25_paired15": {
+      "episodes": 15,
+      "successes": 5,
+      "successRate": 0.3333333333333333,
+      "meanCumulativeReward": 78.26250203429505,
+      "meanMaximumCoverage": 0.7110958426261499,
+      "episodesData": [
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 50.78682640980775,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 153.13266449952005,
+          "maximumCoverageReward": 0.9929238474391365,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 88.50817416257607,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 145.86301366902265,
+          "maximumCoverageReward": 0.9764052457568102,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 116.8632930600817,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 140.31266653387553,
+          "maximumCoverageReward": 0.9800292904844963,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 46.78707740989951,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 148.61536651588187,
+          "maximumCoverageReward": 0.8848044359402741,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.1523847368584032,
+          "maximumCoverageReward": 0.01987671059744778,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_5.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 45.12479809816858,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_6.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_7.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 142.36746224533047,
+          "maximumCoverageReward": 0.9409035013286722,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_8.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 95.42380317340331,
+          "maximumCoverageReward": 0.871494607845414,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_9.mp4"
+        }
+      ]
+    },
+    "h25_additional25": {
+      "episodes": 25,
+      "successes": 7,
+      "successRate": 0.28,
+      "meanCumulativeReward": 94.04531148169545,
+      "meanMaximumCoverage": 0.8418792704950975,
+      "episodesData": [
+        {
+          "seed": 1028,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 33.7109959834433,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": 1029,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": 1030,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 129.40528799654496,
+          "maximumCoverageReward": 0.9584097482311252,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": 1031,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 113.61245375538951,
+          "maximumCoverageReward": 0.9304682072628241,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": 1032,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 55.4076873848024,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": 1043,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 75.02060621482892,
+          "maximumCoverageReward": 0.9948864231076933,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": 1044,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": 1045,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 201.95247887881095,
+          "maximumCoverageReward": 0.9488062183851941,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": 1046,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 62.125321627983894,
+          "maximumCoverageReward": 0.9445059470913564,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": 1047,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 160.23883362075662,
+          "maximumCoverageReward": 0.6926618938388626,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": 1048,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_5.mp4"
+        },
+        {
+          "seed": 1049,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 148.7876681770364,
+          "maximumCoverageReward": 0.9867307717319965,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_6.mp4"
+        },
+        {
+          "seed": 1050,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 55.780978256515255,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_7.mp4"
+        },
+        {
+          "seed": 1051,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 139.7325752635801,
+          "maximumCoverageReward": 0.9730972536165855,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_8.mp4"
+        },
+        {
+          "seed": 1052,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 114.76773996371935,
+          "maximumCoverageReward": 0.9192078212621887,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_9.mp4"
+        },
+        {
+          "seed": 1053,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 61.87782737901696,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1054,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 161.4050293993224,
+          "maximumCoverageReward": 0.9756498362805602,
+          "videoSource": null
+        },
+        {
+          "seed": 1055,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 38.640010211522565,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1056,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 161.03219628848743,
+          "maximumCoverageReward": 0.9970184938378505,
+          "videoSource": null
+        },
+        {
+          "seed": 1057,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 19.89179808955167,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1058,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 95.95939626299194,
+          "maximumCoverageReward": 0.8289701543051377,
+          "videoSource": null
+        },
+        {
+          "seed": 1059,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 140.27586716377036,
+          "maximumCoverageReward": 0.9548150168246625,
+          "videoSource": null
+        },
+        {
+          "seed": 1060,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 178.93748285244953,
+          "maximumCoverageReward": 0.9797417780729967,
+          "videoSource": null
+        },
+        {
+          "seed": 1061,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 52.325688807341784,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1062,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 150.2448634645193,
+          "maximumCoverageReward": 0.9620121985284023,
+          "videoSource": null
+        }
+      ]
+    },
+    "h25_all40": {
+      "episodes": 40,
+      "successes": 12,
+      "successRate": 0.3,
+      "meanCumulativeReward": 88.12675793892029,
+      "meanMaximumCoverage": 0.7928354850442421,
+      "episodesData": [
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 50.78682640980775,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 153.13266449952005,
+          "maximumCoverageReward": 0.9929238474391365,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 88.50817416257607,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 145.86301366902265,
+          "maximumCoverageReward": 0.9764052457568102,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 116.8632930600817,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 140.31266653387553,
+          "maximumCoverageReward": 0.9800292904844963,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 46.78707740989951,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 148.61536651588187,
+          "maximumCoverageReward": 0.8848044359402741,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.1523847368584032,
+          "maximumCoverageReward": 0.01987671059744778,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_5.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 45.12479809816858,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_6.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_7.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 142.36746224533047,
+          "maximumCoverageReward": 0.9409035013286722,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_8.mp4"
+        },
+        {
+          "seed": null,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 95.42380317340331,
+          "maximumCoverageReward": 0.871494607845414,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_9.mp4"
+        },
+        {
+          "seed": 1028,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 33.7109959834433,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": 1029,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": 1030,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 129.40528799654496,
+          "maximumCoverageReward": 0.9584097482311252,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": 1031,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 113.61245375538951,
+          "maximumCoverageReward": 0.9304682072628241,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": 1032,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 55.4076873848024,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": 1043,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 75.02060621482892,
+          "maximumCoverageReward": 0.9948864231076933,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_0.mp4"
+        },
+        {
+          "seed": 1044,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_1.mp4"
+        },
+        {
+          "seed": 1045,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 201.95247887881095,
+          "maximumCoverageReward": 0.9488062183851941,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_2.mp4"
+        },
+        {
+          "seed": 1046,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 62.125321627983894,
+          "maximumCoverageReward": 0.9445059470913564,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_3.mp4"
+        },
+        {
+          "seed": 1047,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 160.23883362075662,
+          "maximumCoverageReward": 0.6926618938388626,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_4.mp4"
+        },
+        {
+          "seed": 1048,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 0.0,
+          "maximumCoverageReward": 0.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_5.mp4"
+        },
+        {
+          "seed": 1049,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 148.7876681770364,
+          "maximumCoverageReward": 0.9867307717319965,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_6.mp4"
+        },
+        {
+          "seed": 1050,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 55.780978256515255,
+          "maximumCoverageReward": 1.0,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_7.mp4"
+        },
+        {
+          "seed": 1051,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 139.7325752635801,
+          "maximumCoverageReward": 0.9730972536165855,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_8.mp4"
+        },
+        {
+          "seed": 1052,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 114.76773996371935,
+          "maximumCoverageReward": 0.9192078212621887,
+          "videoSource": "10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_9.mp4"
+        },
+        {
+          "seed": 1053,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 61.87782737901696,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1054,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 161.4050293993224,
+          "maximumCoverageReward": 0.9756498362805602,
+          "videoSource": null
+        },
+        {
+          "seed": 1055,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 38.640010211522565,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1056,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 161.03219628848743,
+          "maximumCoverageReward": 0.9970184938378505,
+          "videoSource": null
+        },
+        {
+          "seed": 1057,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 19.89179808955167,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1058,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 95.95939626299194,
+          "maximumCoverageReward": 0.8289701543051377,
+          "videoSource": null
+        },
+        {
+          "seed": 1059,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 140.27586716377036,
+          "maximumCoverageReward": 0.9548150168246625,
+          "videoSource": null
+        },
+        {
+          "seed": 1060,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 178.93748285244953,
+          "maximumCoverageReward": 0.9797417780729967,
+          "videoSource": null
+        },
+        {
+          "seed": 1061,
+          "horizon": 25,
+          "success": true,
+          "cumulativeReward": 52.325688807341784,
+          "maximumCoverageReward": 1.0,
+          "videoSource": null
+        },
+        {
+          "seed": 1062,
+          "horizon": 25,
+          "success": false,
+          "cumulativeReward": 150.2448634645193,
+          "maximumCoverageReward": 0.9620121985284023,
+          "videoSource": null
+        }
+      ]
+    }
+  },
+  "interpretation": "The same checkpoint achieved 5/15 successes at 25 action steps on the 15 states evaluated at both horizons, compared with 0/15 at 100 steps. The 25-step policy also achieved 7/25 on 25 additional states tested only at that horizon. Across all 40 fixed-state trials at 25 steps it succeeded in 12/40 (30%). Promising, but still not reliable enough to call the project robust or Completed.",
+  "limitations": [
+    "Fixed simulator states derived from PushTEnv.reset samples; not a physical or independent dataset split.",
+    "Only one trained checkpoint and one inference policy were studied.",
+    "LeRobot stored videos for 10 of 20 episodes in the final 20-episode run; all 20 metric rows and reset assertions are retained.",
+    "Task success is 12/40 at horizon 25 overall; reliability remains limited."
+  ]
+}

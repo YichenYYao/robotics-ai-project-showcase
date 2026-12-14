@@ -1,0 +1,11 @@
+horizon,state_index,success,cumulative_reward,maximum_coverage_reward,video_source
+100,0,False,0.0,0.0,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_0.mp4
+100,1,False,106.31813458109433,0.7862872854274552,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_1.mp4
+100,2,False,105.51529931576178,0.9650675431238759,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_2.mp4
+100,3,False,89.20381668117093,0.8974798235920658,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_3.mp4
+100,4,False,43.69410752449237,0.2956766010294349,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_4.mp4
+25,0,False,0.0,0.0,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_0.mp4
+25,1,True,50.78682640980775,1.0,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_1.mp4
+25,2,False,153.13266449952005,0.9929238474391365,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_2.mp4
+25,3,True,88.50817416257607,1.0,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_3.mp4
+25,4,False,145.86301366902265,0.9764052457568102,10-robot-learning-vla/act-imitation/runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_4.mp4

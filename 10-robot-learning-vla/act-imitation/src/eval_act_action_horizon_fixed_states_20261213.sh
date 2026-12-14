@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+checkpoint="$project_dir/runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model"
+test -s "$checkpoint/model.safetensors"
+export ACT_FIXED_RESET_CONFIG="$project_dir/configs/action-horizon-fixed-states-20261213.json"
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 TOKENIZERS_PARALLELISM=false
+export HF_HOME="$project_dir/.cache/huggingface"
+export HF_HUB_CACHE="$HF_HOME/hub" HF_DATASETS_CACHE="$HF_HOME/datasets"
+export SDL_VIDEODRIVER=dummy WANDB_MODE=disabled
+for horizon in 100 25; do
+  run="eval-act-110k-fixedreset-horizon${horizon}-five-states-v2"
+  output="$project_dir/runs/$run"
+  [[ ! -e "$output" ]] || { echo "Refusing existing run: $output" >&2; exit 2; }
+  mkdir -p "$project_dir/logs"
+  timeout --signal=TERM --kill-after=30s 15m "$project_dir/.venv/bin/python" "$project_dir/src/eval_act_fixed_reset_task.py" \
+    --policy.type=act --policy.pretrained_path="$checkpoint" --policy.device=cpu --policy.n_action_steps="$horizon" \
+    --env.type=pusht --env.task=PushT-v0 --eval.batch_size=1 --eval.n_episodes=5 \
+    --eval.use_async_envs=false --seed=2027 --output_dir="$output" --job_name="act_fixedreset_h${horizon}_cpu" \
+    >"$project_dir/logs/$run.log" 2>&1
+done

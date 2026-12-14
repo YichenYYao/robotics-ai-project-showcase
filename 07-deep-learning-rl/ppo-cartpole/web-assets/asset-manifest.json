@@ -1,0 +1,199 @@
+{
+  "projectName": "PPO CartPole Policy Evaluation",
+  "projectId": "ppo-cartpole",
+  "category": "07-deep-learning-rl",
+  "status": "Completed",
+  "executionMode": "Training from Scratch / Simulation",
+  "execution": {
+    "runtime": "Python 3.11.18",
+    "execution": "Local Ubuntu 24.04.5 LTS",
+    "device": "Intel Core i7-13650HX CPU",
+    "direct_dependencies": [
+      "gymnasium==1.4.0",
+      "stable-baselines3==2.9.2",
+      "torch==2.11.0",
+      "numpy==2.4.6",
+      "Pillow==12.3.0",
+      "matplotlib==3.11.2"
+    ]
+  },
+  "source": "https://github.com/Farama-Foundation/Gymnasium",
+  "license": "Stable-Baselines3 and Gymnasium MIT",
+  "verified": true,
+  "coordinateFrame": "Gymnasium CartPole observation frame",
+  "units": {
+    "cart_position": "m",
+    "cart_velocity": "m/s",
+    "pole_angle": "rad",
+    "pole_angular_velocity": "rad/s",
+    "action": "discrete index"
+  },
+  "samplingRateHz": null,
+  "jointNames": null,
+  "jointOrder": null,
+  "rotationRepresentation": "Pole angle is scalar radians.",
+  "knownLimitations": "Single training seed, short simulator task, finite evaluation seed set. The random policy is a baseline rather than an alternative trained controller.",
+  "files": [
+    {
+      "path": "screenshots/01-initial-state.webp",
+      "type": "webp",
+      "purpose": "Both policies start from the same simulated state.",
+      "size_bytes": 46582,
+      "sha256": "af9cb9e2920c15cb57db42c2c8f0dbc92aa75dfbcbd5e591b2047a4d8ffff538"
+    },
+    {
+      "path": "screenshots/thumbnails/01-initial-state.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6918,
+      "sha256": "97c27daac0abe6a2f9a563b1f07672a304b4f0f6900ec131736b53e1979ccf55"
+    },
+    {
+      "path": "screenshots/02-early-control.webp",
+      "type": "webp",
+      "purpose": "The paired rollout shows early control actions.",
+      "size_bytes": 47202,
+      "sha256": "c703ed7c0d5372ed84f0bbabdcc84fbfc56388bf2b4ff360bc610242286e7543"
+    },
+    {
+      "path": "screenshots/thumbnails/02-early-control.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6962,
+      "sha256": "6fe1104392f8c2a1378deab8c4ff4267a6191f715226af489ebba914afcfb4e5"
+    },
+    {
+      "path": "screenshots/03-baseline-terminated.webp",
+      "type": "webp",
+      "purpose": "The random policy terminates early in the recorded trial.",
+      "size_bytes": 47216,
+      "sha256": "f564f96400b4532e762dcd12749bbf834a236d181a4e4c13fc601c2db31d92a0"
+    },
+    {
+      "path": "screenshots/thumbnails/03-baseline-terminated.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6974,
+      "sha256": "0ee870117370f3a238d44833b7d86b56906b93aba6258c068ef1cda895171560"
+    },
+    {
+      "path": "screenshots/04-trained-policy-midpoint.webp",
+      "type": "webp",
+      "purpose": "The trained policy continues balancing in the paired trial.",
+      "size_bytes": 47044,
+      "sha256": "2e370f4828acfe22078c4a44576cce2911989ad556a812abbce71917895a1508"
+    },
+    {
+      "path": "screenshots/thumbnails/04-trained-policy-midpoint.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 7016,
+      "sha256": "3794e960de85c3d92b82193e33c24a19eaf9e566def8d0da18ab94874c7a7e0c"
+    },
+    {
+      "path": "screenshots/05-final-evaluation.webp",
+      "type": "webp",
+      "purpose": "A summary compares outcomes across the 20 evaluation seeds.",
+      "size_bytes": 46988,
+      "sha256": "832316184e42228e040ba694815691e28976cf39cd6ff8e44a1d92342ae67f53"
+    },
+    {
+      "path": "screenshots/thumbnails/05-final-evaluation.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 6898,
+      "sha256": "710c0465ffd8b7212eaa8cd1d6581118e40f0419c4ee185a4dba850b6b67fb0f"
+    },
+    {
+      "path": "screenshots/06-training-return.webp",
+      "type": "webp",
+      "purpose": "Training monitor returns show the recorded learning history.",
+      "size_bytes": 48968,
+      "sha256": "70fdac16fc4fa5a219945320a200b1d30711d16fe9fcbf8c0ab8f2ccb1170f23"
+    },
+    {
+      "path": "screenshots/thumbnails/06-training-return.webp",
+      "type": "webp",
+      "purpose": "Thumbnail preview",
+      "size_bytes": 5668,
+      "sha256": "8d88e5c881f92d41ae71fc8a2a768cc24674b8a26a0b98f0849b97d494495624"
+    },
+    {
+      "path": "metrics/training-return.png",
+      "type": "png",
+      "purpose": "Chart generated from measured data",
+      "size_bytes": 151301,
+      "sha256": "5300dfd306aed09104d12729f406d0032664a887a10ccabc2e6584bea4d3f3c1"
+    },
+    {
+      "path": "videos/demo.mp4",
+      "type": "mp4",
+      "purpose": "H.264 demo from actual run or documented telemetry replay",
+      "size_bytes": 1375590,
+      "sha256": "09dc30ecf8f412292f31cdb336d3e383b6b486c28fcf6877fff889365246c366"
+    },
+    {
+      "path": "metrics/metrics.json",
+      "type": "json",
+      "purpose": "Measured project metrics",
+      "size_bytes": 213,
+      "sha256": "5c332d5b722184c4c31cf18170d8c26bc0790d23909a7af4ad1b5868c344eddc"
+    },
+    {
+      "path": "trajectories/results/evaluation.json",
+      "type": "json",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 455,
+      "sha256": "07a16add2b016f3285f7d1fcf1e1e8a121fc332f58b8b2485e65aeb8750e80ef"
+    },
+    {
+      "path": "trajectories/results/rollouts.npz",
+      "type": "npz",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 7160,
+      "sha256": "d98b14a6d3698496fda44997e36d758fbb05f5ed80469b3c61608bbaa7a04a23"
+    },
+    {
+      "path": "trajectories/logs/train.monitor.csv",
+      "type": "csv",
+      "purpose": "Simulation/evaluation data preserved from the recorded run.",
+      "size_bytes": 3512,
+      "sha256": "9257869e8dbbd2c52c56046e15fef603b2d716d5421e44043ff38f2650bf6e3e"
+    },
+    {
+      "path": "metadata/project.json",
+      "type": "json",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 8070,
+      "sha256": "dab718a98245ced0f5b0a181fe8b615b6a6633006168fb6803dcd433e3b25726"
+    },
+    {
+      "path": "metadata/README.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 1701,
+      "sha256": "3562d8e5579dad548cd1e6ec649c0c4fa86abfd89099b552c87009825aaa50ff"
+    },
+    {
+      "path": "metadata/sources.md",
+      "type": "md",
+      "purpose": "Project metadata or provenance",
+      "size_bytes": 225,
+      "sha256": "6e50694fa6c02e71c505832afad79824642bae41aa7f29f8d1b07f4b501ff877"
+    },
+    {
+      "path": "metadata/source_code/run.py",
+      "type": "py",
+      "purpose": "Implementation source for interpreting the recorded outputs",
+      "size_bytes": 4848,
+      "sha256": "1db7a0ac4ab6620d1d146b329ef43aa12bd47fdd7b20722aeed4baa23a89eb17"
+    },
+    {
+      "path": "metadata/data-schema.json",
+      "type": "json",
+      "purpose": "Explicit units and coordinate conventions; null fields mean not recorded.",
+      "size_bytes": 370,
+      "sha256": "129a35749341156c197bca3143c915114ec8f8e8afb8cc0f71800a7494a931ad"
+    }
+  ]
+}

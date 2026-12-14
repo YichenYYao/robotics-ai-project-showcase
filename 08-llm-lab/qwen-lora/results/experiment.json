@@ -1,0 +1,238 @@
+{
+  "before": [
+    {
+      "command": "Proceed to the south door.",
+      "target": "NAVIGATE",
+      "prediction": "INSPECT"
+    },
+    {
+      "command": "Go to dock seven.",
+      "target": "NAVIGATE",
+      "prediction": "INSPECT"
+    },
+    {
+      "command": "Look for damage on the gripper.",
+      "target": "INSPECT",
+      "prediction": "INSPECT"
+    },
+    {
+      "command": "Examine the wheel closely.",
+      "target": "INSPECT",
+      "prediction": "INSPECT"
+    },
+    {
+      "command": "Come to a standstill at the marker.",
+      "target": "STOP",
+      "prediction": "STOP"
+    },
+    {
+      "command": "Cease movement by the loading ramp.",
+      "target": "STOP",
+      "prediction": "STOP"
+    }
+  ],
+  "after": [
+    {
+      "command": "Proceed to the south door.",
+      "target": "NAVIGATE",
+      "prediction": "NAVIGATE"
+    },
+    {
+      "command": "Go to dock seven.",
+      "target": "NAVIGATE",
+      "prediction": "NAVIGATE"
+    },
+    {
+      "command": "Look for damage on the gripper.",
+      "target": "INSPECT",
+      "prediction": "INSPECT"
+    },
+    {
+      "command": "Examine the wheel closely.",
+      "target": "INSPECT",
+      "prediction": "INSPECT"
+    },
+    {
+      "command": "Come to a standstill at the marker.",
+      "target": "STOP",
+      "prediction": "STOP"
+    },
+    {
+      "command": "Cease movement by the loading ramp.",
+      "target": "STOP",
+      "prediction": "STOP"
+    }
+  ],
+  "losses": [
+    0.18437539041042328,
+    0.6983528137207031,
+    0.008099007420241833,
+    0.01880582794547081,
+    0.0254251416772604,
+    0.09167353063821793,
+    0.01712592877447605,
+    0.012831563130021095,
+    0.02815430425107479,
+    0.014325226657092571,
+    0.006996907293796539,
+    0.003715112106874585,
+    0.003923503682017326,
+    0.006732124835252762,
+    0.022535290569067,
+    0.005614717490971088,
+    0.001891739317215979,
+    0.0025465849321335554,
+    0.0016879894537851214,
+    0.002061119070276618,
+    0.001793940318748355,
+    0.0013089068233966827,
+    0.0012572071282193065,
+    0.0017490382306277752
+  ],
+  "train": [
+    [
+      "Check station five visually.",
+      "INSPECT"
+    ],
+    [
+      "Drive to bay two.",
+      "NAVIGATE"
+    ],
+    [
+      "Check the blue bin visually.",
+      "INSPECT"
+    ],
+    [
+      "Scan station five for defects.",
+      "INSPECT"
+    ],
+    [
+      "Halt near the blue bin.",
+      "STOP"
+    ],
+    [
+      "Stop beside the pallet.",
+      "STOP"
+    ],
+    [
+      "Halt near station five.",
+      "STOP"
+    ],
+    [
+      "Travel to station five.",
+      "NAVIGATE"
+    ],
+    [
+      "Freeze in front of bay two.",
+      "STOP"
+    ],
+    [
+      "Scan the blue bin for defects.",
+      "INSPECT"
+    ],
+    [
+      "Head toward the pallet.",
+      "NAVIGATE"
+    ],
+    [
+      "Scan the pallet for defects.",
+      "INSPECT"
+    ],
+    [
+      "Inspect bay two.",
+      "INSPECT"
+    ],
+    [
+      "Drive to station five.",
+      "NAVIGATE"
+    ],
+    [
+      "Check bay two visually.",
+      "INSPECT"
+    ],
+    [
+      "Freeze in front of the pallet.",
+      "STOP"
+    ],
+    [
+      "Check the pallet visually.",
+      "INSPECT"
+    ],
+    [
+      "Inspect the blue bin.",
+      "INSPECT"
+    ],
+    [
+      "Drive to the blue bin.",
+      "NAVIGATE"
+    ],
+    [
+      "Inspect the pallet.",
+      "INSPECT"
+    ],
+    [
+      "Drive to the pallet.",
+      "NAVIGATE"
+    ],
+    [
+      "Head toward bay two.",
+      "NAVIGATE"
+    ],
+    [
+      "Scan bay two for defects.",
+      "INSPECT"
+    ],
+    [
+      "Inspect station five.",
+      "INSPECT"
+    ],
+    [
+      "Stop beside bay two.",
+      "STOP"
+    ],
+    [
+      "Halt near the pallet.",
+      "STOP"
+    ],
+    [
+      "Head toward station five.",
+      "NAVIGATE"
+    ],
+    [
+      "Travel to bay two.",
+      "NAVIGATE"
+    ],
+    [
+      "Head toward the blue bin.",
+      "NAVIGATE"
+    ],
+    [
+      "Travel to the pallet.",
+      "NAVIGATE"
+    ],
+    [
+      "Stop beside the blue bin.",
+      "STOP"
+    ],
+    [
+      "Travel to the blue bin.",
+      "NAVIGATE"
+    ],
+    [
+      "Halt near bay two.",
+      "STOP"
+    ],
+    [
+      "Stop beside station five.",
+      "STOP"
+    ],
+    [
+      "Freeze in front of the blue bin.",
+      "STOP"
+    ],
+    [
+      "Freeze in front of station five.",
+      "STOP"
+    ]
+  ]
+}

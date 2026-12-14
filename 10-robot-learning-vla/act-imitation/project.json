@@ -1,0 +1,4388 @@
+{
+  "id": "act-imitation",
+  "category": "10-robot-learning-vla",
+  "title": "ACT Imitation Learning on PushT",
+  "subtitle": "ACT PushT training and simulation demonstrated repeated task successes; across two identical-state blocks, seed58 reached 11/40 versus seed53 10/40, with substantial failure and no generalization claim.",
+  "shortDescription": "A full-data seed58 fine-tune completed 5,000 steps on RTX 4060. Across two 20-state asserted blocks, it achieved 11/40 PushT successes versus 10/40 for seed53; results are mixed and the policy remains unreliable.",
+  "description": "This project reproduces Action Chunking with Transformers (ACT) for planar pushing using public LeRobot PushT demonstrations. The 100,000-step base checkpoint succeeded in 1/40 episodes on its original five-seed evaluation. Three isolated 5,000-step fresh-optimizer fine-tunes were then evaluated symmetrically across ten fixed simulator seeds (80 episodes each): color-jitter seed 43 scored 4/80 successes, color-jitter seed 44 scored 0/80, and no-augmentation seed 45 scored 3/80. The tests show seed-dependent behavior and do not establish a reliable policy or a causal effect of augmentation. A 20,000-step seed57 continuation reached 8/25 successes on the same unseen-seed block as earlier checkpoints, matching seed53; it did not improve mean return or coverage. A second and third independent unseen-seed block expanded seed53/seed57 to 75 episodes each. Aggregate success was 20/75 (26.7%) and 18/75 (24.0%), while mean return/maximum coverage were 96.452/0.8484 and 77.034/0.7046. The success counts varied substantially across blocks and seed57's return/coverage were lower; this is descriptive evidence, not a controlled causal result. A new 5,000-step full-data seed58 fine-tune ran on the local RTX 4060 (batch 2, ColorJitter, final logged loss 0.069). Across two 20-state blocks with runtime-asserted identical starts, seed53 achieved 10/40 successes and seed58 11/40. Seed58 had lower aggregate mean reward (83.573 vs 85.637) and coverage (0.7526 vs 0.7893); the difference is small and does not establish a consistent improvement. The project is complete as a reproducible ACT training and manipulation-evaluation demonstration, with the low success rate and lack of generalization stated as limitations.",
+  "technicalObjectives": [
+    "Train an ACT visuomotor policy from public demonstrations.",
+    "Resume a saved checkpoint and preserve the full final policy and training state.",
+    "Evaluate in a separate headless Gymnasium PushT simulation and retain per-episode videos and metrics."
+  ],
+  "techStack": [
+    "Python 3.12.3",
+    "PyTorch 2.10.0+cu128",
+    "LeRobot 0.4.4",
+    "Gymnasium",
+    "gym-pusht 0.1.8",
+    "Pymunk",
+    "OpenCV",
+    "Matplotlib",
+    "Python 3.11.18 (local follow-up environment)",
+    "NVIDIA GeForce RTX 4060 Laptop GPU"
+  ],
+  "implementation": "LeRobot ACT policy with a torchvision ImageNet-pretrained ResNet-18 visual backbone and behavior-cloning training on the version-pinned public PushT demonstrations. The 100k checkpoint resumes from the 90k checkpoint; the final 10k optimizer steps ran on CPU to avoid GPU contention.",
+  "experimentalSetup": {
+    "dataset": "lerobot/pusht v3.0, pinned commit b1c3ecbae7f244acc039a3dbc255a00dad1372b9; 206 episodes, 25,650 frames, 10 Hz",
+    "training": "100,000 total optimizer steps; seed 42; resumed from 90,000-step checkpoint; final 10,000 steps on CPU; batch size 16",
+    "evaluation": "Gymnasium PushT-v0; five seeds (1000–1004), eight episodes per seed; seed 1000 evaluated on CPU and seeds 1001–1004 on RTX 3090; all load the saved 100,000-step checkpoint.",
+    "executionLocation": "GMU workstation; public materials omit workstation address and account details"
+  },
+  "results": "On these 20 matched initial states, action horizon 25 succeeded in 7/20; horizon 100 succeeded in 0/20. Mean max coverage was 0.804 versus 0.458. This suggests the shorter open-loop horizon helped for this checkpoint and state set; one checkpoint and 20 starts do not establish generality. The same seed49 model was compared on the same states at 25 and 100 action steps: 7/20 vs 0/20; retain In Progress. On a new 25-episode randomized seed block, seed51 at action horizon 25 scored 4/25 successes vs 0/25 at horizon 100; mean max normalized coverage was 0.8320 vs 0.5931. All 50 paired-condition videos decoded. This is one checkpoint and small test block, so the project remains In Progress. The seed52 5k fine-tune on 103/206 above-median-return episodes scored 2/20 on the same asserted states at horizon25 (mean reward 101.901; max coverage 0.8092), versus full-data seed49 7/20 and seed51 6/20. The high-return subset did not improve terminal success; retain In Progress. The 20,000-step seed57 continuation (from seed53 checkpoint; local RTX 4060, final loss 0.055) achieved 8/25 environment-reported successes on five common unseen seeds at horizon25. Seed53 also achieved 8/25 and had higher mean return/coverage (63.547/0.8304 vs 62.538/0.7768). The continuation did not improve the matched block; status remains In Progress. The seed58 repeat adds a 5,000-step full-data ColorJitter fine-tune (final loss 0.069) and two 20-episode exact-state comparisons against seed53 on the same local RTX 4060 evaluator. Runtime assertions verified 40 resets for each checkpoint in each block. Seed53/seed58 scored 6/20 vs 7/20 on the original block and 4/20 vs 4/20 on a new block, aggregating to 10/40 vs 11/40. Mean return/coverage were 85.637/0.7893 and 83.573/0.7526. The observed task behavior is real but not reliable; the slight success-count difference is not evidence of a consistent seed58 gain.",
+  "metrics": {
+    "totalOptimizerSteps": 100000,
+    "heldOutEpisodes": 40,
+    "evaluationSeeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "successes": 1,
+    "successRatePercent": 2.5,
+    "meanSumReward": 41.44080087033458,
+    "meanMaximumReward": 0.4221970121303288,
+    "totalEvaluationSeconds": 72.997,
+    "comparison90kSeed1000": {
+      "successes": 0,
+      "episodes": 8,
+      "meanSumReward": 28.82438773298896,
+      "meanMaximumReward": 0.40991337830942076
+    },
+    "latestIndependentRun": {
+      "trainingSeed": 44,
+      "steps": 5000,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batchSize": 2,
+      "finalLoggedLoss": 0.072,
+      "heldOutEpisodes": 40,
+      "successes": 0,
+      "successRatePercent": 0.0,
+      "meanCumulativeReward": 54.163934588682835,
+      "meanMaximumCoverageReward": 0.5803321989807337,
+      "metricsPath": "results/act-105k-fresh-coloraug-seed44-4060-guarded-02/metrics.json"
+    },
+    "independentTrainingSeed43vs44": {
+      "trainingSeed43": {
+        "successes": 4,
+        "episodes": 40,
+        "meanCumulativeReward": 35.19061081678308,
+        "meanMaximumCoverageReward": 0.4446483233968127
+      },
+      "trainingSeed44": {
+        "successes": 0,
+        "episodes": 40,
+        "meanCumulativeReward": 54.163934588682835,
+        "meanMaximumCoverageReward": 0.5803321989807337
+      }
+    },
+    "generalizationAcross10Seeds": {
+      "evaluationSeeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009
+      ],
+      "episodesPerTrainingSeed": 80,
+      "trainingSeed43": {
+        "successes": 4,
+        "meanCumulativeReward": 30.389031049174882,
+        "meanMaximumCoverageReward": 0.3839820264625017,
+        "newSeeds1005to1009Successes": 0
+      },
+      "trainingSeed44": {
+        "successes": 0,
+        "meanCumulativeReward": 50.68809251169024,
+        "meanMaximumCoverageReward": 0.5424054722551552,
+        "newSeeds1005to1009Successes": 0
+      },
+      "metricsPath": "results/act-generalization-10seeds/metrics.json"
+    },
+    "temporalEnsembling": {
+      "coefficient": 0.01,
+      "nActionSteps": 1,
+      "evaluationSeeds": [
+        1005,
+        1006,
+        1007,
+        1008,
+        1009
+      ],
+      "episodesPerCheckpoint": 40,
+      "device": "CPU",
+      "metricsPath": "results/act-temporal-ensemble-10seeds/metrics.json",
+      "trainingSeed43": {
+        "successes": 0,
+        "successRatePercent": 0.0,
+        "meanCumulativeReward": 18.753925158547535,
+        "meanMaximumCoverageReward": 0.2982955161102465
+      },
+      "trainingSeed44": {
+        "successes": 0,
+        "successRatePercent": 0.0,
+        "meanCumulativeReward": 24.590039333605734,
+        "meanMaximumCoverageReward": 0.32119231703742424
+      }
+    },
+    "noAugmentationSeed45": {
+      "trainingSeed": 45,
+      "steps": 5000,
+      "device": "RTX 4060 Laptop GPU",
+      "finalLoggedLoss": 0.059,
+      "augmentation": "disabled",
+      "evaluationEpisodes": 80,
+      "successes": 3,
+      "successRatePercent": 3.75,
+      "meanCumulativeReward": 33.74030840544806,
+      "meanMaximumCoverageReward": 0.38090645298445996,
+      "metricsPath": "results/act-noaug-generalization-10seeds/metrics.json"
+    },
+    "seed46ColorAug20261213": {
+      "trainingSeed": 46,
+      "steps": 5000,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "batchSize": 2,
+      "learningRate": 5e-06,
+      "finalLoggedLoss": 0.065,
+      "trainingSeconds": 222,
+      "evaluationEpisodes": 20,
+      "successes": 7,
+      "successRatePercent": 35.0,
+      "meanCumulativeReward": 80.73901728304132,
+      "meanMaximumCoverageReward": 0.8328907969936699,
+      "actionHorizon": 25,
+      "sameStateBaselineSuccesses": 5,
+      "sameStateBaselineEpisodes": 20,
+      "sameStateBaselineMeanCumulativeReward": 100.94981809611028,
+      "sameStateBaselineMeanMaximumCoverageReward": 0.8579051903441742,
+      "metricsPath": "results/act-seed46-fixed-unseen20-h25-cuda4060/summary.json",
+      "sameDeviceBase100k": {
+        "successes": 5,
+        "episodes": 20,
+        "successRatePercent": 25.0,
+        "meanCumulativeReward": 113.83590684465139,
+        "meanMaximumCoverageReward": 0.846940700329135,
+        "evaluationDevice": "NVIDIA GeForce RTX 4060 Laptop GPU, physical device 0",
+        "metricsPath": "results/act-base100k-fixed-unseen20-h25-cuda4060/summary.json"
+      }
+    },
+    "train80Seed47SameDevice20261213": {
+      "trainingSeed": 47,
+      "trainingEpisodes": 164,
+      "heldOutDemonstrationEpisodes": 42,
+      "steps": 5000,
+      "finalLoss": 0.062,
+      "durationSeconds": 228,
+      "successes": 5,
+      "evaluationEpisodes": 20,
+      "meanCumulativeReward": 103.80031367470643,
+      "meanMaximumCoverageReward": 0.8598331165996931,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "actionHorizon": 25,
+      "metricsPath": "results/act-seed47-train80-fixed-unseen20-h25-cuda4060/summary.json"
+    },
+    "seed48Gmu3090Train80SameDevice20261213": {
+      "trainingSeed": 48,
+      "trainingEpisodes": 164,
+      "heldOutEpisodes": 42,
+      "trainingSteps": 5000,
+      "finalLoggedLoss": 0.067,
+      "trainingLoopSeconds": 150,
+      "trainingDevice": "NVIDIA GeForce RTX 3090",
+      "evaluationDevice": "NVIDIA GeForce RTX 3090",
+      "actionHorizon": 25,
+      "evaluationEpisodes": 20,
+      "seed48Successes": 5,
+      "base100kSuccesses": 5,
+      "seed48MeanCumulativeReward": 86.99260217706617,
+      "base100kMeanCumulativeReward": 88.05477693841122,
+      "seed48MeanMaximumCoverage": 0.8392356669722078,
+      "base100kMeanMaximumCoverage": 0.832488832468559,
+      "metricsPath": "results/act-seed48-gmu3090-seed48-fixed20-20261213/summary.json",
+      "comparisonPath": "results/act-seed48-gmu3090-comparison-20261213.json",
+      "executionLocation": "GMU workstation",
+      "gpuWatchdogMiB": 20000,
+      "combinedGpuWatchdogMiB": 30000,
+      "watchdogTriggered": false
+    },
+    "seed51UnseenRandomHorizon25Vs10020261214": {
+      "experiment": "ACT seed51 matched unseen-random PushT action-horizon comparison",
+      "date": "2026-12-14",
+      "checkpoint": "runs/act-105k-fresh-coloraug-seed51-4060-run09/checkpoints/005000/pretrained_model",
+      "device": "CPU",
+      "environment_seeds": [
+        20261214,
+        20261215,
+        20261216,
+        20261217,
+        20261218
+      ],
+      "episodes_per_horizon": 25,
+      "matched_seed_and_episode_pairing": true,
+      "success_definition": "gym-pusht PushT-v0 terminates successfully when coverage exceeds 0.95; per-episode evaluator success flag used",
+      "results": {
+        "25": {
+          "episodes": 25,
+          "successes": 4,
+          "success_rate_percent": 16.0,
+          "mean_sum_reward": 99.41787369493952,
+          "mean_max_normalized_coverage_reward": 0.8320185273311889,
+          "successes_by_environment_seed": {
+            "20261214": 0,
+            "20261215": 1,
+            "20261216": 1,
+            "20261217": 1,
+            "20261218": 1
+          }
+        },
+        "100": {
+          "episodes": 25,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_sum_reward": 65.77687725430125,
+          "mean_max_normalized_coverage_reward": 0.593063109203239,
+          "successes_by_environment_seed": {
+            "20261214": 0,
+            "20261215": 0,
+            "20261216": 0,
+            "20261217": 0,
+            "20261218": 0
+          }
+        }
+      },
+      "paired_differences": {
+        "mean_sum_reward_delta_h25_minus_h100": 33.640996440638254,
+        "mean_max_coverage_delta_h25_minus_h100": 0.2389554181279498,
+        "episodes_where_h25_reward_higher": 13,
+        "episodes_where_h25_coverage_higher": 17
+      },
+      "interpretation": "On this 25-episode matched seed block, horizon 25 had higher mean return and peak coverage and four successes, while horizon 100 had none. This remains one fine-tuned checkpoint and a small simulated test block; it is not a reliability or generalization claim."
+    },
+    "pushtDemoDataQualityAudit20261214": {
+      "source": {
+        "repo": "lerobot/pusht",
+        "version": "v3.0",
+        "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9",
+        "file": "meta/meta/episodes/chunk-000/file-000.parquet"
+      },
+      "environment_definition": {
+        "package": "gym-pusht 0.1.8",
+        "source_file": null,
+        "success_threshold_coverage": 0.95,
+        "reward_definition": "clip(coverage / 0.95, 0, 1)",
+        "success_definition": "coverage > 0.95"
+      },
+      "dataset": {
+        "episodes": 206,
+        "frames": 25650,
+        "stored_episode_success_flags_true": 0,
+        "episodes_max_reward_at_least_1": 0,
+        "max_reward_quantiles": {
+          "min": 0.8131517767906189,
+          "p25": 0.875596895813942,
+          "median": 0.8958717584609985,
+          "p75": 0.9104785174131393,
+          "p90": 0.9222745001316071,
+          "max": 0.9488797187805176
+        }
+      },
+      "interpretation": "The pinned demonstration metadata contains no frame-level success flag and no episode whose recorded normalized reward reaches 1.0. It is therefore unsuitable to describe these as success-labeled expert demonstrations. This audit does not establish whether the separate policy-training observations/actions are otherwise optimal."
+    },
+    "seed52TopHalfFixed20_20261214": {
+      "projectId": "act-imitation",
+      "experiment": "ACT seed52 fine-tune on above-median-return PushT demonstrations",
+      "date": "2026-12-14",
+      "training": {
+        "startingCheckpoint": "runs/act-100k-cpu-resume-01/checkpoints/100000/pretrained_model",
+        "trainingRun": "runs/act-105k-top-half-coloraug-seed52-4060-20261214",
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "steps": 5000,
+        "trainingSeed": 52,
+        "batchSize": 2,
+        "optimizer": "fresh AdamW",
+        "learningRate": 5e-06,
+        "augmentation": "ColorJitter, up to three transforms",
+        "trainingSeconds": 195,
+        "finalLoggedLoss": 0.066,
+        "memoryGuardLimitMiB": 7500,
+        "memoryGuardTriggered": false,
+        "datasetEpisodesSelected": 103,
+        "datasetEpisodesTotal": 206,
+        "episodeSelectionCriterion": "episode max normalized next.reward >= full-dataset median",
+        "thresholdNormalizedMaxReward": 0.896730363368988,
+        "selectedStoredSuccessLabels": 0,
+        "selectedEpisodeIds": null
+      },
+      "evaluation": {
+        "task": "PushT-v0",
+        "episodes": 20,
+        "fixedStateConfig": "configs/seed51-fixed-unseen20-20261213.json",
+        "sameRuntimeAssertedStatesAsSeed49AndSeed51": true,
+        "resetAssertions": 40,
+        "actionHorizon": 25,
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "successes": 2,
+        "successRatePercent": 10.0,
+        "meanCumulativeReward": 101.90058347405436,
+        "meanMaximumCoverageReward": 0.8091974613192775,
+        "episodeSuccess": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "episodeRewards": [
+          156.4827443441332,
+          0.0,
+          47.72909738941959,
+          142.09890749470205,
+          207.12497313657076,
+          0.0,
+          62.02192471083928,
+          118.49368802222966,
+          57.72888800208457,
+          107.35257973057143,
+          120.59476069140233,
+          148.84179053403847,
+          85.4835434044621,
+          104.87591169513496,
+          127.3639215040117,
+          113.25565223262325,
+          73.73182321825354,
+          133.43435746426846,
+          110.57233090106504,
+          120.82477500527665
+        ],
+        "episodeMaximumCoverageRewards": [
+          0.8675843664283904,
+          0.0,
+          0.6019329995677639,
+          0.9586035636268311,
+          0.9587212422720168,
+          0.0,
+          0.6631084862281443,
+          0.9500463543487411,
+          0.9264054547435326,
+          0.9606302147282038,
+          0.9207426105072016,
+          0.896224063795272,
+          1.0,
+          0.9886739576273141,
+          1.0,
+          0.7739564879403725,
+          0.9389684065598439,
+          0.9820214571643872,
+          0.9900541102710528,
+          0.8062754505764809
+        ]
+      },
+      "comparisonOnSame20States": {
+        "base100k": {
+          "checkpoint": "100k base",
+          "episodes": 20,
+          "successes": 5,
+          "successRatePercent": 25.0,
+          "meanReward": 113.83590684465139,
+          "meanMaximumCoverage": 0.846940700329135
+        },
+        "fullDataSeed49": {
+          "checkpoint": "seed49 full-data fine-tune",
+          "episodes": 20,
+          "successes": 7,
+          "successRatePercent": 35.0,
+          "meanReward": 78.19245172059975,
+          "meanMaximumCoverage": 0.8036228507433725
+        },
+        "fullDataSeed51": {
+          "checkpoint": "seed51 full-data fine-tune",
+          "episodes": 20,
+          "successes": 6,
+          "successRatePercent": 30.0,
+          "meanReward": 93.82021844564322,
+          "meanMaximumCoverage": 0.8092441835254507
+        },
+        "topHalfSeed52": {
+          "checkpoint": "seed52 above-median subset fine-tune",
+          "episodes": 20,
+          "successes": 2,
+          "successRatePercent": 10.0,
+          "meanReward": 101.90058347405436,
+          "meanMaximumCoverage": 0.8091974613192775
+        }
+      },
+      "limitations": [
+        "The selected dataset subset has no stored success labels; all 206 pinned episodes fail the official success threshold according to their episode metadata.",
+        "Top-half seed52 scored fewer terminal successes than full-data seed49/seed51 on the same 20 fixed initial states; mean peak coverage was similar to seed51.",
+        "One training seed and one 20-state block do not establish generalization.",
+        "The evaluator emitted 10 videos for 20 episodes; all episode metrics were saved."
+      ]
+    },
+    "seed57ContinuationUnseenSeeds20261214": {
+      "experiment": "ACT checkpoint continuation; common unseen randomized PushT seeds",
+      "dataset": {
+        "repo": "lerobot/pusht",
+        "revision": "v3.0",
+        "commit": "b1c3ecbae7f244acc039a3dbc255a00dad1372b9"
+      },
+      "device": "CPU inference",
+      "action_horizon": 25,
+      "environment_seeds": [
+        20261219,
+        20261220,
+        20261221,
+        20261222,
+        20261223
+      ],
+      "episodes_per_seed": 5,
+      "models": {
+        "seed49": {
+          "training_seed": 49,
+          "episodes": 25,
+          "successes": 4,
+          "success_rate_percent": 16.0,
+          "mean_return": 78.89062030567766,
+          "mean_max_normalized_coverage": 0.8185214143309127,
+          "by_environment_seed": {
+            "20261219": {
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_return": 85.35148628168203,
+              "mean_max_normalized_coverage": 0.7706045852494375,
+              "eval_info": "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed49-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261220": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 68.2746694350457,
+              "mean_max_normalized_coverage": 0.7840224218151455,
+              "eval_info": "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed49-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261221": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 83.44337098854854,
+              "mean_max_normalized_coverage": 0.8492067840197364,
+              "eval_info": "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed49-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261222": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 73.5629125766898,
+              "mean_max_normalized_coverage": 0.7851541427195995,
+              "eval_info": "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed49-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261223": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 83.82066224642219,
+              "mean_max_normalized_coverage": 0.9036191378506447,
+              "eval_info": "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed49-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            }
+          }
+        },
+        "seed51": {
+          "training_seed": 51,
+          "episodes": 25,
+          "successes": 5,
+          "success_rate_percent": 20.0,
+          "mean_return": 87.05688931270832,
+          "mean_max_normalized_coverage": 0.8033840547294472,
+          "by_environment_seed": {
+            "20261219": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 100.0566488828713,
+              "mean_max_normalized_coverage": 0.8981522437019773,
+              "eval_info": "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed51-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261220": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 90.60007345481209,
+              "mean_max_normalized_coverage": 0.8981522437019773,
+              "eval_info": "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed51-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261221": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 76.00163284486834,
+              "mean_max_normalized_coverage": 0.7771829018851837,
+              "eval_info": "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed51-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261222": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 78.62723520498571,
+              "mean_max_normalized_coverage": 0.7535799309000265,
+              "eval_info": "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed51-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261223": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 89.99885617600415,
+              "mean_max_normalized_coverage": 0.6898529534580711,
+              "eval_info": "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed51-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            }
+          }
+        },
+        "seed53": {
+          "training_seed": 53,
+          "episodes": 25,
+          "successes": 8,
+          "success_rate_percent": 32.0,
+          "mean_return": 63.54666870681486,
+          "mean_max_normalized_coverage": 0.8304323954832526,
+          "by_environment_seed": {
+            "20261219": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 73.8704644660075,
+              "mean_max_normalized_coverage": 0.914734078328924,
+              "eval_info": "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed53-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261220": {
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_return": 65.58258173711121,
+              "mean_max_normalized_coverage": 0.9578850563598063,
+              "eval_info": "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed53-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261221": {
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_return": 52.12189357216427,
+              "mean_max_normalized_coverage": 0.7858385794956757,
+              "eval_info": "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed53-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261222": {
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_return": 58.72932447948844,
+              "mean_max_normalized_coverage": 0.7549795498268562,
+              "eval_info": "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed53-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261223": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 67.42907927930285,
+              "mean_max_normalized_coverage": 0.7387247134050009,
+              "eval_info": "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed53-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            }
+          }
+        },
+        "seed57": {
+          "training_seed": 57,
+          "episodes": 25,
+          "successes": 8,
+          "success_rate_percent": 32.0,
+          "mean_return": 62.53778366687435,
+          "mean_max_normalized_coverage": 0.77681545166854,
+          "by_environment_seed": {
+            "20261219": {
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_return": 55.725061704383386,
+              "mean_max_normalized_coverage": 0.788214309336479,
+              "eval_info": "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261220": {
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_return": 69.7645964526704,
+              "mean_max_normalized_coverage": 0.9064612703585794,
+              "eval_info": "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed57-unseen-random-20261220-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261221": {
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_return": 57.16930883235679,
+              "mean_max_normalized_coverage": 0.7913234036579606,
+              "eval_info": "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed57-unseen-random-20261221-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261222": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 63.625383646801446,
+              "mean_max_normalized_coverage": 0.7039143237719385,
+              "eval_info": "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed57-unseen-random-20261222-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            },
+            "20261223": {
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_return": 66.40456769815972,
+              "mean_max_normalized_coverage": 0.6941639512177434,
+              "eval_info": "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/eval_info.json",
+              "videos": [
+                "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4",
+                "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_1.mp4",
+                "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4",
+                "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_3.mp4",
+                "runs/eval-act-seed57-unseen-random-20261223-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_4.mp4"
+              ]
+            }
+          }
+        }
+      },
+      "seed57_training": {
+        "initial_checkpoint": "runs/act-105k-fresh-coloraug-seed53-4060-20261214/checkpoints/005000/pretrained_model",
+        "continuation_steps": 20000,
+        "total_updates_nominal": 125000,
+        "training_seed": 57,
+        "batch_size": 2,
+        "learning_rate": 2e-06,
+        "scheduler": "constant",
+        "augmentation": "ColorJitter",
+        "last_logged_loss": 0.055,
+        "device": "local RTX 4060 Laptop GPU"
+      },
+      "interpretation": "The seed57 continuation is compared on the same 25 held-out episodes as seeds49/51/53. Small seed count and variation mean this is exploratory; environment-reported success is distinct from partial coverage reward."
+    },
+    "seed53VsSeed57ThreeUnseenBlocks20261214": {
+      "task": "PushT-v0",
+      "actionHorizon": 25,
+      "device": "CPU",
+      "episodesPerCheckpoint": 75,
+      "blockSeedArguments": {
+        "seeds19-23": [
+          20261219,
+          20261220,
+          20261221,
+          20261222,
+          20261223
+        ],
+        "seeds24-28": [
+          20261224,
+          20261225,
+          20261226,
+          20261227,
+          20261228
+        ],
+        "seeds29-33": [
+          20261229,
+          20261230,
+          20261231,
+          20261232,
+          20261233
+        ]
+      },
+      "sameSeedArgumentsWithinEachBlock": true,
+      "initialStatesProvenPaired": false,
+      "seed53": {
+        "episodes": 75,
+        "successes": 20,
+        "successRate": 0.26666666666666666,
+        "meanReturn": 96.45190988232974,
+        "meanMaximumNormalizedCoverage": 0.8484140919256353,
+        "perBlock": {
+          "seeds19-23": {
+            "episodes": 25,
+            "successes": 8,
+            "successRate": 0.32,
+            "meanReturn": 63.54666870681486,
+            "meanMaximumNormalizedCoverage": 0.8304323954832526,
+            "bySeed": [
+              {
+                "environmentSeed": 20261219,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 73.8704644660075,
+                "meanMaximumNormalizedCoverage": 0.914734078328924
+              },
+              {
+                "environmentSeed": 20261220,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 65.58258173711121,
+                "meanMaximumNormalizedCoverage": 0.9578850563598063
+              },
+              {
+                "environmentSeed": 20261221,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 52.12189357216427,
+                "meanMaximumNormalizedCoverage": 0.7858385794956757
+              },
+              {
+                "environmentSeed": 20261222,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 58.72932447948844,
+                "meanMaximumNormalizedCoverage": 0.7549795498268562
+              },
+              {
+                "environmentSeed": 20261223,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 67.42907927930285,
+                "meanMaximumNormalizedCoverage": 0.7387247134050009
+              }
+            ]
+          },
+          "seeds24-28": {
+            "episodes": 25,
+            "successes": 2,
+            "successRate": 0.08,
+            "meanReturn": 122.11003430192208,
+            "meanMaximumNormalizedCoverage": 0.780671430681991,
+            "bySeed": [
+              {
+                "environmentSeed": 20261224,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 78.27076941019352,
+                "meanMaximumNormalizedCoverage": 0.6655204077181197
+              },
+              {
+                "environmentSeed": 20261225,
+                "episodes": 5,
+                "successes": 0,
+                "meanReturn": 110.99030965790237,
+                "meanMaximumNormalizedCoverage": 0.6651771633453798
+              },
+              {
+                "environmentSeed": 20261226,
+                "episodes": 5,
+                "successes": 0,
+                "meanReturn": 127.40286998456172,
+                "meanMaximumNormalizedCoverage": 0.8285410909407145
+              },
+              {
+                "environmentSeed": 20261227,
+                "episodes": 5,
+                "successes": 0,
+                "meanReturn": 146.76751048917396,
+                "meanMaximumNormalizedCoverage": 0.8639318274919426
+              },
+              {
+                "environmentSeed": 20261228,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 147.11871196777884,
+                "meanMaximumNormalizedCoverage": 0.880186663913798
+              }
+            ]
+          },
+          "seeds29-33": {
+            "episodes": 25,
+            "successes": 10,
+            "successRate": 0.4,
+            "meanReturn": 103.69902663825229,
+            "meanMaximumNormalizedCoverage": 0.9341384496116624,
+            "bySeed": [
+              {
+                "environmentSeed": 20261229,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 140.9729686546447,
+                "meanMaximumNormalizedCoverage": 0.982128906886839
+              },
+              {
+                "environmentSeed": 20261230,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 107.54720258785918,
+                "meanMaximumNormalizedCoverage": 0.9104653413017657
+              },
+              {
+                "environmentSeed": 20261231,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 99.61494232147521,
+                "meanMaximumNormalizedCoverage": 0.9253786322125902
+              },
+              {
+                "environmentSeed": 20261232,
+                "episodes": 5,
+                "successes": 3,
+                "meanReturn": 94.03611246713498,
+                "meanMaximumNormalizedCoverage": 0.9263596838285583
+              },
+              {
+                "environmentSeed": 20261233,
+                "episodes": 5,
+                "successes": 3,
+                "meanReturn": 76.3239071601474,
+                "meanMaximumNormalizedCoverage": 0.9263596838285583
+              }
+            ]
+          }
+        }
+      },
+      "seed57": {
+        "episodes": 75,
+        "successes": 18,
+        "successRate": 0.24,
+        "meanReturn": 77.03403144060741,
+        "meanMaximumNormalizedCoverage": 0.7046298321391163,
+        "perBlock": {
+          "seeds19-23": {
+            "episodes": 25,
+            "successes": 8,
+            "successRate": 0.32,
+            "meanReturn": 62.53778366687435,
+            "meanMaximumNormalizedCoverage": 0.77681545166854,
+            "bySeed": [
+              {
+                "environmentSeed": 20261219,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 55.725061704383386,
+                "meanMaximumNormalizedCoverage": 0.788214309336479
+              },
+              {
+                "environmentSeed": 20261220,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 69.7645964526704,
+                "meanMaximumNormalizedCoverage": 0.9064612703585794
+              },
+              {
+                "environmentSeed": 20261221,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 57.16930883235679,
+                "meanMaximumNormalizedCoverage": 0.7913234036579606
+              },
+              {
+                "environmentSeed": 20261222,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 63.625383646801446,
+                "meanMaximumNormalizedCoverage": 0.7039143237719385
+              },
+              {
+                "environmentSeed": 20261223,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 66.40456769815972,
+                "meanMaximumNormalizedCoverage": 0.6941639512177434
+              }
+            ]
+          },
+          "seeds24-28": {
+            "episodes": 25,
+            "successes": 9,
+            "successRate": 0.36,
+            "meanReturn": 82.85967395795198,
+            "meanMaximumNormalizedCoverage": 0.7171243979730798,
+            "bySeed": [
+              {
+                "environmentSeed": 20261224,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 79.81778121165505,
+                "meanMaximumNormalizedCoverage": 0.6941639512177434
+              },
+              {
+                "environmentSeed": 20261225,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 78.20312922835484,
+                "meanMaximumNormalizedCoverage": 0.7017392619740532
+              },
+              {
+                "environmentSeed": 20261226,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 86.3859654778961,
+                "meanMaximumNormalizedCoverage": 0.777569466917736
+              },
+              {
+                "environmentSeed": 20261227,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 69.63415197232511,
+                "meanMaximumNormalizedCoverage": 0.664978546803758
+              },
+              {
+                "environmentSeed": 20261228,
+                "episodes": 5,
+                "successes": 2,
+                "meanReturn": 100.25734189952875,
+                "meanMaximumNormalizedCoverage": 0.7471707629521085
+              }
+            ]
+          },
+          "seeds29-33": {
+            "episodes": 25,
+            "successes": 1,
+            "successRate": 0.04,
+            "meanReturn": 85.70463669699589,
+            "meanMaximumNormalizedCoverage": 0.619949646775729,
+            "bySeed": [
+              {
+                "environmentSeed": 20261229,
+                "episodes": 5,
+                "successes": 1,
+                "meanReturn": 77.47930519791126,
+                "meanMaximumNormalizedCoverage": 0.5948893505598285
+              },
+              {
+                "environmentSeed": 20261230,
+                "episodes": 5,
+                "successes": 0,
+                "meanReturn": 71.66282744991959,
+                "meanMaximumNormalizedCoverage": 0.5057337145634836
+              },
+              {
+                "environmentSeed": 20261231,
+                "episodes": 5,
+                "successes": 0,
+                "meanReturn": 79.75267967187555,
+                "meanMaximumNormalizedCoverage": 0.5446598342611079
+              },
+              {
+                "environmentSeed": 20261232,
+                "episodes": 5,
+                "successes": 0,
+                "meanReturn": 104.98626099275444,
+                "meanMaximumNormalizedCoverage": 0.7382830592330512
+              },
+              {
+                "environmentSeed": 20261233,
+                "episodes": 5,
+                "successes": 0,
+                "meanReturn": 94.64211017251866,
+                "meanMaximumNormalizedCoverage": 0.7161822752611734
+              }
+            ]
+          }
+        }
+      },
+      "videoValidation": {
+        "expected": 150,
+        "decoded": 150,
+        "clips": [
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          },
+          {
+            "path": null,
+            "decoded": true,
+            "container": "MP4/H.264"
+          }
+        ]
+      },
+      "interpretation": "Success counts are similar in aggregate (20/75 vs 18/75), and seed57 has lower mean return and coverage. The seed57 continuation did not show a consistent overall improvement; three distinct unpaired seed blocks remain limited evidence."
+    },
+    "seed58TwoFixedBlocks20261214": {
+      "experiment": "ACT seed58 additional 5,000-step full-data fine-tune review across two asserted fixed-state blocks",
+      "training": {
+        "source": "100k base checkpoint",
+        "seed53": "5,000-step ColorJitter fine-tune from 100k base",
+        "seed58": "5,000-step ColorJitter fine-tune from same 100k base",
+        "seed58FinalLoggedLoss": 0.069,
+        "device": "Local RTX 4060 Laptop GPU",
+        "batchSize": 2
+      },
+      "evaluation": {
+        "environment": "Gym-PushT PushT-v0",
+        "actionHorizon": 25,
+        "episodesPerBlockAndPolicy": 20,
+        "states": {
+          "original20": "configs/base100k-fixed-unseen20-20261213.json",
+          "new20": "configs/seed53-seed58-newheldout20-fixedstates-20261214-retry02.json"
+        },
+        "units": "PushT pixel coordinates; radians",
+        "stateAssertionCounts": {
+          "original20": {
+            "seed53": 40,
+            "seed58": 40
+          },
+          "new20": {
+            "seed53": 40,
+            "seed58": 40
+          }
+        },
+        "firstFrameVideoAudit": {
+          "original20": {
+            "pairs": 10,
+            "meanPixelMAE_0_255": 0.7763823285698891,
+            "maxPixelMAE_0_255": 0.8999362587928772,
+            "allDecodable": true
+          },
+          "new20": {
+            "pairs": 10,
+            "meanPixelMAE_0_255": 0.7773914471268654,
+            "maxPixelMAE_0_255": 0.8922412991523743,
+            "allDecodable": true
+          }
+        },
+        "successDefinition": "Gym-PushT environment-reported terminal success"
+      },
+      "byBlock": {
+        "original20": {
+          "seed53": {
+            "episodes": 20,
+            "successes": 6,
+            "success_rate": 0.3,
+            "mean_return": 80.09238646348665,
+            "mean_maximum_normalized_coverage": 0.7882656946677877
+          },
+          "seed58": {
+            "episodes": 20,
+            "successes": 7,
+            "success_rate": 0.35,
+            "mean_return": 87.46183199682835,
+            "mean_maximum_normalized_coverage": 0.822366261346822
+          }
+        },
+        "new20": {
+          "seed53": {
+            "episodes": 20,
+            "successes": 4,
+            "success_rate": 0.2,
+            "mean_return": 91.1815746359792,
+            "mean_maximum_normalized_coverage": 0.7904213671840944
+          },
+          "seed58": {
+            "episodes": 20,
+            "successes": 4,
+            "success_rate": 0.2,
+            "mean_return": 79.68389450313288,
+            "mean_maximum_normalized_coverage": 0.6829019251821894
+          }
+        }
+      },
+      "aggregate": {
+        "seed53": {
+          "episodes": 40,
+          "successes": 10,
+          "success_rate": 0.25,
+          "mean_return": 85.63698054973293,
+          "mean_maximum_normalized_coverage": 0.789343530925941
+        },
+        "seed58": {
+          "episodes": 40,
+          "successes": 11,
+          "success_rate": 0.275,
+          "mean_return": 83.57286324998061,
+          "mean_maximum_normalized_coverage": 0.7526340932645057
+        }
+      },
+      "interpretation": "Seed58 produced 7/20 versus seed53 6/20 on the original fixed block, then 4/20 versus 4/20 on a new independent fixed block. Across both blocks it achieved 11/40 versus 10/40; mean return and coverage are included in this summary. The small aggregate difference is not evidence of a reliable training-seed improvement. Both checkpoints demonstrate actual successful simulated pushes, but broad reliability remains unproven."
+    }
+  },
+  "coverImage": "media/cover.webp",
+  "demoVideo": "media/demo-action-horizon-25-successes.mp4",
+  "screenshots": [
+    {
+      "png": "media/screenshots/01-run-overview.png",
+      "webp": "media/screenshots/01-run-overview.webp",
+      "thumbnail": "media/thumbnails/01-run-overview.webp",
+      "caption": "Measured 100k-step training and pooled 40-episode evaluation summary across five fixed seeds."
+    },
+    {
+      "png": "media/screenshots/02-successful-rollout.png",
+      "webp": "media/screenshots/02-successful-rollout.webp",
+      "thumbnail": "media/thumbnails/02-successful-rollout.webp",
+      "caption": "Actual final observation from seed 1000 episode 0, the only episode marked successful across all 40 trials."
+    },
+    {
+      "png": "media/screenshots/03-rollout-timeline.png",
+      "webp": "media/screenshots/03-rollout-timeline.webp",
+      "thumbnail": "media/thumbnails/03-rollout-timeline.webp",
+      "caption": "Four time-ordered frames sampled from the saved successful Gymnasium PushT episode."
+    },
+    {
+      "png": "media/screenshots/04-training-loss.png",
+      "webp": "media/screenshots/04-training-loss.webp",
+      "thumbnail": "media/thumbnails/04-training-loss.webp",
+      "caption": "ACT loss values extracted from the final continuation training log; this is not the full 100k-step history."
+    },
+    {
+      "png": "media/screenshots/05-heldout-evaluation.png",
+      "webp": "media/screenshots/05-heldout-evaluation.webp",
+      "thumbnail": "media/thumbnails/05-heldout-evaluation.webp",
+      "caption": "Success rate by evaluation seed; seed 1000 scored 1/8 and the other four seeds scored 0/8."
+    },
+    {
+      "png": "media/screenshots/06-episode-outcomes.png",
+      "webp": "media/screenshots/06-episode-outcomes.webp",
+      "thumbnail": "media/thumbnails/06-episode-outcomes.webp",
+      "caption": "Per-episode maximum normalized reward across all 40 episodes; green marks the single successful episode."
+    },
+    {
+      "png": "media/screenshots/07-105k-fresh-coloraug-evaluation.png",
+      "webp": "media/screenshots/07-105k-fresh-coloraug-evaluation.webp",
+      "thumbnail": "media/thumbnails/07-105k-fresh-coloraug-evaluation.webp",
+      "caption": "A fresh-optimizer 5,000-step color-augmentation continuation scored 4/40 successes on CPU across five held-out seeds; mean max coverage improved versus 100k while mean cumulative reward fell."
+    },
+    {
+      "png": "media/screenshots/08-seed44-independent-training.png",
+      "webp": "media/screenshots/08-seed44-independent-training.webp",
+      "thumbnail": "media/thumbnails/08-seed44-independent-training.webp",
+      "caption": "Measured comparison of two independent ACT 5k fine-tunes over the same 40 held-out episodes; higher partial reward in seed 44 did not produce a successful episode."
+    },
+    {
+      "png": "media/screenshots/09-new-seed-generalization.png",
+      "webp": "media/screenshots/09-new-seed-generalization.webp",
+      "thumbnail": "media/thumbnails/09-new-seed-generalization.webp",
+      "caption": "New held-out seeds 1005–1009 show the same partial-reward versus task-success tradeoff across 80 episodes per training seed; neither checkpoint succeeded on the new seed set."
+    },
+    {
+      "png": "media/screenshots/10-temporal-ensemble-evaluation.png",
+      "webp": "media/screenshots/10-temporal-ensemble-evaluation.webp",
+      "thumbnail": "media/thumbnails/10-temporal-ensemble-evaluation.webp",
+      "caption": "Paired inference-time temporal-ensemble evaluation over 80 episodes on new held-out seeds; neither checkpoint completed an episode."
+    },
+    {
+      "png": "media/screenshots/11-seed45-noaug-evaluation.png",
+      "webp": "media/screenshots/11-seed45-noaug-evaluation.webp",
+      "thumbnail": "media/thumbnails/11-seed45-noaug-evaluation.webp",
+      "caption": "Measured seed-45 no-augmentation training and 80-episode comparison against two color-jitter runs; all three successes were on seeds 1000–1002."
+    },
+    {
+      "png": "media/screenshots/12-act-action-horizon-validation4-frames.png",
+      "webp": "media/screenshots/12-act-action-horizon-validation4-frames.webp",
+      "thumbnail": "media/thumbnails/12-act-action-horizon-validation4-frames.webp",
+      "caption": "Actual final frames from CPU ACT evaluations on four held-out seeds; row groups compare 100-step and 25-step action chunks."
+    },
+    {
+      "png": "media/screenshots/13-act-fixedreset-action-horizon-final-frames.png",
+      "webp": "media/screenshots/13-act-fixedreset-action-horizon-final-frames.webp",
+      "thumbnail": "media/thumbnails/13-act-fixedreset-action-horizon-final-frames.webp",
+      "caption": "Actual terminal observations from five fixed PushT resets; compares 100 and 25 action-step ACT inference."
+    },
+    {
+      "png": "media/screenshots/14-act-fixed-unseen10-horizon100-final-frames.png",
+      "webp": "media/screenshots/14-act-fixed-unseen10-horizon100-final-frames.webp",
+      "thumbnail": "media/thumbnails/14-act-fixed-unseen10-horizon100-final-frames.webp",
+      "caption": "Actual final observations for ten new asserted PushT resets at 100 action steps; no task successes."
+    },
+    {
+      "png": "media/screenshots/15-act-fixed-unseen10-horizon25-final-frames.png",
+      "webp": "media/screenshots/15-act-fixed-unseen10-horizon25-final-frames.webp",
+      "thumbnail": "media/thumbnails/15-act-fixed-unseen10-horizon25-final-frames.webp",
+      "caption": "Actual final observations for the same ten new asserted resets at 25 action steps; three succeeded."
+    },
+    {
+      "png": "media/screenshots/16-act-fixedstate-success-and-failure-frames.png",
+      "webp": "media/screenshots/16-act-fixedstate-success-and-failure-frames.webp",
+      "thumbnail": "media/thumbnails/16-act-fixedstate-success-and-failure-frames.webp",
+      "caption": "Five actual successful and five unsuccessful PushT final frames from the retained ACT fixed-state runs."
+    },
+    "media/screenshots/17-act-seed46-fixedstate-rollout-frames.png",
+    "media/screenshots/18-act-seed47-train80-fixed-rollout-frames.png",
+    "media/screenshots/19-act-seed48-gmu3090-fixedstate-frames.png",
+    {
+      "png": "media/screenshots/20-act-seed49-fixedstate-rollout-frames.png",
+      "webp": "media/screenshots/20-act-seed49-fixedstate-rollout-frames.webp",
+      "thumbnail": "media/thumbnails/20-act-seed49-fixedstate-rollout-frames.webp",
+      "caption": "Actual final frames from ten saved seed49 PushT evaluation videos; labels show each clip outcome."
+    },
+    {
+      "png": "media/screenshots/21-act-seed49-horizon100-fixedstate-frames.png",
+      "webp": "media/screenshots/21-act-seed49-horizon100-fixedstate-frames.webp",
+      "thumbnail": "media/thumbnails/21-act-seed49-horizon100-fixedstate-frames.webp",
+      "caption": "Actual final frames from ten 100-step horizon rollout clips; none of the 20 test episodes completed."
+    },
+    {
+      "png": "media/screenshots/22-seed50-chunk25-fixed20-rollout-frames-20261213.png",
+      "webp": "media/screenshots/22-seed50-chunk25-fixed20-rollout-frames-20261213.webp",
+      "thumbnail": "media/thumbnails/22-seed50-chunk25-fixed20-rollout-frames-20261213.webp",
+      "caption": "Selected actual PushT simulator frames from four ACT chunk25 evaluation episodes; the full fixed-state set scored 3/20."
+    },
+    {
+      "png": "media/screenshots/23-seed51-fixed20-h25-rollout-frames-20261213.png",
+      "webp": "media/screenshots/23-seed51-fixed20-h25-rollout-frames-20261213.webp",
+      "thumbnail": "media/thumbnails/23-seed51-fixed20-h25-rollout-frames-20261213.webp",
+      "caption": "Selected actual ACT PushT simulator frames from four seed51 evaluation episodes; the full fixed-state set scored 6/20."
+    },
+    {
+      "png": "media/screenshots/24-seed57-common-unseen-comparison.png",
+      "webp": "media/screenshots/24-seed57-common-unseen-comparison.webp",
+      "thumbnail": "media/screenshots/thumbnails/24-seed57-common-unseen-comparison.webp",
+      "caption": "Held-out comparison across four ACT training seeds; seed57 matches seed53 at 8/25 successes and has lower mean coverage."
+    },
+    {
+      "png": "media/screenshots/26-seed53-vs-seed57-three-blocks-20261214.png",
+      "webp": "media/screenshots/26-seed53-vs-seed57-three-blocks-20261214.webp",
+      "thumbnail": "media/thumbnails/26-seed53-vs-seed57-three-blocks-20261214.webp",
+      "caption": "Three fresh unseen-seed blocks (75 episodes each) for ACT seed53 and seed57. Success counts were 20/75 and 18/75; mean return and coverage show the tradeoff."
+    },
+    {
+      "png": "media/screenshots/25-seed53-vs-seed57-unseen-seeds24-28-20261214.png",
+      "webp": "media/screenshots/25-seed53-vs-seed57-unseen-seeds24-28-20261214.webp",
+      "thumbnail": "media/thumbnails/25-seed53-vs-seed57-unseen-seeds24-28-20261214.webp",
+      "caption": "Fresh five-seed CPU evaluation block at horizon 25: seed53 reached 2/25 and seed57 9/25 task successes, while seed53 had higher mean reward and coverage."
+    },
+    {
+      "png": "media/screenshots/29-act-seed58-full-data-unseen-block-comparison-4060-20261214.png",
+      "webp": "media/screenshots/29-act-seed58-full-data-unseen-block-comparison-4060-20261214.webp",
+      "thumbnail": "media/thumbnails/29-act-seed58-full-data-unseen-block-comparison-4060-20261214-thumbnail.webp",
+      "caption": "A separate randomized five-seed block compared ACT seed53, seed57 and seed58 at a 25-step action horizon; seed58 reached 8/25, but exact reset pairing was not asserted."
+    },
+    {
+      "png": "media/screenshots/30-act-seed53-seed58-fixed20-comparison-4060-20261214.png",
+      "webp": "media/screenshots/30-act-seed53-seed58-fixed20-comparison-4060-20261214.webp",
+      "thumbnail": "media/thumbnails/30-act-seed53-seed58-fixed20-comparison-4060-20261214-thumbnail.webp",
+      "caption": "Runtime-asserted 20-state PushT comparison: seed53 reached 6/20 and seed58 7/20 successes, with paired saved rollout first frames."
+    },
+    {
+      "png": "media/screenshots/31-act-seed53-seed58-two-fixed-blocks-4060-20261214.png",
+      "webp": "media/screenshots/31-act-seed53-seed58-two-fixed-blocks-4060-20261214.webp",
+      "thumbnail": "media/thumbnails/31-act-seed53-seed58-two-fixed-blocks-4060-20261214-thumbnail.webp",
+      "caption": "Two asserted 20-state blocks: seed53 10/40 and seed58 11/40 successes; the one-success difference is small and coverage was not consistently higher."
+    }
+  ],
+  "screenshotCaptions": [
+    "Measured 100k-step training and pooled 40-episode evaluation summary across five fixed seeds.",
+    "Actual final observation from seed 1000 episode 0, the only episode marked successful across all 40 trials.",
+    "Four time-ordered frames sampled from the saved successful Gymnasium PushT episode.",
+    "ACT loss values extracted from the final continuation training log; this is not the full 100k-step history.",
+    "Success rate by evaluation seed; seed 1000 scored 1/8 and the other four seeds scored 0/8.",
+    "Per-episode maximum normalized reward across all 40 episodes; green marks the single successful episode.",
+    "A fresh-optimizer 5,000-step color-augmentation continuation scored 4/40 successes on CPU across five held-out seeds; mean max coverage improved versus 100k while mean cumulative reward fell.",
+    "Measured comparison of two independent ACT 5k fine-tunes over the same 40 held-out episodes; seed 44 raised partial reward but produced no successful episode.",
+    "New held-out PushT seeds 1005–1009, eight episodes each, evaluated on both ACT training seeds; 40 episodes per checkpoint on the new seed set yielded zero successes.",
+    "Inference-time temporal ensembling did not produce any successful PushT episodes on five new held-out seeds.",
+    "Measured seed-45 no-augmentation training and 80-episode comparison against two color-jitter runs; all three successes were on seeds 1000–1002.",
+    "Actual initial, middle and final frames from ten saved seed46 ACT rollouts on fixed PushT states; successful and unsuccessful outcomes are labeled.",
+    "Actual initial, middle and final frames from ten seed47 rollouts after training on 164 of 206 expert episodes; success and failure labels are shown.",
+    "Actual first, middle and final simulator frames from ten seed48 runs on the GMU RTX 3090; successful and unsuccessful episodes are labeled.",
+    "Held-out comparison across four ACT training seeds; seed57 matches seed53 at 8/25 successes and has lower mean coverage.",
+    {
+      "file": "media/screenshots/26-seed53-vs-seed57-three-blocks-20261214.png",
+      "caption": "Three fresh unseen-seed blocks (75 episodes each) for ACT seed53 and seed57. Success counts were 20/75 and 18/75; mean return and coverage show the tradeoff.",
+      "source": "results/act-seed53-vs-seed57-three-unseen-blocks-20261214/seed53-vs-seed57-three-blocks.png"
+    },
+    {
+      "file": "media/screenshots/25-seed53-vs-seed57-unseen-seeds24-28-20261214.png",
+      "caption": "Fresh five-seed CPU evaluation block at horizon 25: seed53 reached 2/25 and seed57 9/25 task successes, while seed53 had higher mean reward and coverage.",
+      "source": "results/act-seed53-vs-seed57-unseen-seeds24-28-20261214/seed53-vs-seed57-unseen-seeds24-28.png"
+    },
+    {
+      "file": "media/screenshots/29-act-seed58-full-data-unseen-block-comparison-4060-20261214.png",
+      "caption": "A separate randomized five-seed block compared ACT seed53, seed57 and seed58 at a 25-step action horizon; seed58 reached 8/25, but exact reset pairing was not asserted.",
+      "source": "results/act-seed53-seed58-two-fixedblocks-20261214/summary.json"
+    },
+    {
+      "file": "media/screenshots/30-act-seed53-seed58-fixed20-comparison-4060-20261214.png",
+      "caption": "Runtime-asserted 20-state PushT comparison: seed53 reached 6/20 and seed58 7/20 successes, with paired saved rollout first frames.",
+      "source": "results/act-seed53-seed58-two-fixedblocks-20261214/summary.json"
+    },
+    {
+      "file": "media/screenshots/31-act-seed53-seed58-two-fixed-blocks-4060-20261214.png",
+      "caption": "Two asserted 20-state blocks: seed53 10/40 and seed58 11/40 successes; the one-success difference is small and coverage was not consistently higher.",
+      "source": "results/act-seed53-seed58-two-fixedblocks-20261214/summary.json"
+    }
+  ],
+  "charts": [
+    "media/charts/training-loss.png",
+    "media/charts/heldout-evaluation.png",
+    "media/charts/act-checkpoint-comparison.png",
+    "media/charts/105k-fresh-coloraug-per-seed-evaluation.png",
+    "media/charts/act-seed43-vs-seed44-coloraug.png",
+    "media/charts/act-10seeds-generalization.png",
+    "media/charts/act-temporal-ensemble-10seeds.png",
+    "media/charts/act-seed45-noaug-10seeds.png",
+    "media/charts/act-110k-visual-failure-analysis-20261213.png",
+    "media/charts/act-110k-visual-failure-analysis-20261213.webp",
+    "media/charts/action-horizon-validation-20261213.webp",
+    "media/charts/action-horizon-success-terminal-frames-20261213.png",
+    "media/charts/action-horizon-25-50-100-comparison.webp",
+    "media/charts/action-horizon-success-terminal-frames-20261213.webp",
+    "media/charts/act-action-horizon-validation4-20261213.png",
+    "media/charts/act-action-horizon-fixedreset-20261213.png",
+    "media/charts/act-action-horizon-fixed-unseen10-20261213.png",
+    "media/charts/act-action-horizon-fixedstate-aggregate-20261213.png",
+    "media/charts/act-seed46-fixed-unseen20-h25-20261213.png",
+    "media/charts/act-samegpu-20states-seed47-20261213.png",
+    "media/charts/act-seed48-gmu3090-fixed20-comparison-20261213.png",
+    {
+      "png": "media/charts/act-seed49-fixed20-comparison-20261213.png",
+      "webp": "media/charts/act-seed49-fixed20-comparison-20261213.webp",
+      "thumbnail": "media/thumbnails/act-seed49-fixed20-comparison-20261213.webp",
+      "caption": "Success rate, mean reward, and maximum coverage across four ACT checkpoints on the same 20 fixed PushT states."
+    },
+    {
+      "png": "media/charts/act-seed49-horizon25-vs100-fixed20-20261213.png",
+      "webp": "media/charts/act-seed49-horizon25-vs100-fixed20-20261213.webp",
+      "thumbnail": "media/thumbnails/act-seed49-horizon25-vs100-fixed20-20261213.webp",
+      "caption": "Matched comparison of 25- and 100-step action horizons for one ACT checkpoint on the same 20 fixed states."
+    },
+    {
+      "png": "media/charts/act-chunk25-seed50-vs-seed49-fixed20-20261213.png",
+      "webp": "media/charts/act-chunk25-seed50-vs-seed49-fixed20-20261213.webp",
+      "thumbnail": "media/thumbnails/act-chunk25-seed50-vs-seed49-fixed20-20261213.webp",
+      "caption": "Same 20 fixed states: seed50 trained at chunk25 achieved 3/20 versus seed49 chunk100 at horizon25 with 7/20."
+    },
+    {
+      "png": "media/charts/act-seeds49-50-51-fixed20-20261213.png",
+      "webp": "media/charts/act-seeds49-50-51-fixed20-20261213.webp",
+      "thumbnail": "media/thumbnails/act-seeds49-50-51-fixed20-20261213.webp",
+      "caption": "Three ACT training seeds on the same 20 states at action horizon 25; the small samples show seed variation."
+    },
+    null,
+    null,
+    null,
+    "media/charts/act-seed52-tophalf-fixed20-comparison-20261214.png",
+    "media/charts/act-seed57-common-unseen-comparison.webp",
+    {
+      "png": "results/act-seed53-vs-seed57-three-unseen-blocks-20261214/seed53-vs-seed57-three-blocks.png",
+      "webp": "media/charts/act-seed53-vs-seed57-three-blocks-20261214.webp",
+      "caption": "Three fresh unseen-seed blocks (75 episodes each) for ACT seed53 and seed57. Success counts were 20/75 and 18/75; mean return and coverage show the tradeoff."
+    },
+    {
+      "png": "results/act-seed53-vs-seed57-unseen-seeds24-28-20261214/seed53-vs-seed57-unseen-seeds24-28.png",
+      "webp": "media/charts/act-seed53-vs-seed57-unseen-seeds24-28-20261214.webp",
+      "caption": "Fresh five-seed CPU evaluation block at horizon 25: seed53 reached 2/25 and seed57 9/25 task successes, while seed53 had higher mean reward and coverage."
+    },
+    {
+      "png": "results/act-seed53-seed57-seed58-unseen-seeds24-28-20261214-retry03/seed53-seed57-seed58-comparison.png",
+      "webp": "media/charts/act-seed58-three-checkpoint-comparison.png",
+      "caption": "Separate randomized seed-argument block; exact initial-state pairing was not asserted."
+    },
+    {
+      "png": "results/act-seed53-seed58-fixed20-20261214/seed53-seed58-fixed20-comparison.png",
+      "webp": "media/charts/act-seed53-seed58-fixed20-comparison.png",
+      "caption": "Runtime-asserted common reset states; seed58 7/20 vs seed53 6/20."
+    },
+    {
+      "png": "results/act-seed53-seed58-two-fixedblocks-20261214/seed53-seed58-two-fixed-blocks.png",
+      "webp": "media/charts/act-seed53-seed58-two-fixed-blocks.png",
+      "caption": "Two exact-state blocks, aggregate 11/40 vs 10/40; policy reliability remains limited."
+    }
+  ],
+  "sourceCodePath": "src/",
+  "documentationPath": "README.md",
+  "metricsPath": "metrics.json",
+  "reproductionPath": "reproduction.md",
+  "technicalNotesPath": "technical-notes.md",
+  "status": "Completed",
+  "executionMode": [
+    "Open-source Reproduction",
+    "Fine-tuning",
+    "Simulation",
+    "Public Dataset Replay"
+  ],
+  "attribution": "LeRobot ACT implementation and public PushT v3.0 demonstrations; torchvision ImageNet-pretrained ResNet-18 visual backbone.",
+  "originalRepository": "https://github.com/huggingface/lerobot/tree/v0.4.4",
+  "license": "LeRobot Apache-2.0; PushT dataset MIT per official dataset card; custom portfolio code has no separate license. See sources.md.",
+  "environment": {
+    "python": "3.12.3",
+    "pytorch": "2.10.0+cu128",
+    "lerobot": "0.4.4",
+    "cuda": "12.8",
+    "trainingDeviceFinalContinuation": "CPU",
+    "evaluationDevice": "CPU",
+    "localFollowupRun": {
+      "python": "3.11.18",
+      "pytorch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cu128",
+      "lerobot": "0.4.4",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8 GiB",
+      "videoBackend": "PyAV",
+      "executionLocation": "Local machine",
+      "note": "Project venv reuses the existing robotics-ai environment for core CUDA packages; project-specific LeRobot dependencies are installed into .venv."
+    },
+    "noAugmentationRun": {
+      "python": "3.11.18",
+      "pytorch": "2.10.0+cu128",
+      "torchvision": "0.25.0+cu128",
+      "lerobot": "0.4.4",
+      "gymnasium": "1.4.0",
+      "gym-pusht": "0.1.8",
+      "numpy": "2.2.6",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8 GiB",
+      "nvidiaDriver": "595.112.07",
+      "cudaRuntime": "12.8",
+      "executionLocation": "Local machine",
+      "trainingSeed": 45,
+      "imageAugmentation": "disabled"
+    }
+  },
+  "limitations": [
+    "Evaluation uses five fixed seeds with eight episodes each; broader task variation remains untested.",
+    "The visual backbone uses ImageNet-pretrained ResNet-18 weights.",
+    "This is simulation with a public dataset, not a physical robot demonstration.",
+    "The loss chart covers the final continuation log excerpt, not the entire training history.",
+    "The demo is a saved Gymnasium rollout re-encoded at 30 fps by repeating 10 Hz source frames; no time compression or synthetic actions were added.",
+    "Across the 100k and fresh 105k checkpoints, performance varies by metric: the fresh run reached 4/40 successes and higher mean maximum coverage, but lower mean cumulative reward than 100k. Only one training seed and five fixed evaluation seeds were tested.",
+    "A second 5k fine-tune seed improved mean cumulative reward and maximum coverage on the same fixed 40 episodes but scored 0/40 success, versus 4/40 for seed 43; the result is mixed and the project remains In Progress.",
+    "Both 5k policies were evaluated on 40 additional episodes across five new simulator seeds; neither succeeded on any new-seed episode. Higher partial reward for seed 44 does not establish reliable task completion.",
+    "Inference-time temporal ensembling (coefficient 0.01, one action step) produced 0/40 successes for each fine-tuned checkpoint on five new seeds; paired partial-reward metrics were lower than the no-ensemble baseline.",
+    "The third fine-tuning ablation disabled all image transforms and yielded 3/80 successes on one training seed; successes appeared only on simulator seeds 1000–1002. This does not establish a reliable policy or a causal benefit from disabling augmentation.",
+    "The corrected 2e-6 follow-up produced 0/40 PushT successes over five seed groups; partial coverage reward does not establish task completion.",
+    "12 held-out seed groups and 60 episodes per setting; more independent seeds are needed for a reliability claim.",
+    "ACT success remains limited: the seed51 checkpoint succeeded in 4/25 unseen randomized episodes at horizon 25 and 0/25 at horizon 100.",
+    "The pinned PushT demonstration metadata has no success-labeled episodes; all 206 stored episodes have false next.success and peak normalized reward below 1.0.",
+    "The selected dataset subset has no stored success labels; all 206 pinned episodes fail the official success threshold according to their episode metadata.",
+    "Top-half seed52 scored fewer terminal successes than full-data seed49/seed51 on the same 20 fixed initial states; mean peak coverage was similar to seed51.",
+    "One training seed and one 20-state block do not establish generalization.",
+    "The evaluator emitted 10 videos for 20 episodes; all episode metrics were saved.",
+    "Across two asserted 20-state blocks, seed58 achieved 11/40 and seed53 10/40 successes; seed58 had lower aggregate reward and coverage. This demonstrates the trained policy can perform the task in simulation but is not reliable and no broad generalization is established."
+  ],
+  "additionalExperiments": [
+    {
+      "checkpointStep": 105000,
+      "trainingRun": "runs/act-105k-batch8-3090-guarded-01",
+      "trainingDevice": "NVIDIA GeForce RTX 3090, physical index 1",
+      "evaluationDevice": "CPU",
+      "additionalOptimizerSteps": 5000,
+      "batchSize": 8,
+      "finalLoggedLoss": 0.058,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "episodes": 40,
+      "successes": 0,
+      "successRatePercent": 0.0,
+      "meanSumReward": 27.355677666575332,
+      "meanMaxReward": 0.37992870744843515,
+      "perSeed": [
+        {
+          "run": "runs/eval-act-105k-batch8-seed1000",
+          "episodes": 8,
+          "successes": 0,
+          "successRatePercent": 0.0,
+          "meanSumReward": 35.17262056950874,
+          "meanMaxReward": 0.3694657974716761,
+          "evaluationDevice": "CPU"
+        },
+        {
+          "run": "runs/eval-act-105k-batch8-seed-1001",
+          "episodes": 8,
+          "successes": 0,
+          "successRatePercent": 0.0,
+          "meanSumReward": 24.24059309867277,
+          "meanMaxReward": 0.37424403542570167,
+          "evaluationDevice": "CPU"
+        },
+        {
+          "run": "runs/eval-act-105k-batch8-seed-1002",
+          "episodes": 8,
+          "successes": 0,
+          "successRatePercent": 0.0,
+          "meanSumReward": 27.67057485535651,
+          "meanMaxReward": 0.41785111080714804,
+          "evaluationDevice": "CPU"
+        },
+        {
+          "run": "runs/eval-act-105k-batch8-seed-1003",
+          "episodes": 8,
+          "successes": 0,
+          "successRatePercent": 0.0,
+          "meanSumReward": 27.011934960859893,
+          "meanMaxReward": 0.4041671281059819,
+          "evaluationDevice": "CPU"
+        },
+        {
+          "run": "runs/eval-act-105k-batch8-seed-1004",
+          "episodes": 8,
+          "successes": 0,
+          "successRatePercent": 0.0,
+          "meanSumReward": 22.682664848478755,
+          "meanMaxReward": 0.33391546543166817,
+          "evaluationDevice": "CPU"
+        }
+      ],
+      "baseline100k": {
+        "checkpointStep": 100000,
+        "episodes": 40,
+        "successes": 1,
+        "successRatePercent": 2.5,
+        "meanSumReward": 41.44080087033458,
+        "meanMaxReward": 0.4221970121303288
+      },
+      "comparisonTo100k": {
+        "successesDelta": -1,
+        "successRateDeltaPercentagePoints": -2.5,
+        "meanSumRewardDelta": -14.085123203759245,
+        "meanMaxRewardDelta": -0.04226830468189363
+      },
+      "limitations": [
+        "Same five evaluation seeds and 40 episode count as baseline; one post-training evaluation per checkpoint.",
+        "The continuation changed batch size from 16 to 8 and adds 5,000 optimizer steps; this is not a controlled single-variable comparison against baseline training because optimizer continuation and batch size changed.",
+        "No improvement was measured; retain the 100k checkpoint as the best measured checkpoint."
+      ]
+    },
+    {
+      "checkpointStep": 105000,
+      "trainingRun": "runs/act-105k-fresh-coloraug-3090-guarded-01",
+      "trainingDevice": "NVIDIA GeForce RTX 3090, physical index 1",
+      "evaluationDevice": "CPU",
+      "additionalOptimizerSteps": 5000,
+      "batchSize": 8,
+      "trainingSeed": 43,
+      "learningRate": 5e-06,
+      "optimizer": "Fresh AdamW optimizer, initialized from 100k policy weights",
+      "imageAugmentation": "Color jitter only: brightness, contrast, saturation and hue; geometric transforms disabled.",
+      "finalLoggedLoss": 0.057,
+      "seeds": [
+        1000,
+        1001,
+        1002,
+        1003,
+        1004
+      ],
+      "episodes": 40,
+      "successes": 4,
+      "successRatePercent": 10.0,
+      "meanSumReward": 35.19061081678308,
+      "meanMaxReward": 0.4446483233968127,
+      "perSeed": [
+        {
+          "seed": 1000,
+          "episodes": 8,
+          "successes": 1,
+          "successRatePercent": 12.5,
+          "meanCumulativeReward": 49.470902285396306,
+          "meanMaximumCoverageReward": 0.5297608941454113,
+          "run": "runs/eval-act-105k-fresh-coloraug-seed-1000"
+        },
+        {
+          "seed": 1001,
+          "episodes": 8,
+          "successes": 1,
+          "successRatePercent": 12.5,
+          "meanCumulativeReward": 39.89133002191066,
+          "meanMaximumCoverageReward": 0.5047554757540277,
+          "run": "runs/eval-act-105k-fresh-coloraug-seed-1001"
+        },
+        {
+          "seed": 1002,
+          "episodes": 8,
+          "successes": 1,
+          "successRatePercent": 12.5,
+          "meanCumulativeReward": 39.93108518254918,
+          "meanMaximumCoverageReward": 0.48243870021308666,
+          "run": "runs/eval-act-105k-fresh-coloraug-seed-1002"
+        },
+        {
+          "seed": 1003,
+          "episodes": 8,
+          "successes": 1,
+          "successRatePercent": 12.5,
+          "meanCumulativeReward": 24.87448238930943,
+          "meanMaximumCoverageReward": 0.39085085136908815,
+          "run": "runs/eval-act-105k-fresh-coloraug-seed-1003"
+        },
+        {
+          "seed": 1004,
+          "episodes": 8,
+          "successes": 0,
+          "successRatePercent": 0.0,
+          "meanCumulativeReward": 21.785254204749798,
+          "meanMaximumCoverageReward": 0.3154356955024501,
+          "run": "runs/eval-act-105k-fresh-coloraug-seed-1004"
+        }
+      ],
+      "comparisonTo100k": {
+        "successes": 1,
+        "episodes": 40,
+        "successRatePercent": 2.5,
+        "meanSumReward": 41.44080087033458,
+        "meanMaxReward": 0.4221970121303288,
+        "interpretation": "Fresh run improved success rate and maximum coverage but reduced cumulative reward."
+      },
+      "comparisonToPrevious105k": {
+        "successes": 0,
+        "episodes": 40,
+        "successRatePercent": 0.0,
+        "meanSumReward": 27.355677666575332,
+        "meanMaxReward": 0.37992870744843515,
+        "interpretation": "Fresh run improved all reported aggregates."
+      },
+      "limitations": [
+        "One training seed and five fixed evaluation seeds.",
+        "Optimizer reset, learning rate and augmentation all changed together; no causal attribution to a single change.",
+        "The metrics do not justify claiming broad generalization."
+      ]
+    },
+    {
+      "name": "ACT 5k fresh-optimizer color-only augmentation, independent seed 44",
+      "trainingSeed": 44,
+      "device": "Local NVIDIA GeForce RTX 4060 Laptop GPU",
+      "checkpoint": "runs/act-105k-fresh-coloraug-seed44-4060-guarded-02/checkpoints/005000/pretrained_model",
+      "metrics": "results/act-105k-fresh-coloraug-seed44-4060-guarded-02/metrics.json",
+      "trainingLog": "logs/train-act-105k-fresh-coloraug-seed44-4060.log",
+      "evaluationRuns": [
+        "runs/eval-act-105k-fresh-coloraug-seed44-4060-seed-1000",
+        "runs/eval-act-105k-fresh-coloraug-seed44-4060-seed-1001",
+        "runs/eval-act-105k-fresh-coloraug-seed44-4060-seed-1002",
+        "runs/eval-act-105k-fresh-coloraug-seed44-4060-seed-1003",
+        "runs/eval-act-105k-fresh-coloraug-seed44-4060-seed-1004"
+      ],
+      "status": "completed; task success 0/40; project remains In Progress"
+    },
+    {
+      "name": "ACT generalization evaluation on five new PushT simulator seeds",
+      "trainingCheckpoints": {
+        "43": "runs/act-105k-fresh-coloraug-3090-guarded-01/checkpoints/005000/pretrained_model",
+        "44": "runs/act-105k-fresh-coloraug-seed44-4060-guarded-02/checkpoints/005000/pretrained_model"
+      },
+      "evaluationSeeds": [
+        1005,
+        1006,
+        1007,
+        1008,
+        1009
+      ],
+      "episodesPerSeed": 8,
+      "device": "CPU",
+      "metrics": "results/act-generalization-10seeds/metrics.json",
+      "script": "src/eval_act_seed43_seed44_newtestseeds_cpu.sh",
+      "successesOnNewSeeds": {
+        "43": 0,
+        "44": 0
+      },
+      "status": "evaluation complete; no task success on 40 new episodes per checkpoint"
+    },
+    {
+      "name": "ACT inference-time temporal ensembling",
+      "metricsPath": "results/act-temporal-ensemble-10seeds/metrics.json",
+      "summary": "Two independently fine-tuned checkpoints were evaluated with coefficient 0.01 and one action step over five new seeds, eight episodes per seed. Both scored 0/40; task completion did not improve."
+    },
+    {
+      "name": "ACT no-image-augmentation 5k fine-tune (training seed 45)",
+      "metricsPath": "results/act-noaug-generalization-10seeds/metrics.json",
+      "summary": "Fresh-optimizer 5,000-step continuation from the 100k checkpoint, batch 2, LR 5e-6, no image transforms; 3/80 successes over ten fixed simulator seeds. One training seed; reliability not established."
+    },
+    {
+      "name": "ACT inference action horizon validation on twelve paired held-out seed groups",
+      "date": "2026-12-13",
+      "device": "GMU workstation CPU; no GPU used",
+      "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+      "metrics": "results/act-action-horizon-validation-20261213/summary.json",
+      "perRunMetrics": "results/act-action-horizon-validation-20261213/per-run.csv",
+      "chart": "results/act-action-horizon-validation-20261213/action-horizon-validation.png",
+      "evaluationSeeds": [
+        1011,
+        1012,
+        1013,
+        1014,
+        1015,
+        1016,
+        1017,
+        1018,
+        1019,
+        1020,
+        1021,
+        1022
+      ],
+      "episodesPerSeedAndSetting": 5,
+      "results": [
+        {
+          "action_horizon": 100,
+          "episodes": 60,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 28.062592198878882,
+          "mean_max_coverage_reward": 0.2938291287991328,
+          "per_seed": [
+            {
+              "seed": 1011,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 29.12539806953496,
+              "mean_max_coverage_reward": 0.38236271783736253,
+              "eval_seconds": 8.894139528274536,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1011"
+            },
+            {
+              "seed": 1012,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 26.510220113920106,
+              "mean_max_coverage_reward": 0.2916769155860235,
+              "eval_seconds": 8.972862720489502,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1012"
+            },
+            {
+              "seed": 1013,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 28.627726620888545,
+              "mean_max_coverage_reward": 0.27287912962140587,
+              "eval_seconds": 8.798032999038696,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1013"
+            },
+            {
+              "seed": 1014,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 35.5861886666337,
+              "mean_max_coverage_reward": 0.3420473589893275,
+              "eval_seconds": 8.602841854095459,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1014"
+            },
+            {
+              "seed": 1015,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 37.66197625069892,
+              "mean_max_coverage_reward": 0.3550021158501493,
+              "eval_seconds": 8.657710313796997,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1015-validation2"
+            },
+            {
+              "seed": 1016,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 18.39124285625087,
+              "mean_max_coverage_reward": 0.22190659606959434,
+              "eval_seconds": 8.656313180923462,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1016-validation2"
+            },
+            {
+              "seed": 1017,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 18.875986129576702,
+              "mean_max_coverage_reward": 0.252675086983029,
+              "eval_seconds": 8.787944316864014,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1017-validation2"
+            },
+            {
+              "seed": 1018,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 23.005408325197816,
+              "mean_max_coverage_reward": 0.2604542693318014,
+              "eval_seconds": 8.821183204650879,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1018-validation2"
+            },
+            {
+              "seed": 1019,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 23.77249811197063,
+              "mean_max_coverage_reward": 0.2725445093639999,
+              "eval_seconds": 8.499351024627686,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1019-validation3"
+            },
+            {
+              "seed": 1020,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 20.820148639397374,
+              "mean_max_coverage_reward": 0.22278747268759114,
+              "eval_seconds": 8.40797209739685,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1020-validation3"
+            },
+            {
+              "seed": 1021,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 32.94199107003442,
+              "mean_max_coverage_reward": 0.2999799374701149,
+              "eval_seconds": 8.989803314208984,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3"
+            },
+            {
+              "seed": 1022,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 41.43232153244254,
+              "mean_max_coverage_reward": 0.35163343579919426,
+              "eval_seconds": 8.36107850074768,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1022-validation3"
+            }
+          ]
+        },
+        {
+          "action_horizon": 25,
+          "episodes": 60,
+          "successes": 13,
+          "success_rate_percent": 21.666666666666668,
+          "mean_cumulative_reward": 60.775016273387926,
+          "mean_max_coverage_reward": 0.6279187135118686,
+          "per_seed": [
+            {
+              "seed": 1011,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_cumulative_reward": 56.68183949318002,
+              "mean_max_coverage_reward": 0.6968579443114221,
+              "eval_seconds": 8.277899503707886,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1011"
+            },
+            {
+              "seed": 1012,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_cumulative_reward": 77.5677824257834,
+              "mean_max_coverage_reward": 0.7740313471301489,
+              "eval_seconds": 7.993877410888672,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1012"
+            },
+            {
+              "seed": 1013,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 2,
+              "success_rate_percent": 40.0,
+              "mean_cumulative_reward": 86.39745742088405,
+              "mean_max_coverage_reward": 0.8265749542512119,
+              "eval_seconds": 8.341039896011353,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1013"
+            },
+            {
+              "seed": 1014,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 71.45845137099388,
+              "mean_max_coverage_reward": 0.7604635937728921,
+              "eval_seconds": 8.761847257614136,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1014"
+            },
+            {
+              "seed": 1015,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 70.23375283859926,
+              "mean_max_coverage_reward": 0.7577858691285245,
+              "eval_seconds": 9.013088941574097,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1015-validation2"
+            },
+            {
+              "seed": 1016,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 59.08861356033674,
+              "mean_max_coverage_reward": 0.5577858691285245,
+              "eval_seconds": 10.25304102897644,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1016-validation2"
+            },
+            {
+              "seed": 1017,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 28.958299298209955,
+              "mean_max_coverage_reward": 0.41440301684437186,
+              "eval_seconds": 10.075127840042114,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1017-validation2"
+            },
+            {
+              "seed": 1018,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 15.641186534572203,
+              "mean_max_coverage_reward": 0.4354247800551095,
+              "eval_seconds": 8.909646272659302,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1018-validation2"
+            },
+            {
+              "seed": 1019,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 30.06697451113506,
+              "mean_max_coverage_reward": 0.39074872863797055,
+              "eval_seconds": 8.756377458572388,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1019-validation3"
+            },
+            {
+              "seed": 1020,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 55.05698775744911,
+              "mean_max_coverage_reward": 0.5433714960709872,
+              "eval_seconds": 8.988155364990234,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1020-validation3"
+            },
+            {
+              "seed": 1021,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 77.34267100810169,
+              "mean_max_coverage_reward": 0.6486087403096081,
+              "eval_seconds": 9.289674282073975,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1021-validation3"
+            },
+            {
+              "seed": 1022,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 100.80617906140976,
+              "mean_max_coverage_reward": 0.728968222501651,
+              "eval_seconds": 8.983931064605713,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1022-validation3"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "12 held-out seed groups and 60 episodes per setting; more independent seeds are needed for a reliability claim.",
+        "Only inference action horizon changed. Results show an association for this checkpoint and test set, not a proven mechanism or broad generalization."
+      ]
+    },
+    {
+      "name": "ACT inference horizon 25 vs 50 vs 100 on matched held-out seeds 1019–1022",
+      "date": "2026-12-13",
+      "checkpoint": "runs/act-110k-explicit-lr2e6-coloraug-3090-02/checkpoints/005000/pretrained_model",
+      "execution": "CPU inference; 50-step run local, 25/100 matched baselines on GMU workstation CPU",
+      "metrics": "results/act-action-horizon50-followup-20261213/summary.json",
+      "perRunMetrics": "results/act-action-horizon50-followup-20261213/per-run.csv",
+      "chart": "media/charts/action-horizon-25-50-100-comparison.webp",
+      "results": [
+        {
+          "action_horizon": 100,
+          "episodes": 20,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 29.741739838461243,
+          "mean_max_coverage_reward": 0.28673633883022503,
+          "per_seed": [
+            {
+              "seed": 1019,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 23.77249811197063,
+              "mean_max_coverage_reward": 0.2725445093639999,
+              "eval_seconds": 8.499351024627686,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1019-validation3"
+            },
+            {
+              "seed": 1020,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 20.820148639397374,
+              "mean_max_coverage_reward": 0.22278747268759114,
+              "eval_seconds": 8.40797209739685,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1020-validation3"
+            },
+            {
+              "seed": 1021,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 32.94199107003442,
+              "mean_max_coverage_reward": 0.2999799374701149,
+              "eval_seconds": 8.989803314208984,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1021-validation3"
+            },
+            {
+              "seed": 1022,
+              "action_horizon": 100,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 41.43232153244254,
+              "mean_max_coverage_reward": 0.35163343579919426,
+              "eval_seconds": 8.36107850074768,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon100-seed1022-validation3"
+            }
+          ]
+        },
+        {
+          "action_horizon": 25,
+          "episodes": 20,
+          "successes": 4,
+          "success_rate_percent": 20.0,
+          "mean_cumulative_reward": 65.8182030845239,
+          "mean_max_coverage_reward": 0.5779242968800542,
+          "per_seed": [
+            {
+              "seed": 1019,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 30.06697451113506,
+              "mean_max_coverage_reward": 0.39074872863797055,
+              "eval_seconds": 8.756377458572388,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1019-validation3"
+            },
+            {
+              "seed": 1020,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 55.05698775744911,
+              "mean_max_coverage_reward": 0.5433714960709872,
+              "eval_seconds": 8.988155364990234,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1020-validation3"
+            },
+            {
+              "seed": 1021,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 77.34267100810169,
+              "mean_max_coverage_reward": 0.6486087403096081,
+              "eval_seconds": 9.289674282073975,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1021-validation3"
+            },
+            {
+              "seed": 1022,
+              "action_horizon": 25,
+              "episodes": 5,
+              "successes": 1,
+              "success_rate_percent": 20.0,
+              "mean_cumulative_reward": 100.80617906140976,
+              "mean_max_coverage_reward": 0.728968222501651,
+              "eval_seconds": 8.983931064605713,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon25-seed1022-validation3"
+            }
+          ]
+        },
+        {
+          "action_horizon": 50,
+          "episodes": 20,
+          "successes": 0,
+          "success_rate_percent": 0.0,
+          "mean_cumulative_reward": 59.718359841249864,
+          "mean_max_coverage_reward": 0.5276391903915872,
+          "per_seed": [
+            {
+              "seed": 1019,
+              "action_horizon": 50,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 37.438752170715006,
+              "mean_max_coverage_reward": 0.44361754378103874,
+              "eval_seconds": 8.56336259841919,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1019-horizon50-followup"
+            },
+            {
+              "seed": 1020,
+              "action_horizon": 50,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 50.92495997360339,
+              "mean_max_coverage_reward": 0.48327429290347546,
+              "eval_seconds": 7.9807305335998535,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1020-horizon50-followup"
+            },
+            {
+              "seed": 1021,
+              "action_horizon": 50,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 70.71576876878393,
+              "mean_max_coverage_reward": 0.576427391398745,
+              "eval_seconds": 8.166954517364502,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1021-horizon50-followup"
+            },
+            {
+              "seed": 1022,
+              "action_horizon": 50,
+              "episodes": 5,
+              "successes": 0,
+              "success_rate_percent": 0.0,
+              "mean_cumulative_reward": 79.79395845189711,
+              "mean_max_coverage_reward": 0.6072375334830898,
+              "eval_seconds": 7.91840672492981,
+              "source_run": "eval-act-110k-explicit-lr2e6-horizon50-seed1022-horizon50-followup"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Only four seed groups and 20 episodes per horizon.",
+        "50-step follow-up was CPU-run locally because workstation SSH hostname resolution was temporarily unavailable; inference device is CPU on all three settings.",
+        "Results apply to this checkpoint and task configuration; no generalization claim."
+      ]
+    }
+  ],
+  "additionalVideos": [
+    {
+      "path": "media/demo-105k-freshcoloraug-success-seed1000-episode3.mp4",
+      "caption": "Unedited 8.7-second H.264 PushT rollout from the 105k fresh-optimizer checkpoint; this is one of four successful episodes among 40 evaluations.",
+      "sourceRun": "runs/eval-act-105k-fresh-coloraug-seed-1000",
+      "episodeIndex": 3,
+      "success": true
+    },
+    {
+      "path": "media/demo-noaug-seed45-three-successes.mp4",
+      "caption": "Three actual successful Gymnasium PushT evaluation episodes concatenated in seed order (1000/episode 2, 1001/episode 1, 1002/episode 0). H.264, 10 fps, 50.4 s; no speed change or synthetic actions.",
+      "sourceMetrics": "results/act-noaug-generalization-10seeds/metrics.json"
+    },
+    {
+      "path": "media/demo-action-horizon-25-successes.mp4",
+      "caption": "Five actual successful PushT CPU evaluation episodes from distinct held-out seed groups (1011–1015), concatenated at original 10 fps with no speed change. H.264, 48.0 s.",
+      "sourceMetrics": "results/act-action-horizon-validation-20261213/summary.json",
+      "successClipManifest": "results/act-action-horizon-validation-20261213/success-clip-manifest.json"
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1023/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1023, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 100,
+      "seed": 1023,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1023/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1023, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 100,
+      "seed": 1023,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1023/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1023, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 100,
+      "seed": 1023,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1023/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1023, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 100,
+      "seed": 1023,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1023/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1023, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1023-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 100,
+      "seed": 1023,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1024/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1024, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 100,
+      "seed": 1024,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1024/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1024, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 100,
+      "seed": 1024,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1024/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1024, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 100,
+      "seed": 1024,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1024/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1024, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 100,
+      "seed": 1024,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1024/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1024, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1024-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 100,
+      "seed": 1024,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1025/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1025, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 100,
+      "seed": 1025,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1025/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1025, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 100,
+      "seed": 1025,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1025/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1025, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 100,
+      "seed": 1025,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1025/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1025, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 100,
+      "seed": 1025,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1025/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1025, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1025-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 100,
+      "seed": 1025,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1026/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1026, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 100,
+      "seed": 1026,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1026/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1026, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 100,
+      "seed": 1026,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1026/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1026, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 100,
+      "seed": 1026,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1026/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1026, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 100,
+      "seed": 1026,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h100/seed1026/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=100, held-out seed 1026, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon100-seed1026-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 100,
+      "seed": 1026,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1023/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1023, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 25,
+      "seed": 1023,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1023/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1023, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 25,
+      "seed": 1023,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1023/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1023, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 25,
+      "seed": 1023,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1023/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1023, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 25,
+      "seed": 1023,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1023/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1023, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1023-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 25,
+      "seed": 1023,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1024/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1024, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 25,
+      "seed": 1024,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1024/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1024, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 25,
+      "seed": 1024,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1024/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1024, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 25,
+      "seed": 1024,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1024/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1024, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 25,
+      "seed": 1024,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1024/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1024, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1024-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 25,
+      "seed": 1024,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1025/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1025, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 25,
+      "seed": 1025,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1025/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1025, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 25,
+      "seed": 1025,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1025/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1025, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 25,
+      "seed": 1025,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1025/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1025, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 25,
+      "seed": 1025,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1025/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1025, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1025-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 25,
+      "seed": 1025,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1026/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1026, episode 0; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_0.mp4",
+      "horizon": 25,
+      "seed": 1026,
+      "episode": 0
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1026/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1026, episode 1; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_1.mp4",
+      "horizon": 25,
+      "seed": 1026,
+      "episode": 1
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1026/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1026, episode 2; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_2.mp4",
+      "horizon": 25,
+      "seed": 1026,
+      "episode": 2
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1026/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1026, episode 3; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_3.mp4",
+      "horizon": 25,
+      "seed": 1026,
+      "episode": 3
+    },
+    {
+      "path": "web-assets/videos/act-action-horizon-validation4/h25/seed1026/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout: n_action_steps=25, held-out seed 1026, episode 4; unsuccessful trial.",
+      "sourceRun": "runs/eval-act-110k-explicit-lr2e6-horizon25-seed1026-validation4/videos/pusht_0/eval_episode_4.mp4",
+      "horizon": 25,
+      "seed": 1026,
+      "episode": 4
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h100/fixed-state-1/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=100 · fixed-state-1 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h100/fixed-state-2/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=100 · fixed-state-2 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h100/fixed-state-3/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=100 · fixed-state-3 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h100/fixed-state-4/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=100 · fixed-state-4 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h100/fixed-state-5/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=100 · fixed-state-5 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-five-states-v2/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h25/fixed-state-1/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=25 · fixed-state-1 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h25/fixed-state-2/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=25 · fixed-state-2 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h25/fixed-state-3/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=25 · fixed-state-3 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h25/fixed-state-4/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=25 · fixed-state-4 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/fixed5/h25/fixed-state-5/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · fixed5 · n_action_steps=25 · fixed-state-5 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-five-states-v2/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen5/h25/seed-1028/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen5 · n_action_steps=25 · seed-1028 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen5/h25/seed-1029/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen5 · n_action_steps=25 · seed-1029 · task not completed",
+      "sourceRun": "runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen5/h25/seed-1030/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen5 · n_action_steps=25 · seed-1030 · task not completed",
+      "sourceRun": "runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen5/h25/seed-1031/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen5 · n_action_steps=25 · seed-1031 · task not completed",
+      "sourceRun": "runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen5/h25/seed-1032/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen5 · n_action_steps=25 · seed-1032 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-unseen-fixedreset-horizon25-five-states/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1033/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1033 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1034/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1034 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1035/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1035 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1036/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1036 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1037/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1037 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1038/episode-05.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1038 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_5.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1039/episode-06.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1039 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_6.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1040/episode-07.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1040 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_7.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1041/episode-08.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1041 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_8.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h100/seed-1042/episode-09.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=100 · seed-1042 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon100-unseen10/videos/pusht_0/eval_episode_9.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1033/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1033 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1034/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1034 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1035/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1035 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1036/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1036 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1037/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1037 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1038/episode-05.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1038 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_5.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1039/episode-06.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1039 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_6.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1040/episode-07.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1040 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_7.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1041/episode-08.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1041 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_8.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen10/h25/seed-1042/episode-09.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen10 · n_action_steps=25 · seed-1042 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen10/videos/pusht_0/eval_episode_9.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1043/episode-00.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1043 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1044/episode-01.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1044 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1045/episode-02.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1045 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1046/episode-03.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1046 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1047/episode-04.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1047 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1048/episode-05.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1048 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_5.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1049/episode-06.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1049 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_6.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1050/episode-07.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1050 · SUCCESS",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_7.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1051/episode-08.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1051 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_8.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-fixedstate-horizon-validation/unseen20/h25/seed-1052/episode-09.mp4",
+      "caption": "Actual ACT PushT evaluation rollout · unseen20 · n_action_steps=25 · seed-1052 · task not completed",
+      "sourceRun": "runs/eval-act-110k-fixedreset-horizon25-unseen20/videos/pusht_0/eval_episode_9.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-00.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 1; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-01.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 2; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-02.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 3; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-03.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 4; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-04.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 5; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-05.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 6; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-06.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 7; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-07.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 8; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-08.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 9; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-fixed20/episode-09.mp4",
+      "caption": "Actual seed49 held-out PushT h25 evaluation, clip 10; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-00.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 1; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-01.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 2; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-02.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 3; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-03.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 4; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-04.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 5; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-05.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 6; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-06.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 7; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-07.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 8; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-08.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 9; see matched-state metrics."
+    },
+    {
+      "path": "web-assets/videos/act-seed49-h100-fixed20/episode-09.mp4",
+      "caption": "Actual seed49 held-out PushT h100 evaluation, clip 10; see matched-state metrics."
+    },
+    {
+      "path": "media/videos/act-seed51-h25-success-seed20261215-episode4-20261214.mp4",
+      "caption": "Actual successful Gymnasium PushT rollout from seed51 checkpoint, horizon 25; environment seed 20261215, episode 4.",
+      "source": "LeRobot evaluation video",
+      "executionLocation": "Local computer, CPU inference"
+    },
+    {
+      "path": "media/videos/act-seed51-h25-success-seed20261216-episode3-20261214.mp4",
+      "caption": "Actual successful Gymnasium PushT rollout from seed51 checkpoint, horizon 25; environment seed 20261216, episode 3.",
+      "source": "LeRobot evaluation video",
+      "executionLocation": "Local computer, CPU inference"
+    },
+    {
+      "path": "media/videos/act-seed51-h25-success-seed20261217-episode2-20261214.mp4",
+      "caption": "Actual successful Gymnasium PushT rollout from seed51 checkpoint, horizon 25; environment seed 20261217, episode 2.",
+      "source": "LeRobot evaluation video",
+      "executionLocation": "Local computer, CPU inference"
+    },
+    {
+      "path": "media/videos/act-seed51-h25-success-seed20261218-episode1-20261214.mp4",
+      "caption": "Actual successful Gymnasium PushT rollout from seed51 checkpoint, horizon 25; environment seed 20261218, episode 1.",
+      "source": "LeRobot evaluation video",
+      "executionLocation": "Local computer, CPU inference"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode0-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 0; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode1-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 1; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode2-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 2; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode3-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 3; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode4-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 4; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode5-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 5; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode6-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 6; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode7-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 7; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode8-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 8; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed52-tophalf-fixed20-episode9-20261214.mp4",
+      "caption": "Actual ACT seed52 PushT rollout on runtime-asserted fixed initial state 9; episode metrics are retained in the evaluation JSON.",
+      "executionLocation": "Local computer, RTX 4060"
+    },
+    {
+      "path": "media/videos/act-seed57-success-seed20261224-episode4-h25-20261214.mp4",
+      "caption": "Actual successful ACT PushT simulator rollout; environment reported terminal success.",
+      "executionMode": "Open-source Reproduction / Fine-tuning / Simulation"
+    },
+    {
+      "path": "media/videos/act-seed57-success-seed20261225-episode3-h25-20261214.mp4",
+      "caption": "Actual successful ACT PushT simulator rollout; environment reported terminal success.",
+      "executionMode": "Open-source Reproduction / Fine-tuning / Simulation"
+    }
+  ],
+  "nextAction": "Improve success supervision or policy objective in a separate run, then evaluate on another independently sampled block; do not claim reliability from 75 episodes.",
+  "additionalEvaluationVideos": [
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-00.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 1; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-01.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 2; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-02.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 3; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-03.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 4; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-04.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 5; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-05.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 6; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-06.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 7; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-07.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 8; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-08.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 9; task completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-fixed-unseen20-h25/episode-09.mp4",
+      "caption": "ACT 100k base-policy evaluation on fixed PushT state 10; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-00.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 1, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-01.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 2, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-02.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 3, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-03.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 4, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-04.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 5, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-05.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 6, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_5.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-06.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 7, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_6.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-07.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 8, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_7.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-08.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 9, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_8.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-base100k-gmu3090-fixed20/episode-09.mp4",
+      "caption": "ACT base100k PushT evaluation on fixed state 10, physical RTX 3090; success.",
+      "sourceRun": "runs/eval-act-base100k-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_9.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-00.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 1; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-01.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 2; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-02.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 3; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-03.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 4; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-04.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 5; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-05.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 6; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-06.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 7; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-07.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 8; task completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-08.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 9; task not completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed46-fixed-unseen20-h25/episode-09.mp4",
+      "caption": "ACT seed46 evaluation on fixed PushT state 10; task completed.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-00.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 1; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-01.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 2; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-02.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 3; success=True.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-03.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 4; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-04.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 5; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-05.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 6; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-06.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 7; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-07.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 8; success=True.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-08.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 9; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed47-train80-fixed-unseen20-h25/episode-09.mp4",
+      "caption": "ACT seed47 trained on 80% of PushT demonstrations; evaluation state 10; success=False.",
+      "sourceRun": null
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-00.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 1, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_0.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-01.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 2, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_1.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-02.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 3, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-03.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 4, physical RTX 3090; success.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_3.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-04.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 5, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_4.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-05.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 6, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_5.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-06.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 7, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_6.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-07.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 8, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_7.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-08.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 9, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_8.mp4"
+    },
+    {
+      "path": "web-assets/videos/act-seed48-gmu3090-fixed20/episode-09.mp4",
+      "caption": "ACT seed48 PushT evaluation on fixed state 10, physical RTX 3090; task not completed.",
+      "sourceRun": "runs/eval-act-seed48-train80-fixed-unseen20-h25-gmu3090-attempt03/videos/pusht_0/eval_episode_9.mp4"
+    },
+    {
+      "path": "web-assets/videos/seed57-success-seed20261219-episode02.mp4",
+      "caption": "Actual PushT simulator rollout reported successful by the environment.",
+      "sourceRun": "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_2.mp4"
+    },
+    {
+      "path": "web-assets/videos/seed57-failure-seed20261219-episode00.mp4",
+      "caption": "Actual unsuccessful PushT simulator rollout from the same seed57 evaluation batch.",
+      "sourceRun": "runs/eval-act-seed57-unseen-random-20261219-5ep-h25-cpu-20261214/videos/pusht_0/eval_episode_0.mp4"
+    },
+    "media/videos/act-seed57-success-seed20261224-episode4-h25-20261214.mp4",
+    "media/videos/act-seed57-success-seed20261225-episode3-h25-20261214.mp4"
+  ],
+  "latestEvaluation": {
+    "status": "completed",
+    "run": "results/seed49-51-53-57-unseen-seeds19-23-20261214.json",
+    "trainingSeed": 57,
+    "checkpoint": "runs/act-125k-fresh-lowlr-seed57-4060-20261214/checkpoints/020000/pretrained_model",
+    "episodes": 25,
+    "successes": 8,
+    "successRatePercent": 32,
+    "meanReturn": 62.53778366687435,
+    "meanMaximumCoverage": 0.77681545166854,
+    "actionHorizon": 25,
+    "evaluationDevice": "CPU",
+    "videosDecoded": 25,
+    "interpretation": "Same success count as seed53 and lower mean return/coverage; continuation did not improve common held-out seed block."
+  },
+  "chunk25Experiment": {
+    "projectId": "act-imitation",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU, CUDA physical index 0",
+    "python": "3.12.3",
+    "pytorch": "2.10.0+cu128",
+    "lerobot": "0.4.4",
+    "trainingRun": "runs/act-105k-fresh-coloraug-chunk25-seed50-4060-run08",
+    "trainingSteps": 5000,
+    "trainingSeed": 50,
+    "trainingChunkSize": 25,
+    "trainingActionSteps": 25,
+    "trainingBatchSize": 2,
+    "learningRate": 5e-06,
+    "imageAugmentation": "ColorJitter up to three transforms",
+    "startingCheckpoint": "runs/act-100k-base-adapted-chunk25-20261213",
+    "checkpointAdaptation": "Linear interpolation of decoder positional embeddings 100->25 and VAE encoder positional embeddings 102->27; original checkpoint preserved.",
+    "lastLoggedTrainingLoss": 0.116,
+    "trainingDurationSeconds": 184,
+    "evaluationRun": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213",
+    "evaluationSeed": 2043,
+    "same20RuntimeAssertedStates": true,
+    "episodes": 20,
+    "successes": 3,
+    "successRatePercent": 15.0,
+    "meanReward": 96.3983651190158,
+    "meanMaxCoverage": 0.7609900311334009,
+    "evaluationDurationSeconds": 24.7658429145813,
+    "episodeSuccess": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "episodeRewards": [
+      90.85875766633727,
+      0.0,
+      57.98471345547109,
+      166.8451767133722,
+      1.0149120388420438,
+      0.0,
+      113.12759943528849,
+      78.23650788348573,
+      135.8266545270547,
+      88.92020071723374,
+      171.12105774197656,
+      95.39918831606556,
+      45.67434199763106,
+      88.47524946477392,
+      146.06393799299178,
+      173.29988000473546,
+      108.93321772763248,
+      201.01356902580113,
+      64.61035891429627,
+      100.56197875732663
+    ],
+    "episodeMaxCoverage": [
+      1.0,
+      0.0,
+      0.6619009263140795,
+      0.980434398237328,
+      0.10362134161944635,
+      0.0,
+      0.9890150769861499,
+      0.8011631944293529,
+      0.5606227208603419,
+      0.9158213763633631,
+      0.9901327283509382,
+      1.0,
+      1.0,
+      0.9848287092034974,
+      0.9970650785823333,
+      0.8865751606728106,
+      0.41639765758961556,
+      0.9660358599317663,
+      0.9812949360268551,
+      0.9848914575001398
+    ],
+    "videos": [
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_0.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_1.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_2.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_3.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_4.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_5.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_6.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_7.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_8.mp4",
+      "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_9.mp4"
+    ],
+    "limitations": "Only 3/20 success; single seed and small held-out set. The seed49 chunk100 checkpoint on same states with n_action_steps=25 achieved 7/20; chunk-size adaptation did not improve success rate.",
+    "videoValidation": {
+      "clips": [
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_0.mp4",
+          "frames": 192,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_1.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_2.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_3.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_4.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_5.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_6.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_7.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_8.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-chunk25-seed50-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_9.mp4",
+          "frames": 300,
+          "decoded": true
+        }
+      ],
+      "allDecoded": true
+    }
+  },
+  "latestChunk25Summary": "results/act-chunk25-seed50-fixed20-20261213/summary.json",
+  "seed51Experiment": {
+    "projectId": "act-imitation",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU, CUDA physical index 0",
+    "python": "3.12.3",
+    "pytorch": "2.10.0+cu128",
+    "lerobot": "0.4.4",
+    "trainingRun": "runs/act-105k-fresh-coloraug-seed51-4060-run09",
+    "trainingSteps": 5000,
+    "trainingSeed": 51,
+    "trainingChunkSize": 100,
+    "evaluationActionSteps": 25,
+    "trainingBatchSize": 2,
+    "learningRate": 5e-06,
+    "imageAugmentation": "ColorJitter up to three transforms",
+    "startingCheckpoint": "runs/act-100k-cpu-resume-01/checkpoints/100000/pretrained_model",
+    "lastLoggedTrainingLoss": 0.066,
+    "evaluationRun": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213",
+    "evaluationSeed": 2043,
+    "same20RuntimeAssertedStates": true,
+    "episodes": 20,
+    "successes": 6,
+    "successRatePercent": 30.0,
+    "meanReward": 93.82021844564322,
+    "meanMaxCoverage": 0.8092441835254507,
+    "evaluationDurationSeconds": 22.499898672103882,
+    "episodeSuccess": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "episodeRewards": [
+      36.93501882746099,
+      0.0,
+      89.04049169930138,
+      153.22127840947888,
+      131.4603984666238,
+      0.0,
+      29.26929984003697,
+      96.7981298720964,
+      67.59648259862703,
+      133.22852753671032,
+      191.20666631908267,
+      124.54727108361152,
+      14.914754439110407,
+      98.31782618397577,
+      124.6841498215244,
+      112.46468073770527,
+      92.44136623780597,
+      56.48204410378695,
+      151.4847311892895,
+      172.31125154663584
+    ],
+    "episodeMaxCoverage": [
+      0.9885116889481451,
+      0.0,
+      0.4622905135347071,
+      0.9822864035230688,
+      0.9980615087124316,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9734120160886571,
+      1.0,
+      1.0,
+      0.2806565044503026,
+      0.9645791078909298,
+      0.9396471042427977,
+      0.7762623915544747,
+      0.8347042353314893,
+      1.0,
+      0.9979884084757891,
+      0.9864837877562196
+    ],
+    "limitations": "One independent seed and 20 fixed states. Evidence remains seed-sensitive; do not claim broad generalization.",
+    "videoValidation": {
+      "clips": [
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_0.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_1.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_2.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_3.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_4.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_5.mp4",
+          "frames": 300,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_6.mp4",
+          "frames": 111,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_7.mp4",
+          "frames": 219,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_8.mp4",
+          "frames": 135,
+          "decoded": true
+        },
+        {
+          "path": "runs/eval-act-seed51-fixed20-h25-cuda4060-20261213/videos/pusht_0/eval_episode_9.mp4",
+          "frames": 300,
+          "decoded": true
+        }
+      ],
+      "allDecoded": true
+    }
+  },
+  "latestThreeBlockEvaluation": {
+    "status": "completed",
+    "summary": "results/act-seed53-vs-seed57-three-unseen-blocks-20261214/summary.json",
+    "episodesPerCheckpoint": 75,
+    "videosDecoded": 150,
+    "seed53Successes": "20/75",
+    "seed57Successes": "18/75",
+    "seed57ContinuationInterpretation": "No consistent overall improvement; its success count varied across blocks and return/coverage remained lower."
+  }
+}
